@@ -4,7 +4,7 @@
 >
 > **Nome do produto:** em aberto. "App da Pastoral da Música" é um título provisório.
 >
-> **Versão:** 1.0 · 14/12/2026 · Autor: Álvaro Bento
+> **Versão:** 1.1 · 16/12/2026 · Autor: Álvaro Bento (1.0 em 14/12/2026; a 1.1 incorpora as decisões do Documento de Requisitos)
 
 ---
 
@@ -19,9 +19,9 @@ O documento de visão define o escopo de alto nível e o propósito do software,
 O app atende a Pastoral da Música da Paróquia São Sebastião, no Gama (Brasília-DF), e a comunidade paroquial. É um único aplicativo PWA, acessível pelo navegador e instalável no celular, entregue em quatro releases:
 
 - **Release 1 — Contas e Escala mensal (compromisso para 12/02/2027):** cadastro com aprovação e Escala mensal. O Coordenador monta a escala copiando o mês anterior por posição do fim de semana, ajusta as trocas e as Missas especiais e gera o PDF no mesmo layout usado hoje.
-- **Release 2 — Música na Liturgia (compromisso para 12/02/2027):** área pública, sem login, com Artigos sobre a função de cada canto, o seu uso na missa e os tempos litúrgicos, todos apoiados em documentos da Igreja.
-- **Release 3 — Biblioteca de músicas (desejável para 12/02/2027):** acervo restrito aos Membros, com Cifras que podem ser transpostas de tom, links de gravação, classificação litúrgica e busca em português. Os próprios Membros alimentam o acervo.
-- **Release 4 — Visão do músico (desejável para 12/02/2027):** Sugestões para a missa, consulta da própria escala e aviso de falta.
+- **Release 2 — Música na Liturgia (compromisso para 12/02/2027):** área pública, sem login, com Artigos sobre a função de cada canto, o seu uso na missa e os tempos litúrgicos, todos apoiados em documentos da Igreja, e um contador de visitas próprio.
+- **Release 3 — Biblioteca de músicas (desejável para 12/02/2027):** acervo restrito aos Membros, com Cifras importadas por link e que podem ser transpostas e simplificadas, links de gravação, classificação litúrgica, busca em português e Favoritas. Os próprios Membros alimentam o acervo e passam a ver a Escala publicada.
+- **Release 4 — Visão do músico (desejável para 12/02/2027):** Sugestões para a missa, consulta da própria escala e aviso de falta. Toda Equipe escalada passa a precisar de ao menos um Responsável com conta.
 
 Ficam fora do escopo os eventos da paróquia e da pastoral (a ideia do mural foi descartada), o envio de arquivos de áudio e de vídeo e qualquer uso de IA generativa.
 
@@ -39,7 +39,7 @@ Os termos do domínio estão no glossário do projeto ([CONTEXT.md](../../CONTEX
 | Ministério | Equipe de três ou mais pessoas, identificada só pelo nome. O sistema não conhece os integrantes |
 | Dupla | Equipe formada pelos nomes de duas pessoas. É guardada para ser reaproveitada; a ordem dos nomes não importa |
 | Solista | Equipe de uma pessoa |
-| Responsável da Equipe | Conta de um Membro que representa a Equipe (a partir da R4) |
+| Responsável da Equipe | Conta pessoal de um Membro que representa a Equipe. Obrigatório para toda Equipe escalada a partir da R4 (na Dupla, basta uma das duas pessoas) |
 | Escala | Distribuição mensal das Equipes pelas missas de um mês |
 | Fim de semana do mês | Sábado e domingo seguinte. Pertence ao mês do seu domingo e é identificado pela posição (1º a 5º) |
 | Escala fixa da semana | Parte da Escala com as missas de segunda a sexta. É praticamente igual todos os meses |
@@ -50,7 +50,7 @@ Os termos do domínio estão no glossário do projeto ([CONTEXT.md](../../CONTEX
 | Link de prévia | Endereço que mostra ao revisor um Artigo Em revisão exatamente como ele ficará publicado, sem exigir conta |
 | Documento / Citação | Fonte de autoridade (ex.: IGMR) e a referência numerada a ela feita por um Artigo (ex.: IGMR 47–48) |
 | Biblioteca | Acervo restrito de músicas litúrgicas, alimentado pelos Membros |
-| Música / Cifra | Item da Biblioteca e cada uma das suas versões com acordes. Uma Música pode ter várias Cifras |
+| Música / Cifra | Item da Biblioteca e cada uma das suas versões com acordes. Uma Música tem zero ou mais Cifras |
 | Sugestões para a missa | Leque de Músicas da Biblioteca por Parte da missa, filtrado pelo Tempo litúrgico da data |
 | Parte da missa | Entrada, ato penitencial, glória, salmo, aclamação, ofertório, santo, cordeiro, comunhão e final |
 | Tempo litúrgico | Advento, Natal, Quaresma, Páscoa e Tempo Comum, cada um com a sua cor |
@@ -75,6 +75,7 @@ Os termos do domínio estão no glossário do projeto ([CONTEXT.md](../../CONTEX
 - Glossário do domínio: [CONTEXT.md](../../CONTEXT.md).
 - Modelo de documento de visão do IBM DOORS Next.
 - Documento de Visão do Bandejão (UnB/MDS, 2026), usado como referência de estrutura.
+- [Documento de Requisitos](documento-de-requisitos-pastoral.md), que detalha os recursos deste documento em RF, RNF e RI.
 - Fontes da Música na Liturgia:
 
 | Documento | Autor | Uso principal |
@@ -87,7 +88,7 @@ Os termos do domínio estão no glossário do projeto ([CONTEXT.md](../../CONTEX
 
 ### 1.5 Visão geral
 
-O documento tem 11 seções, seguindo o modelo do IBM DOORS Next: Introdução (1), Posicionamento (2), Partes interessadas e usuários (3), Visão geral do produto (4), Recursos do produto (5), Restrições (6), Faixas de qualidade (7), Precedência e prioridade (8), Outros requisitos do produto (9), Requisitos de documentação (10) e Apêndice de atributos do recurso (11). Os requisitos detalhados ficarão no Documento de Requisitos (RF/RNF), que ainda será escrito.
+O documento tem 11 seções, seguindo o modelo do IBM DOORS Next: Introdução (1), Posicionamento (2), Partes interessadas e usuários (3), Visão geral do produto (4), Recursos do produto (5), Restrições (6), Faixas de qualidade (7), Precedência e prioridade (8), Outros requisitos do produto (9), Requisitos de documentação (10) e Apêndice de atributos do recurso (11). Os requisitos detalhados estão no [Documento de Requisitos](documento-de-requisitos-pastoral.md).
 
 ---
 
@@ -146,7 +147,7 @@ O público é local: a Pastoral da Música da Paróquia São Sebastião, no Gama
 | Nome | Descrição | Parte interessada |
 |---|---|---|
 | Admin | O desenvolvedor, com acesso total | Desenvolvedor |
-| Coordenador | Monta a Escala, aprova contas, publica Artigos e modera a Biblioteca | Coordenação |
+| Coordenador | Monta a Escala, aprova contas e modera a Biblioteca. Pode ser o Revisor dos Artigos | Coordenação |
 | Membro | Músico com conta aprovada; consulta e alimenta a Biblioteca e, na R4, vê a escala da sua Equipe | Membros da pastoral |
 | Visitante | Qualquer pessoa sem login; lê a Música na Liturgia | Comunidade paroquial |
 
@@ -179,7 +180,7 @@ Na R1, só os Coordenadores e o Admin usam o sistema de fato. O fluxo de cadastr
 
 **Coordenação (Coordenador 1 e Coordenador 2)**
 - **Tipo:** usuários principais da R1, sem formação técnica.
-- **Responsabilidades:** montar e publicar a escala mensal, aprovar e desativar contas, moderar a Biblioteca e publicar Artigos; decidir se o projeto deve ser apresentado ao pároco.
+- **Responsabilidades:** montar e publicar a escala mensal, aprovar e desativar contas, moderar a Biblioteca e, quando convidado, revisar Artigos; decidir se o projeto deve ser apresentado ao pároco. A coordenação muda a cada dois ou três anos, e o papel de Coordenador é dado e retirado pelo Admin.
 - **Critérios de sucesso:** gerar a escala do mês em poucos minutos, sem erros de data ou de nome.
 - **Envolvimento:** uso mensal da Escala e uso eventual da moderação; validação do produto.
 
@@ -247,7 +248,7 @@ Na R1, só os Coordenadores e o Admin usam o sistema de fato. O fluxo de cadastr
 
 O app é um sistema web (PWA) independente e autocontido, com uma área pública e uma restrita:
 
-- **Área pública:** a Música na Liturgia, aberta a qualquer pessoa sem login. Os links dos Artigos mostram título, resumo e imagem na prévia do WhatsApp.
+- **Área pública:** a Música na Liturgia, aberta a qualquer pessoa sem login e renderizada no servidor ([ADR 0003](../adr/0003-area-publica-renderizada-no-servidor.md)). Os links dos Artigos mostram título, resumo e imagem na prévia do WhatsApp.
 - **Área restrita:** a Escala e a Biblioteca, acessíveis só a contas aprovadas. Contas pendentes ou desativadas não veem conteúdo restrito.
 - **Arquivos protegidos:** nenhum arquivo restrito fica acessível por link público. As imagens dos Artigos são públicas; os demais arquivos são servidos só depois da checagem de permissão.
 - **Calendário litúrgico:** calculado a partir da data da Páscoa e de uma tabela de regras. É usado pela Escala (nomes litúrgicos e datas especiais), pela Música na Liturgia (tempo litúrgico atual) e pelas Sugestões para a missa.
@@ -287,7 +288,7 @@ O app é um projeto pessoal, sem fins lucrativos e sem cobrança de uso. A meta 
 
 - **Hospedagem:** VM gratuita da Oracle Cloud (Always Free), com Docker Compose, Caddy, Gunicorn e PostgreSQL num container na própria VM. Sem Vercel e sem banco gerenciado. **Plano B:** VM e2-micro gratuita do Google Cloud (1 GB de RAM, só em regiões dos EUA, com cartão de crédito cadastrado). Com 1 GB, o PostgreSQL, o Django e o WeasyPrint ficam apertados e vão precisar de swap.
 - **Backup:** `pg_dump` diário, criptografado antes do envio e guardado no Google Drive de uma conta própria do projeto (não pessoal), com acesso restrito aos arquivos criados pelo próprio backup. Não pede cartão de crédito, então não há risco de cobrança.
-- **E-mail:** Brevo, no plano gratuito, para os avisos de cadastro pendente, aprovação e recuperação de senha.
+- **E-mail:** Brevo, no plano gratuito, para os avisos de cadastro pendente, aprovação, recusa e recuperação de senha.
 
 ### 4.5 Licenciamento e instalação
 
@@ -299,11 +300,11 @@ Por ser PWA, a instalação é opcional e feita pelo próprio usuário, direto d
 
 ## 5. Recursos do produto
 
-A alocação de cada recurso está indicada abaixo (R1, R2, R3, R4 ou Backlog); impacto e esforço estão na Seção 8. Os requisitos funcionais (RF) correspondentes serão definidos no Documento de Requisitos.
+A alocação de cada recurso está indicada abaixo (R1, R2, R3, R4 ou Backlog); impacto e esforço estão na Seção 8. Os requisitos funcionais (RF) correspondentes estão no [Documento de Requisitos](documento-de-requisitos-pastoral.md) (Seção 6, Matriz de Rastreabilidade).
 
 ### Épico 1 — Contas e acesso
 
-- **5.1** Cadastro com conta pendente e aprovação pelo Admin ou por um Coordenador — R1
+- **5.1** Cadastro com conta pendente e aprovação pelo Admin ou por um Coordenador, sem confirmação de e-mail — R1
 - **5.2** Login, saída da conta e recuperação de senha por e-mail — R1
 - **5.3** Desativação de conta de quem sai da pastoral, com fim imediato do acesso — R1
 - **5.4** Aviso de privacidade no cadastro e exclusão da própria conta (LGPD) — R1
@@ -320,27 +321,31 @@ A alocação de cada recurso está indicada abaixo (R1, R2, R3, R4 ou Backlog); 
 
 ### Épico 3 — Música na Liturgia
 
-- **5.12** Artigos públicos, apresentados no estilo de um blog. Cada Artigo passa por Rascunho, Em revisão e Publicado. Em revisão, o revisor lê o Artigo por um link de prévia, sem precisar de conta, e só depois da aprovação o Admin ou um Coordenador o publica — R2
+- **5.12** Artigos públicos, apresentados no estilo de um blog. Cada Artigo passa por Rascunho, Em revisão e Publicado. Em revisão, o revisor lê o Artigo por um link de prévia, sem precisar de conta, e só depois da aprovação o Admin o publica, registrando o Revisor e a data — R2
 - **5.13** Documentos e Citações ligados aos Artigos, com uma página de Documentos que lista os Artigos que usam cada um — R2
 - **5.14** Classificação dos Artigos por Parte da missa e Tempo litúrgico, com as mesmas listas da Biblioteca — R2
 - **5.15** Tempo litúrgico atual (e a sua cor) na página inicial, com destaque para o Artigo correspondente — R2
 - **5.16** Prévia de links no WhatsApp (título, resumo e imagem) — R2
+- **5.31** Contador de visitas próprio, com banner de consentimento de cookies, visível ao Admin e aos Coordenadores — R2
 
 ### Épico 4 — Biblioteca de músicas
 
-- **5.17** Cadastro de Músicas pelos Membros, com uma ou mais Cifras em ChordPro e links de gravação. A publicação é imediata, e o app avisa quando já existe uma Música com título parecido — R3
-- **5.18** Transposição de tom com um clique — R3
-- **5.19** Classificação por Parte da missa, Tempo litúrgico e evento (casamento, batismo, terço) e busca textual em português, que ignora acentos e plurais — R3
+- **5.17** Cadastro de Músicas pelos Membros, com zero ou mais Cifras e links de gravação. A Cifra é importada pelo link de um site de cifras (ou copiando a página, quando o site bloquear) e convertida para ChordPro. A publicação é imediata, e o app avisa quando já existe uma Música com título parecido — R3
+- **5.18** Transposição de tom com um clique e simplificação dos acordes no mesmo tom — R3
+- **5.19** Classificação por Parte da missa, Tempo litúrgico e Evento (casamento, batismo, crisma, primeira eucaristia, exéquias, terço e adoração) e busca textual em português, que ignora acentos e plurais — R3
 - **5.20** Moderação pelo Coordenador e pelo Admin. Editar uma Cifra cabe ao seu autor, ao Coordenador e ao Admin; remover, só ao Coordenador e ao Admin — R3
 - **5.21** Histórico de publicações: quem publicou ou alterou cada Música e Cifra, e quando, visível ao Admin e aos Coordenadores — R3
 - **5.22** Link de cada Música para o Artigo da sua Parte da missa — R3
 - **5.23** Leitura offline da Biblioteca no PWA, com o cache apagado ao sair da conta — R3
+- **5.32** Favoritas: cada Membro marca as Músicas que quer achar depois — R3
+- **5.33** Consulta da Escala publicada por todos os Membros — R3
 
 ### Épico 5 — Visão do músico
 
 - **5.24** Sugestões para a missa: leque de Músicas da Biblioteca por Parte da missa, filtrado pelo Tempo litúrgico da data. É só uma consulta e não registra o que a Equipe vai tocar — R4
 - **5.25** Ver a própria escala: o Responsável da Equipe vê as missas da sua Equipe — R4
 - **5.26** Avisar falta: abre o WhatsApp com uma mensagem pronta (Equipe, data e horário) para o contato do rodapé da escala — R4
+- **5.34** Responsável obrigatório: toda Equipe escalada precisa de ao menos um Responsável com conta; as que não têm são apontadas ao Admin e aos Coordenadores, sem bloquear a Escala — R4
 
 ### Transversal
 
@@ -350,7 +355,10 @@ A alocação de cada recurso está indicada abaixo (R1, R2, R3, R4 ou Backlog); 
 ### Backlog
 
 - **5.29** Falta registrada no app, com aviso aos Coordenadores e célula marcada como "a substituir"
-- **5.30** Notificação aos Membros quando a escala do mês for publicada
+- **5.30** *(retirado em 16/12/2026: o Coordenador avisa a publicação da escala no grupo de WhatsApp)*
+- **5.35** Atalho "Compartilhar" do Android para enviar o link de uma cifra ao app
+- **5.36** Rolagem automática da Cifra
+- **5.37** Listas pessoais de Músicas
 
 ---
 
@@ -378,7 +386,7 @@ Os requisitos não funcionais serão detalhados no Documento de Requisitos. A me
 | Desempenho | Páginas e API respondem em até 2 s em pelo menos 95% das requisições (p95), com 100 usuários simultâneos; o PDF da escala é gerado em até 10 s |
 | Disponibilidade e recuperação | Pelo menos 95% do tempo, no melhor esforço; backup diário (RPO de 24 h) e restore testado periodicamente num banco limpo |
 | Usabilidade geral | Interface funcional em telas a partir de 360 px; um Artigo abre direto do link do WhatsApp, sem login |
-| Manutenibilidade | Cobertura mínima de 70% no backend; nenhum achado crítico ou alto em aberto no bandit, no pip-audit e no Semgrep |
+| Manutenibilidade | Cobertura mínima de 70% no backend e no frontend; nenhum achado crítico ou alto em aberto no bandit, no pip-audit e no Semgrep; testes de mutação e de sabotagem depois do lançamento |
 | Segurança | Sessão em cookie HttpOnly; porta do banco fechada para a internet; nenhum arquivo restrito acessível por link público |
 
 ---
@@ -407,6 +415,7 @@ A priorização segue uma Matriz de Impacto × Esforço por recurso. A prioridad
 | 5.14 Classificação litúrgica dos Artigos | R2 | Alta | Alto | Baixo |
 | 5.15 Tempo litúrgico atual | R2 | Alta | Baixo | Baixo |
 | 5.16 Prévia de links no WhatsApp | R2 | Alta | Alto | Alto |
+| 5.31 Contador de visitas | R2 | Alta | Baixo | Baixo |
 | 5.17 Cadastro de Músicas e Cifras pelos Membros | R3 | Média | Alto | Alto |
 | 5.18 Transposição de tom | R3 | Média | Alto | Baixo |
 | 5.19 Classificação e busca em português | R3 | Média | Alto | Baixo |
@@ -414,11 +423,16 @@ A priorização segue uma Matriz de Impacto × Esforço por recurso. A prioridad
 | 5.21 Histórico de publicações | R3 | Média | Alto | Baixo |
 | 5.22 Link da Música para o Artigo | R3 | Média | Baixo | Baixo |
 | 5.23 Leitura offline | R3 | Média | Baixo | Alto |
+| 5.32 Favoritas | R3 | Média | Baixo | Baixo |
+| 5.33 Consulta da Escala pelos Membros | R3 | Média | Alto | Baixo |
 | 5.24 Sugestões para a missa | R4 | Média | Alto | Baixo |
 | 5.25 Ver a própria escala | R4 | Média | Alto | Baixo |
 | 5.26 Avisar falta pelo WhatsApp | R4 | Média | Alto | Baixo |
+| 5.34 Responsável obrigatório | R4 | Média | Alto | Baixo |
 | 5.29 Falta registrada no app | Backlog | Baixa | Baixo | Alto |
-| 5.30 Notificação de escala publicada | Backlog | Baixa | Baixo | Alto |
+| 5.35 Compartilhar cifra no Android | Backlog | Baixa | Baixo | Baixo |
+| 5.36 Rolagem automática da Cifra | Backlog | Baixa | Baixo | Baixo |
+| 5.37 Listas pessoais | Backlog | Baixa | Baixo | Baixo |
 
 ---
 
@@ -426,7 +440,7 @@ A priorização segue uma Matriz de Impacto × Esforço por recurso. A prioridad
 
 ### 9.1 Padrões aplicáveis
 
-- **LGPD (Lei nº 13.709/2018):** o sistema coleta só nome e e-mail, mostra um aviso de privacidade no cadastro e permite que o usuário exclua a própria conta. Os backups são criptografados antes de sair do servidor.
+- **LGPD (Lei nº 13.709/2018):** o sistema coleta das contas só nome e e-mail e guarda também os nomes das Duplas e dos Solistas e os telefones do rodapé da Escala. Mostra um aviso de privacidade no cadastro, permite que o usuário exclua a própria conta e só grava o cookie de visitas da área pública com consentimento. Os backups são criptografados antes de sair do servidor.
 - **Direitos autorais:** os documentos da Santa Sé estão disponíveis em vatican.va, e as traduções e publicações da CNBB têm direitos de editora. Os Artigos usam palavras próprias, citações curtas entre aspas com a referência (ex.: IGMR 47–48) e link para a fonte oficial.
 
 ### 9.2 Requisitos de sistema
@@ -497,6 +511,7 @@ Definido pela Matriz de Impacto × Esforço: esforço baixo ou alto por item (Se
 - **Conteúdo litúrgico incorreto nos Artigos:** mitigado pela revisão antes da publicação.
 - **Citações erradas ou inventadas pela IA:** o agente de IA que escreve os Artigos pode errar o número do parágrafo citado ou atribuir a um Documento algo que ele não diz, o que compromete a credibilidade de textos que se apresentam como baseados em fontes de autoridade. Mitigação: cada Citação tem link para a fonte oficial, e o revisor confere cada uma contra a fonte antes de aprovar (ADR 0001).
 - **Direitos autorais das Cifras:** risco baixo, mas não nulo (Seção 6).
+- **Sites de cifras bloqueiam a importação:** o Cifra Club e o cifras.com.br recusaram o acesso automático num teste de dezembro/2026. Mitigação: importador único por link, com copiar e colar a página como alternativa; o sistema não contorna os bloqueios.
 - **Perda de dados:** perder o histórico de escalas quebra a cópia do mês seguinte. Mitigação: backup diário fora da VM, volume Docker nomeado e teste de restore.
 
 ### 11.5 Estabilidade

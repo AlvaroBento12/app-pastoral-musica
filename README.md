@@ -28,6 +28,7 @@ Em fase de documentação. O desenvolvimento ainda não começou.
 
 - [Glossário do domínio (CONTEXT.md)](CONTEXT.md)
 - [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md)
+- [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md)
 - [Decisões de arquitetura (ADRs)](docs/adr/)
 
 ## Autor
