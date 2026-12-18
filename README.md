@@ -29,6 +29,8 @@ Em fase de documentação. O desenvolvimento ainda não começou.
 - [Glossário do domínio (CONTEXT.md)](CONTEXT.md)
 - [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md)
 - [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md)
+- [Arquitetura C4 — Nível 1 (Contexto)](docs/arquitetura/c4-nivel-1-contexto.md)
+- [Arquitetura C4 — Nível 2 (Containers)](docs/arquitetura/c4-nivel-2-containers.md)
 - [Decisões de arquitetura (ADRs)](docs/adr/)
 
 ## Autor
