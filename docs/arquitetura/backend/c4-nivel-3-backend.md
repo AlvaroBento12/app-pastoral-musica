@@ -8,8 +8,20 @@
 > Django e os módulos que o formam. O Nível 1 (Contexto) está em
 > [c4-nivel-1-contexto.md](../c4-nivel-1-contexto.md). As pessoas, os sistemas
 > externos e os outros containers são os mesmos dos níveis anteriores, e só
-> aparecem aqui os que falam direto com algum componente. O Nível 4 (Code)
-> fica para depois, quando fizer diferença para a implementação.
+> aparecem aqui os que falam direto com algum componente.
+>
+> O Nível 4 (Code) detalha cada app em diagramas de classes, um arquivo por
+> app, nesta mesma pasta:
+>
+> - [c4-nivel-4-contas.md](c4-nivel-4-contas.md) — Contas e Permissões e
+>   Registro de Ações;
+> - [c4-nivel-4-escala.md](c4-nivel-4-escala.md) — Escala e Gerador de PDF;
+> - [c4-nivel-4-calendario.md](c4-nivel-4-calendario.md) — Calendário
+>   Litúrgico;
+> - [c4-nivel-4-musica-na-liturgia.md](c4-nivel-4-musica-na-liturgia.md) —
+>   Artigos e Documentos e Contador de Visitas;
+> - [c4-nivel-4-biblioteca.md](c4-nivel-4-biblioteca.md) — Biblioteca e
+>   Importador de Cifras.
 >
 > Este é um documento único para todo o backend. A PWA, a Rotina de Backup e
 > o Banco de Dados não são abertos neste nível.

@@ -5,8 +5,8 @@
 > e do [Documento de Requisitos](../requisitos/documento-de-requisitos-pastoral.md)
 > (versão 1.0). O Nível 2 (Containers) está em
 > [c4-nivel-2-containers.md](c4-nivel-2-containers.md), e o Nível 3 (Componentes do
-> backend), em [c4-nivel-3-backend.md](backend/c4-nivel-3-backend.md). O Nível 4 (Code) fica
-> para depois, quando fizer diferença para a implementação.
+> backend), em [c4-nivel-3-backend.md](backend/c4-nivel-3-backend.md). Os diagramas do
+> Nível 4 (Code) do backend estão na mesma pasta do Nível 3.
 >
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md`](../adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md),

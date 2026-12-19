@@ -7,7 +7,7 @@
 > (Contexto), que está em [c4-nivel-1-contexto.md](c4-nivel-1-contexto.md); as pessoas e os
 > sistemas externos são os mesmos dos dois níveis. O Nível 3 (Componentes do
 > backend) abre a Aplicação Django e está em [c4-nivel-3-backend.md](backend/c4-nivel-3-backend.md).
-> O Nível 4 (Code) fica para depois, quando fizer diferença para a implementação.
+> Os diagramas do Nível 4 (Code) do backend estão na mesma pasta do Nível 3.
 >
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md`](../adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md),
