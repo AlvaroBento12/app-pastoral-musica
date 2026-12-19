@@ -342,8 +342,8 @@ True`); os `DateField` são dias no fuso de Brasília (RNF09).
 Os campos de escolha (`choices`) são gravados em minúsculas no banco
 (`em_montagem`); os enums dos diagramas de classes (`EM_MONTAGEM`) são os
 nomes no Python. Os tamanhos dos `CharField` que o Documento de Requisitos
-não fixa são propostas deste documento: largos o bastante para os casos
-reais e conferidos de novo nos serializers.
+não fixa foram definidos aqui: largos o bastante para os casos reais e
+conferidos de novo nos serializers. *(decidido em 19/12/2026)*
 
 Entre parênteses, ao lado do nome, a release em que a tabela entra; as sem
 indicação são da R1.
@@ -369,7 +369,7 @@ Conta pessoal de quem usa a área restrita; é o model de usuário do projeto
 
 `is_active` e `is_staff`, que o Django e o Django Admin consultam, são
 propriedades do model calculadas a partir de `estado` e `papel`, e não
-colunas. *(proposta deste documento)*
+colunas. *(decidido em 19/12/2026)*
 
 ### `TENTATIVA_LOGIN`
 
@@ -457,7 +457,7 @@ Distribuição mensal das Equipes pelas Missas de um mês.
 | `criada_em` | DateTimeField | NOT NULL, auto | Data da criação. |
 | — | — | **UNIQUE** (`mes`, `ano`) | Uma Escala por mês (RN03). |
 | — | — | **UNIQUE** parcial (`estado`) `WHERE estado = 'em_montagem'` | No máximo uma Escala em montagem (RN03). |
-| — | — | **UNIQUE** parcial (`eh_partida`) `WHERE eh_partida` | No máximo uma Escala de partida (RF10). *(proposta deste documento)* |
+| — | — | **UNIQUE** parcial (`eh_partida`) `WHERE eh_partida` | No máximo uma Escala de partida (RF10). *(decidido em 19/12/2026)* |
 
 ### `CELULA`
 
@@ -550,7 +550,7 @@ Pedido do Responsável para desativar a sua Equipe (RF20.3).
 | `estado` | CharField(10) | NOT NULL, choices, default `pendente` | `pendente` \| `aprovado` \| `recusado`. |
 | `criado_em` | DateTimeField | NOT NULL, auto | Data do pedido. |
 | `decidido_em` | DateTimeField | nullable, **CHECK** nulo se e só se `estado = 'pendente'` | Data da decisão do Coordenador ou do Admin. |
-| — | — | **UNIQUE** parcial (`equipe_id`) `WHERE estado = 'pendente'` | Um pedido pendente por Equipe. *(proposta deste documento)* |
+| — | — | **UNIQUE** parcial (`equipe_id`) `WHERE estado = 'pendente'` | Um pedido pendente por Equipe. *(decidido em 19/12/2026)* |
 
 ### `DATA_ESPECIAL`
 
@@ -646,7 +646,7 @@ Contagens agregadas de leituras por Artigo, dia e origem (RF26, RN21).
 | Campo | Tipo | Constraints | Descrição |
 |---|---|---|---|
 | `id` | BigAutoField | PK | Identificador interno. |
-| `artigo_id` | ForeignKey → `ARTIGO` | NOT NULL, `ON DELETE CASCADE` | Artigo lido. *(proposta deste documento: as contagens saem com o Artigo)* |
+| `artigo_id` | ForeignKey → `ARTIGO` | NOT NULL, `ON DELETE CASCADE` | Artigo lido; as contagens saem com o Artigo. *(decidido em 19/12/2026)* |
 | `dia` | DateField | NOT NULL | Dia da leitura, no fuso de Brasília. |
 | `origem` | CharField(253) | NOT NULL | Só o domínio do *referer* (ex.: `google.com`) ou `direto`. Nunca o endereço completo nem o IP (RI12). |
 | `leituras` | PositiveIntegerField | NOT NULL, default `0` | Somado com `F('leituras') + 1` num *upsert*, sem ler antes. |
@@ -851,7 +851,7 @@ perder dados de Escalas, contas e acervo (L16).
    `reverse_sql` correspondente. Só depois vêm o `SearchVectorField`, os
    índices GIN e o índice de trigramas. Criar extensão exige que o usuário do
    banco seja dono do banco (como no container do projeto); se a hospedagem
-   mudar, isso precisa ser revisto. *(proposta deste documento)*
+   mudar, isso precisa ser revisto. *(decidido em 19/12/2026)*
 
 3. **Só migrations geradas pelo Django, revisadas antes do merge.**
    `makemigrations` gera; o `RunSQL` cru fica restrito ao item 2. As
@@ -916,7 +916,7 @@ perder dados de Escalas, contas e acervo (L16).
     "Os Cristãos Tinham Tudo em Comum", o sinal de que a configuração de busca
     voltou. Depois do restore, o `createcachetable` do item 8 precisa ser
     rodado de novo se a tabela de cache tiver ficado de fora do dump.
-    *(proposta deste documento)*
+    *(decidido em 19/12/2026)*
 
 12. **Testes contra o banco real.** A suíte do backend (RNF07) roda contra o
     PostgreSQL do CI, nunca contra SQLite, para que as constraints parciais,
