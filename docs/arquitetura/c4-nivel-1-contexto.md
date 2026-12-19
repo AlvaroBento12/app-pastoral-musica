@@ -4,8 +4,9 @@
 > Pastoral da Música, a partir do [Documento de Visão](../requisitos/documento-de-visao-pastoral.md) (versão 1.1)
 > e do [Documento de Requisitos](../requisitos/documento-de-requisitos-pastoral.md)
 > (versão 1.0). O Nível 2 (Containers) está em
-> [c4-nivel-2-containers.md](c4-nivel-2-containers.md). Os Níveis 3 (Components) e 4 (Code)
-> ficam para depois, quando fizerem diferença para a implementação.
+> [c4-nivel-2-containers.md](c4-nivel-2-containers.md), e o Nível 3 (Componentes do
+> backend), em [c4-nivel-3-backend.md](backend/c4-nivel-3-backend.md). O Nível 4 (Code) fica
+> para depois, quando fizer diferença para a implementação.
 >
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md`](../adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md),

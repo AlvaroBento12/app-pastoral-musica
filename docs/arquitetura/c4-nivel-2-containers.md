@@ -5,8 +5,9 @@
 > e do [Documento de Requisitos](../requisitos/documento-de-requisitos-pastoral.md)
 > (versão 1.0). Ele detalha o sistema mostrado no Nível 1
 > (Contexto), que está em [c4-nivel-1-contexto.md](c4-nivel-1-contexto.md); as pessoas e os
-> sistemas externos são os mesmos dos dois níveis. Os Níveis 3 (Components) e
-> 4 (Code) ficam para depois, quando fizerem diferença para a implementação.
+> sistemas externos são os mesmos dos dois níveis. O Nível 3 (Componentes do
+> backend) abre a Aplicação Django e está em [c4-nivel-3-backend.md](backend/c4-nivel-3-backend.md).
+> O Nível 4 (Code) fica para depois, quando fizer diferença para a implementação.
 >
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md`](../adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md),
@@ -220,7 +221,8 @@ fora da aplicação [SSH na VM]"| db
   módulo do calendário. Calendário litúrgico (`dateutil.easter` e a tabela de
   Datas especiais), geração do PDF (WeasyPrint), importador de Cifras e
   contador de visitas são módulos dentro desse container, e não containers
-  próprios. Esse detalhamento é assunto do Nível 3.
+  próprios. Esse detalhamento está no
+  [Nível 3](backend/c4-nivel-3-backend.md).
 - **O importador de Cifras é a única saída do servidor para endereços
   informados por usuários**, e por isso é protegido contra SSRF: só `http` e
   `https`, sem endereços internos, de loopback ou de rede privada, com tempo
