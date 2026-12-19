@@ -8,6 +8,7 @@
 > sistemas externos são os mesmos dos dois níveis. O Nível 3 (Componentes do
 > backend) abre a Aplicação Django e está em [c4-nivel-3-backend.md](backend/c4-nivel-3-backend.md).
 > Os diagramas do Nível 4 (Code) do backend estão na mesma pasta do Nível 3.
+> O Nível 3 do frontend abre a PWA e está em [c4-nivel-3-frontend.md](frontend/c4-nivel-3-frontend.md).
 >
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md`](../adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md),
