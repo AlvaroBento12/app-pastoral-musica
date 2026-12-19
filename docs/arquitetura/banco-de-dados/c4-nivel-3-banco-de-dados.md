@@ -16,8 +16,8 @@
 >
 > Este nível mostra só as entidades e os relacionamentos, sem colunas. O
 > Nível 4 do banco (diagrama entidade-relacionamento completo, dicionário de
-> dados, constraints e estratégia de migração) ficará nesta mesma pasta, em
-> `c4-nivel-4-banco-de-dados.md`. *(a fazer)*
+> dados, constraints e estratégia de migração) está em
+> [`c4-nivel-4-banco-de-dados.md`](c4-nivel-4-banco-de-dados.md).
 
 As 26 entidades estão em dois diagramas, para que cada um fique abaixo de 20
 entidades, seguindo a skill c4-architecture: **3a** Contas, Escala e
@@ -101,7 +101,7 @@ erDiagram
   Cada Escala guarda os seus Nomes litúrgicos (editáveis só nela, RF12.3) e
   o seu Rodapé (copiado da anterior, RF16). O Rodapé é `o{` porque a Escala
   de partida não tem Rodapé: ele é definido na primeira Escala montada no
-  app. O limite de 3 contatos é conferido pela aplicação.
+  app. O limite de 3 contatos é garantido também pelo banco (ver o Nível 4).
 - **Só uma Escala em montagem por vez, e uma Escala por mês** (RN03): as
   duas regras são constraints do banco (`UNIQUE (mes, ano)` e um índice
   único parcial sobre o estado `EM_MONTAGEM`). Excluir a Escala em montagem
@@ -207,3 +207,6 @@ Django, que depende do hash da senha (Nível 4 de Contas, 4b).
   [Biblioteca](../backend/c4-nivel-4-biblioteca.md).
 - ADRs em [`docs/adr/`](../../adr/), em especial a 0001 (versões do Artigo e
   Link de prévia).
+- [`c4-nivel-4-banco-de-dados.md`](c4-nivel-4-banco-de-dados.md) — Nível 4
+  (diagrama entidade-relacionamento completo, dicionário de dados,
+  constraints e estratégia de migração), que detalha este arquivo.
