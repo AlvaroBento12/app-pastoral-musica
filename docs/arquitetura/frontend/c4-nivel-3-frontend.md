@@ -8,7 +8,8 @@
 > o estado e os serviços que a formam. O Nível 1 (Contexto) está em
 > [c4-nivel-1-contexto.md](../c4-nivel-1-contexto.md), e o Nível 3 do backend,
 > que a PWA consome, em [c4-nivel-3-backend.md](../backend/c4-nivel-3-backend.md).
-> O Nível 4 (Code) do frontend fica para depois, nesta mesma pasta.
+> Os fluxos detalhados do Nível 4 (Code) do frontend estão em
+> [c4-nivel-4-frontend.md](c4-nivel-4-frontend.md).
 >
 > A **área pública** (Música na Liturgia) não faz parte da PWA: é
 > renderizada pela Aplicação Django em templates e está no
@@ -479,37 +480,39 @@ aparelho: esses dados só existem em memória, enquanto a tela está aberta
 
 ## Rastreabilidade — componentes × requisitos
 
-| Componente | Requisitos atendidos |
-|---|---|
-| `App` (raiz) | RF39, RN12 |
-| `Router` | RN12, RNF05, RI04 |
-| `AvisoConexao` | RF35 |
-| `AvisoNovaVersao` | RF39 |
-| Telas de Conta | RF01, RF03, RF04, RF05, RF08, RNF08.1 |
-| Telas de Gestão de contas | RF02, RF07, RF41 |
-| Telas de Montagem da Escala | RF09–RF18, RF13.1, RF20, RN01–RN04, RN08, RN09, RN19 |
-| Telas de Consulta da Escala | RF19, RF37, RF38, RI08 |
-| Telas da Biblioteca | RF27, RF28, RF30–RF34, RN20, RN22 |
-| Leitor de Cifra | RF29 |
-| Sugestões para a missa | RF36, RN18 |
-| Relatório de visitas | RF26.3 |
-| `sessaoStore` | RF03, RF04, RNF05 |
-| `contasStore` | RF02, RF07, RF41 |
-| `escalaStore` | RF09–RF20, RF37 |
-| `bibliotecaStore` | RF27, RF28, RF30–RF34, RF36 |
-| `acervoOfflineStore` | RF35, RF03.4 |
-| `preferenciasCifraStore` | RF29.3 |
-| `visitasStore` | RF26.3 |
-| `motorCifra` | RF29.1, RF29.2, RN16, RN17 |
-| `apiClient` | RNF05, RNF09, RF14.2 |
-| Service Worker | RF39, RF35, ADR 0003 |
+| Componente | Requisitos atendidos | Nível 4? |
+|---|---|---|
+| `App` (raiz) | RF39, RN12 | — |
+| `Router` | RN12, RNF05, RI04 | — |
+| `AvisoConexao` | RF35 | — |
+| `AvisoNovaVersao` | RF39 | — |
+| Telas de Conta | RF01, RF03, RF04, RF05, RF08, RNF08.1 | — |
+| Telas de Gestão de contas | RF02, RF07, RF41 | — |
+| Telas de Montagem da Escala | RF09–RF18, RF13.1, RF20, RN01–RN04, RN08, RN09, RN19 | ✅ 4a, 4b |
+| Telas de Consulta da Escala | RF19, RF37, RF38, RI08 | ✅ 4f |
+| Telas da Biblioteca | RF27, RF28, RF30–RF34, RN20, RN22 | ✅ 4c |
+| Leitor de Cifra | RF29 | ✅ 4e |
+| Sugestões para a missa | RF36, RN18 | — |
+| Relatório de visitas | RF26.3 | — |
+| `sessaoStore` | RF03, RF04, RNF05 | ✅ 4d |
+| `contasStore` | RF02, RF07, RF41 | — |
+| `escalaStore` | RF09–RF20, RF37 | ✅ 4a, 4b, 4f |
+| `bibliotecaStore` | RF27, RF28, RF30–RF34, RF36 | ✅ 4c |
+| `acervoOfflineStore` | RF35, RF03.4 | ✅ 4d, 4e |
+| `preferenciasCifraStore` | RF29.3 | ✅ 4e |
+| `visitasStore` | RF26.3 | — |
+| `motorCifra` | RF29.1, RF29.2, RN16, RN17 | ✅ 4c, 4e |
+| `simplificadorAcorde` | RF29.2, RN16 | ✅ 4e |
+| `apiClient` | RNF05, RNF09, RF14.2 | ✅ 4a–4d |
+| Service Worker | RF39, RF35, ADR 0003 | — |
+| `avisoFalta` | RF38, RI08, RNF08.2 | ✅ 4f |
 
 ## Notas gerais
 
 - Estes diagramas são uma **proposta de decomposição inicial**, não uma
   decisão de arquitetura registrada. Ajuste-os se a implementação, feita
   com TDD (RNF07), mostrar um desenho melhor.
-- **Candidatos ao Nível 4 do frontend**, quando fizer diferença para a
-  implementação: a montagem da Escala com a edição simultânea, o Leitor de
-  Cifra (transposição e simplificação), o acervo offline e o cadastro de
-  Cifra com a importação por link e o copiar e colar.
+- **Nível 4 do frontend** ([c4-nivel-4-frontend.md](c4-nivel-4-frontend.md)):
+  montagem da Escala com a edição simultânea (4a), prévia, publicação e PDF
+  (4b), cadastro de Cifra com a importação (4c), acervo offline e saída da
+  conta (4d), Leitor de Cifra (4e) e Avisar falta (4f).
