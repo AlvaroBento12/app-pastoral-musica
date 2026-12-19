@@ -841,7 +841,7 @@ O sistema deve tratar como dados pessoais, conforme a LGPD: o nome e o e-mail da
 
 - **RNF08.1 Aviso de privacidade:** mostrado no cadastro, com ciência obrigatória, e publicado numa página própria. Informa as finalidades (organização da pastoral, Escala, Biblioteca e contagem de visitas), a base legal de legítimo interesse para os nomes e telefones da Escala, que o nome de quem incluiu Músicas e Cifras continua no acervo depois da exclusão da conta (RNF08.4), o uso do cookie de visitas e o e-mail de contato do projeto. O responsável indicado é o desenvolvedor.
 - **RNF08.2 Dados de terceiros:** os Nomes de pessoa e os telefones do rodapé só aparecem na área restrita e no PDF da Escala, nunca na área pública. Quem pedir a remoção, pelo e-mail de contato, é atendido pelo Admin.
-- **RNF08.3 Retenção:** a Conta pendente sem decisão é excluída em 30 dias (RF02.4); os backups ficam guardados por 30 dias (RF40); os registros de visitas guardam só contagens agregadas por Artigo, dia e origem, sem IP.
+- **RNF08.3 Retenção:** a Conta pendente sem decisão é excluída em 30 dias (RF02.4); os backups ficam guardados por 30 dias (RF40); os registros de visitas guardam só contagens agregadas por Artigo, dia e origem, sem IP; a marca temporária do visitante único (RN21) é apagada no dia seguinte.
 - **RNF08.4 Exclusão:** a conta excluída (RF08) tem o e-mail e a senha apagados na hora; o nome continua como texto nas Músicas, nas Cifras e no Histórico de publicações, como informado no aviso; a pedido da pessoa, o Admin troca esse nome por "Membro da pastoral". Os dados da conta excluída somem dos backups no prazo de retenção.
 - **RNF08.5 Cookies:** a área pública só grava o cookie de visitas depois do consentimento (RF26.1); os cookies de sessão da área restrita são essenciais e dispensam consentimento.
 
@@ -1213,7 +1213,8 @@ A simplificação é só de exibição e combina com a transposição (transpõe
 - **Leitura:** cada carregamento da página de um Artigo Publicado, exceto os feitos por robôs conhecidos (identificados pelo *user agent*) e pelo Link de prévia.
 - **Visitante único:** com o cookie aceito, cada identificador aleatório conta uma vez por Artigo por dia.
 - **Origem:** o domínio da página de referência informado pelo navegador (ex.: `google.com`) ou, sem ele, "direto".
-- Os dados guardados são só contagens por Artigo, dia e origem. Nenhum IP é guardado; o identificador do cookie não é ligado a nenhuma conta.
+- **Marca do visitante único:** para contar o identificador uma vez só por Artigo por dia, o sistema guarda, durante o dia, uma marca com o hash do identificador, do Artigo e do dia, nunca o identificador em claro. As marcas são apagadas no dia seguinte; as contagens ficam.
+- Os dados guardados de forma permanente são só contagens por Artigo, dia e origem. Nenhum IP é guardado; o identificador do cookie e a marca não são ligados a nenhuma conta.
 
 #### RN22 — Música e Cifra
 
