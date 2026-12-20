@@ -1,38 +1,159 @@
 # App da Pastoral da Música
 
-> Nome provisório.
+> PWA que reúne a escala mensal dos músicos, textos públicos sobre a música na liturgia e uma biblioteca de cifras da Pastoral da Música da Paróquia São Sebastião (Gama, Brasília-DF).
 
-PWA da Pastoral da Música da Paróquia São Sebastião (Gama, Brasília-DF). Abre no navegador e pode ser instalado no celular.
+**Nome provisório.** Projeto pessoal, sem fins lucrativos, desenvolvido por uma pessoa só (back-end, front-end, banco de dados, infraestrutura e documentação).
 
-## Módulos
+📌 **Situação:** em fase de documentação. O desenvolvimento ainda não começou.
 
-| Release | Módulo | Descrição |
+📘 **Documentação:** na pasta [`docs/`](docs/) e no [glossário do domínio](CONTEXT.md) (ver [Documentação](#documentação)).
+
+---
+
+## Sumário
+
+- [Sobre o projeto](#sobre-o-projeto)
+- [Releases e funcionalidades](#releases-e-funcionalidades)
+- [Quem pode usar](#quem-pode-usar)
+- [Hospedagem planejada](#hospedagem-planejada)
+- [Documentação](#documentação)
+- [Tecnologias](#tecnologias)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Fluxo de trabalho](#fluxo-de-trabalho)
+- [Uso de IA no projeto](#uso-de-ia-no-projeto)
+- [Licença](#licença)
+- [Autor](#autor)
+
+---
+
+## Sobre o projeto
+
+A Pastoral da Música da Paróquia São Sebastião escala músicos para cerca de 70 missas por mês. Hoje a escala é montada à mão pelo Coordenador, num modelo em Word ou Excel, e enviada em PDF no grupo de WhatsApp. Como as datas e os nomes das equipes são digitados mês a mês, aparecem erros, e o histórico das escalas não é reaproveitado. Além disso, não existe um acervo comum de cifras (o que gera tons trocados e cifras divergentes), e a comunidade tem pouco acesso a explicações simples sobre o papel da música na missa.
+
+O app reúne tudo num só lugar:
+
+- **Escala mensal:** montada a partir do mês anterior, por posição do fim de semana, com as datas e os nomes litúrgicos calculados e o PDF gerado no layout atual. A montagem é determinística: não usa IA generativa;
+- **Música na Liturgia:** Artigos públicos sobre a música na missa, apoiados em documentos da Igreja, revisados antes da publicação e fáceis de compartilhar no WhatsApp;
+- **Biblioteca de músicas:** acervo de cifras alimentado pelos próprios Membros, com transposição de tom, busca e leitura offline;
+- **Visão do músico:** sugestões de músicas para cada missa, conforme o tempo litúrgico e a parte da missa, consulta da própria escala e aviso de falta.
+
+O calendário litúrgico é calculado pelo próprio app, a partir da data da Páscoa, e é usado pela Escala, pela Música na Liturgia e pelas Sugestões.
+
+## Releases e funcionalidades
+
+| Release | Prioridade | Data | Conteúdo |
+|---|---|---|---|
+| **R1 — Contas e Escala mensal** | Compromisso | 12/02/2027 | Cadastro com aprovação, papéis, desativação e exclusão da conta · Equipes e Escala de partida · Nova escala por cópia do mês anterior · nomes litúrgicos e avisos de Datas especiais · trocas, Missas especiais e Rodapé · publicação, PDF e histórico das escalas |
+| **R2 — Música na Liturgia** | Compromisso | 12/02/2027 | Artigos públicos com Documentos e Citações · navegação pública · prévia de links no WhatsApp · contador de visitas com consentimento |
+| **R3 — Biblioteca de músicas** | Desejável | 12/02/2027 | Cadastro de Músicas e Cifras (com importação por link) · transposição e simplificação · busca e filtros · moderação e Histórico de publicações · Favoritas · leitura offline · consulta da Escala pelos Membros |
+| **R4 — Visão do músico** | Desejável | 12/02/2027 | Sugestões para a missa · Minhas missas · aviso de falta · Responsável da Equipe |
+
+A meta é que a escala de **março/2027** já seja gerada pelo app. O detalhamento por requisito está no [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md) (Seção 7, *Resumo por Release*).
+
+## Quem pode usar
+
+| Perfil | Como acessa | O que pode fazer |
 |---|---|---|
-| R1 | Contas e Escala mensal | Cadastro com aprovação e montagem da Escala do mês, com geração do PDF |
-| R2 | Música na Liturgia | Área pública com textos sobre a música na missa, apoiados em documentos da Igreja |
-| R3 | Biblioteca de músicas | Acervo de cifras para os membros, com transposição de tom e busca |
-| R4 | Visão do músico | Sugestões para a missa, consulta da própria escala e aviso de falta |
+| **Visitante** | Sem login | Ler a Música na Liturgia |
+| **Membro** | Conta aprovada por um Coordenador ou pelo Admin | Consultar e alimentar a Biblioteca e, na R4, ver a escala da sua Equipe e avisar falta |
+| **Coordenador** | Papel dado pelo Admin | Tudo do Membro, montar e publicar a Escala, aprovar contas e moderar a Biblioteca |
+| **Admin** | O desenvolvedor | Acesso total: aprova contas e dá e retira o papel de Coordenador |
 
-## Situação
+Contas pendentes ou desativadas não veem conteúdo restrito. Na R1, só os Coordenadores e o Admin usam o sistema de fato; o link de cadastro é divulgado aos Membros na R3. As definições completas de cada termo estão no [glossário do domínio](CONTEXT.md).
 
-Em fase de documentação. O desenvolvimento ainda não começou.
+## Hospedagem planejada
 
-## Stack planejada
+A meta é **custo zero**, com exceção do domínio `.com.br`:
 
-- **Back-end:** Django + Django REST Framework
-- **Front-end:** Vue 3 (PWA)
-- **Banco de dados:** PostgreSQL
-- **Infraestrutura:** Docker Compose, Caddy e Gunicorn numa VM gratuita
+- **Servidor:** VM gratuita da Oracle Cloud (Always Free), com Docker Compose, Caddy, Gunicorn e o PostgreSQL num container na própria VM, sem banco gerenciado. Plano B: VM e2-micro gratuita do Google Cloud;
+- **Backup:** `pg_dump` diário, criptografado e guardado no Google Drive de uma conta do próprio projeto;
+- **E-mail:** Brevo, no plano gratuito, para os avisos de cadastro, aprovação e recuperação de senha.
+
+Essas escolhas estão no [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (Seção 4.4) e ainda vão ganhar ADRs próprias (hospedagem, backup, e-mail e monitoramento).
 
 ## Documentação
 
-- [Glossário do domínio (CONTEXT.md)](CONTEXT.md)
-- [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md)
-- [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md)
-- [Arquitetura C4 — Nível 1 (Contexto)](docs/arquitetura/c4-nivel-1-contexto.md)
-- [Arquitetura C4 — Nível 2 (Containers)](docs/arquitetura/c4-nivel-2-containers.md)
-- [Decisões de arquitetura (ADRs)](docs/adr/)
+Toda a documentação fica na pasta [`docs/`](docs/), com o glossário do domínio na raiz do repositório.
+
+| Seção | Conteúdo |
+|---|---|
+| **Domínio** | [Glossário do domínio (CONTEXT.md)](CONTEXT.md) |
+| **Requisitos** | [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (v1.1) · [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md) (v1.0) |
+| **Arquitetura C4 — Níveis 1 e 2** | [Nível 1 (Contexto)](docs/arquitetura/c4-nivel-1-contexto.md) · [Nível 2 (Containers)](docs/arquitetura/c4-nivel-2-containers.md) |
+| **Arquitetura C4 — Backend** | [Nível 3 (Componentes)](docs/arquitetura/backend/c4-nivel-3-backend.md) · Nível 4: [Contas](docs/arquitetura/backend/c4-nivel-4-contas.md), [Escala](docs/arquitetura/backend/c4-nivel-4-escala.md), [Calendário Litúrgico](docs/arquitetura/backend/c4-nivel-4-calendario.md), [Música na Liturgia](docs/arquitetura/backend/c4-nivel-4-musica-na-liturgia.md) e [Biblioteca](docs/arquitetura/backend/c4-nivel-4-biblioteca.md) |
+| **Arquitetura C4 — Frontend** | [Nível 3 (Telas, estado e serviços)](docs/arquitetura/frontend/c4-nivel-3-frontend.md) · [Nível 4 (Fluxos detalhados)](docs/arquitetura/frontend/c4-nivel-4-frontend.md) |
+| **Arquitetura C4 — Banco de dados** | [Nível 3 (Entidades)](docs/arquitetura/banco-de-dados/c4-nivel-3-banco-de-dados.md) · [Nível 4 (Colunas, dicionário de dados, constraints e migração)](docs/arquitetura/banco-de-dados/c4-nivel-4-banco-de-dados.md) |
+| **Decisões de arquitetura (ADRs)** | [0001 Artigos em Markdown, com revisão por link de prévia](docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md) · [0002 Workflow de branches e uso de agentes de IA](docs/adr/0002-workflow-de-branches-e-revisao-por-agente.md) · [0003 Área pública renderizada no servidor e área restrita em PWA](docs/adr/0003-area-publica-renderizada-no-servidor.md) |
+| **Skills de IA** | [Skills usadas no projeto](skills/README.md) |
+
+### Ordem de leitura sugerida
+
+1. [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md): o problema, os usuários e o escopo de cada release;
+2. [Glossário do domínio](CONTEXT.md): os termos usados em todos os outros documentos;
+3. [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md): requisitos funcionais, não funcionais e inversos, regras de negócio e rastreabilidade;
+4. Arquitetura C4, do [Nível 1](docs/arquitetura/c4-nivel-1-contexto.md) ao Nível 4, e as [ADRs](docs/adr/).
+
+## Tecnologias
+
+| Camada | Tecnologia |
+|---|---|
+| Backend | Django + Django REST Framework, com o Django Admin para a escrita dos Artigos e a administração |
+| Área pública | Templates do Django, com o mínimo de JavaScript ([ADR 0003](docs/adr/0003-area-publica-renderizada-no-servidor.md)) |
+| Área restrita | Vue 3 (PWA), com Vite, Vue Router e Pinia |
+| Geração do PDF da Escala | WeasyPrint |
+| Banco de dados | PostgreSQL em desenvolvimento, no CI e em produção, via Docker |
+| Infraestrutura | Docker Compose, Caddy e Gunicorn numa VM gratuita |
+| E-mail | Brevo (plano gratuito) |
+| Documentação | Markdown + Mermaid (diagramas C4) |
+
+A stack é planejada: as versões e as ferramentas de teste e de CI serão fixadas quando o desenvolvimento começar.
+
+## Estrutura do repositório
+
+```
+.
+├── docs/
+│   ├── requisitos/          # Documento de Visão e Documento de Requisitos
+│   ├── arquitetura/         # C4: níveis 1 e 2 na raiz
+│   │   ├── backend/         # nível 3 e níveis 4 (um por app Django)
+│   │   ├── frontend/        # níveis 3 e 4 da PWA
+│   │   └── banco-de-dados/  # níveis 3 e 4 do PostgreSQL
+│   └── adr/                 # decisões de arquitetura
+├── skills/                  # skills do Claude Code usadas no projeto
+├── CONTEXT.md               # glossário do domínio
+└── README.md
+```
+
+## Fluxo de trabalho
+
+O processo segue o do projeto [Bandejão](https://github.com/unb-mds/2026-2-Bandejao-UnB) (GitFlow, TDD e CI/CD), adaptado a um projeto solo ([ADR 0002](docs/adr/0002-workflow-de-branches-e-revisao-por-agente.md)):
+
+| Branch | Papel |
+|---|---|
+| `main` | Código em produção. Recebe merge só da `develop`, no fechamento de cada release, com tag |
+| `develop` | Integração do trabalho em andamento |
+| `docs` | Branch de longa duração para a documentação que não depende de código, com PRs recorrentes para a `develop` |
+| `feature/…`, `fix/…`, `copilot/…` | Uma funcionalidade ou correção, criada a partir da `develop` |
+
+A `main` e a `develop` exigem pull request e, quando o CI existir, CI aprovado. Como não há outro desenvolvedor para revisar, a revisão dos PRs é feita por agentes de IA, de preferência pelo agente que não escreveu a mudança, e **o merge é sempre feito pelo desenvolvedor**.
+
+O repositório é público: **nenhum dado pessoal** (nomes, telefones, escalas reais) entra em commits.
+
+## Uso de IA no projeto
+
+O projeto usa o Claude Code e o GitHub Copilot como apoio, sempre com revisão humana:
+
+- os dois agentes podem escrever código e documentação e revisar PRs, mas não decidem o merge ([ADR 0002](docs/adr/0002-workflow-de-branches-e-revisao-por-agente.md));
+- os Artigos da Música na Liturgia são escritos por um agente de IA orientado pelo desenvolvedor e revisados por alguém da pastoral, ou por um padre ou diácono, antes da publicação ([ADR 0001](docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md));
+- as skills usadas na documentação e no desenvolvimento estão em [`skills/`](skills/README.md).
+
+## Licença
+
+- **Código:** MIT;
+- **Artigos da Música na Liturgia:** CC BY-NC-SA 4.0 (outras paróquias podem reutilizá-los com crédito, sem uso comercial e com a mesma licença). As citações dos documentos da Igreja seguem as regras de cada editora.
+
+Detalhes no [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (Seção 4.5).
 
 ## Autor
 
-Álvaro Bento
+**Álvaro Bento** — estudante de Engenharia de Software e músico da Pastoral da Música.
