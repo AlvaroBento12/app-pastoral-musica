@@ -274,7 +274,7 @@ O app é um sistema web (PWA) independente e autocontido, com uma área pública
 - **Dependência:** escalas reais de exemplo, fornecidas pelo desenvolvedor, para a carga inicial das Equipes e da Escala de partida (5.5). Sem elas, a primeira escala do app seria montada do zero.
 - **Dependência:** apresentação do projeto à Coordenação antes de a Música na Liturgia ser divulgada. O Coordenador decide se é preciso levá-lo também ao pároco. Até essa aprovação, o sistema pode estar no ar, mas os Artigos não são divulgados.
 - **Dependência:** revisão de cada Artigo por alguém da pastoral ou por um padre ou diácono antes da publicação. O revisor confere o texto e cada Citação contra a fonte oficial.
-- **Suposição:** os Artigos são escritos por um agente de IA orientado pelo desenvolvedor, e não digitados à mão (ADR 0001).
+- **Suposição:** os Artigos são escritos pelo desenvolvedor com auxílio de um agente de IA, e não digitados do zero à mão; nenhum Artigo é publicado sem revisão humana (ADR 0001).
 - **Dependência:** disponibilidade da VM gratuita na nuvem (4.4 e Seção 6).
 - **Suposição:** os Coordenadores adotam o app no lugar do modelo em Word ou Excel a partir da escala de março/2027.
 - **Suposição:** os Membros publicam Músicas e Cifras de boa-fé. A publicação é imediata e a moderação é feita depois, com o apoio do histórico de publicações.
@@ -292,7 +292,9 @@ O app é um projeto pessoal, sem fins lucrativos e sem cobrança de uso. A meta 
 
 ### 4.5 Licenciamento e instalação
 
-O repositório é público no GitHub. O **código** é licenciado sob **MIT**. Os **Artigos** da Música na Liturgia são licenciados sob **CC BY-NC-SA 4.0**: outras paróquias podem reutilizá-los com crédito, sem uso comercial e com a mesma licença. As citações dos documentos da Igreja seguem as regras de direitos autorais de cada editora (Seção 9.1).
+O repositório é público no GitHub. O **código** e a **documentação** são licenciados sob **MIT** (arquivo [`LICENSE`](../../LICENSE) na raiz), exceto as skills de terceiros em `skills/`, que mantêm a licença original de cada autor. Os **Artigos** da Música na Liturgia são licenciados sob **CC BY-NC-SA 4.0**: outras paróquias podem reutilizá-los com crédito, sem uso comercial e com a mesma licença. Como os Artigos ficam no banco de dados, e não no repositório, a licença é mostrada na página de cada Artigo (RF22.1), com a atribuição "Pastoral da Música – Paróquia São Sebastião". As citações dos documentos da Igreja seguem as regras de direitos autorais de cada editora (Seção 9.1).
+
+Os Artigos são escritos **com auxílio de IA**, e não gerados 100% por ela: o desenvolvedor define o tema, a estrutura e as fontes, edita o texto e só o publica depois da revisão humana (ADR 0001). A licença cobre o texto final, resultado desse trabalho humano de escrita, edição e revisão.
 
 Por ser PWA, a instalação é opcional e feita pelo próprio usuário, direto do navegador, a partir da URL do sistema.
 
@@ -509,7 +511,7 @@ Definido pela Matriz de Impacto × Esforço: esforço baixo ou alto por item (Se
 - **Grafia diferente nos nomes das Duplas:** o mesmo nome digitado de formas diferentes (ex.: "Joao" e "João") cria Duplas duplicadas. Mitigação: sugestão de nomes já usados durante a digitação.
 - **Conteúdo inadequado ou incorreto na Biblioteca:** como a publicação é imediata, uma Cifra errada fica visível até a moderação. Mitigação: histórico de publicações e remoção pelos Coordenadores e pelo Admin.
 - **Conteúdo litúrgico incorreto nos Artigos:** mitigado pela revisão antes da publicação.
-- **Citações erradas ou inventadas pela IA:** o agente de IA que escreve os Artigos pode errar o número do parágrafo citado ou atribuir a um Documento algo que ele não diz, o que compromete a credibilidade de textos que se apresentam como baseados em fontes de autoridade. Mitigação: cada Citação tem link para a fonte oficial, e o revisor confere cada uma contra a fonte antes de aprovar (ADR 0001).
+- **Citações erradas ou inventadas pela IA:** o agente de IA usado na escrita dos Artigos pode errar o número do parágrafo citado ou atribuir a um Documento algo que ele não diz, o que compromete a credibilidade de textos que se apresentam como baseados em fontes de autoridade. Mitigação: cada Citação tem link para a fonte oficial, e o revisor confere cada uma contra a fonte antes de aprovar (ADR 0001).
 - **Direitos autorais das Cifras:** risco baixo, mas não nulo (Seção 6).
 - **Sites de cifras bloqueiam a importação:** o Cifra Club e o cifras.com.br recusaram o acesso automático num teste de dezembro/2026. Mitigação: importador único por link, com copiar e colar a página como alternativa; o sistema não contorna os bloqueios.
 - **Perda de dados:** perder o histórico de escalas quebra a cópia do mês seguinte. Mitigação: backup diário fora da VM, volume Docker nomeado e teste de restore.

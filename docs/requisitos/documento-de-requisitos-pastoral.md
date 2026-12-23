@@ -400,7 +400,7 @@ Cada requisito funcional tem um identificador único, uma descrição curta, a r
 
 ### Épico 3 — Música na Liturgia
 
-Os requisitos deste épico pertencem à R2. A área pública é renderizada no servidor (ADR 0003) e pode ser lida sem conta. Os Artigos são escritos por um agente de IA orientado pelo Admin e editados no Django Admin (ADR 0001); só o Admin cria, edita e muda o estado dos Artigos.
+Os requisitos deste épico pertencem à R2. A área pública é renderizada no servidor (ADR 0003) e pode ser lida sem conta. Os Artigos são escritos pelo Admin com auxílio de um agente de IA, editados no Django Admin e publicados só depois da revisão humana (ADR 0001); só o Admin cria, edita e muda o estado dos Artigos.
 
 #### RF21 — Ciclo de vida do Artigo
 
@@ -863,7 +863,7 @@ Requisitos inversos definem explicitamente o que o sistema **não deve** fazer, 
 
 | ID | Descrição |
 |---|---|
-| **RI01** | O sistema não deve usar IA generativa na montagem da Escala nem em nenhuma função do app. A Escala é determinística: cópia por posição e regras. Os Artigos são escritos com IA fora do app (ADR 0001). |
+| **RI01** | O sistema não deve usar IA generativa na montagem da Escala nem em nenhuma função do app. A Escala é determinística: cópia por posição e regras. Os Artigos são escritos com auxílio de IA fora do app e revisados por uma pessoa antes da publicação (ADR 0001). |
 | **RI02** | O sistema não deve receber nem guardar arquivos de áudio ou de vídeo. As gravações são só links do YouTube e do Spotify. |
 | **RI03** | O sistema não deve guardar os integrantes de um Ministério nem tentar detectar uma mesma pessoa escalada em duas Equipes no mesmo horário. |
 | **RI04** | O sistema não deve mostrar a Escala, a Biblioteca nem qualquer conteúdo restrito a Visitantes, a Contas pendentes ou a Contas desativadas. |
@@ -891,7 +891,7 @@ Requisitos inversos definem explicitamente o que o sistema **não deve** fazer, 
 | **L06** | **Grafias diferentes e homônimos nos Nomes de pessoa.** O mesmo nome digitado de formas diferentes, ou dois "Lucas", podem criar Duplas e Solistas duplicados. | Comparação que ignora maiúsculas, acentos e espaços; sugestão de nomes já usados; pedido de nome completo quando o primeiro nome já existe (RN09); unificação das grafias na carga inicial pelo Admin. |
 | **L07** | **Ministério sem integrantes.** O sistema não sabe quem pertence a cada Ministério e não detecta uma pessoa escalada em duas Equipes no mesmo horário (RI03). | Conferência pelo Coordenador, como hoje. |
 | **L08** | **Conteúdo incorreto na Biblioteca.** A publicação é imediata; uma Cifra errada fica visível até a moderação. | Histórico de publicações (RF32); ocultação e restauração pelos Coordenadores e pelo Admin (RF31). |
-| **L09** | **Citações erradas ou inventadas pela IA.** O agente que escreve os Artigos pode errar o número do parágrafo ou atribuir a um Documento algo que ele não diz. | Revisão obrigatória registrada (RF21.2); cada Citação com link para a fonte oficial, conferida pelo Revisor (ADR 0001); nova versão em revisão e tirada do ar em erro grave (RF21.4, RF21.5). |
+| **L09** | **Citações erradas ou inventadas pela IA.** O agente de IA usado na escrita dos Artigos pode errar o número do parágrafo ou atribuir a um Documento algo que ele não diz. | Revisão obrigatória registrada (RF21.2); cada Citação com link para a fonte oficial, conferida pelo Revisor (ADR 0001); nova versão em revisão e tirada do ar em erro grave (RF21.4, RF21.5). |
 | **L10** | **Hospedagem gratuita indisponível ou apertada.** A Oracle pode recusar a criação da VM por falta de capacidade; o plano B (Google Cloud e2-micro) tem só 1 GB de RAM, apertado para PostgreSQL, Django e WeasyPrint. | Tentar cedo; plano B com swap; metas de desempenho modestas (RNF01). |
 | **L11** | **Dependência do desenvolvedor.** Só uma pessoa conhece e opera o sistema, e o Admin é único e permanente. | README, ADRs e checklist de operação; backup numa conta do projeto, não pessoal; monitoramento (RF42). |
 | **L12** | **E-mail sem confirmação.** Como não há confirmação de e-mail, um e-mail digitado errado deixa a pessoa sem recuperação de senha, e alguém pode se cadastrar com o e-mail de outra pessoa. | Aprovação por quem conhece a pessoa (RF02); correção do e-mail pelo Admin (RF05.2); limite de cadastros por IP (Anexo A). |
