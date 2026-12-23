@@ -146,13 +146,14 @@ O repositório é público: **nenhum dado pessoal** (nomes, telefones, escalas r
 O projeto usa o Claude Code e o GitHub Copilot como apoio, sempre com revisão humana:
 
 - os dois agentes podem escrever código e documentação e revisar PRs, mas não decidem o merge ([ADR 0002](docs/adr/0002-workflow-de-branches-e-revisao-por-agente.md));
-- os Artigos da Música na Liturgia são escritos por um agente de IA orientado pelo desenvolvedor e revisados por alguém da pastoral, ou por um padre ou diácono, antes da publicação ([ADR 0001](docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md));
+- os Artigos da Música na Liturgia são escritos pelo desenvolvedor com auxílio de IA, e não gerados 100% por ela: o texto é editado por ele e só é publicado depois da revisão humana de alguém da pastoral, ou de um padre ou diácono ([ADR 0001](docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md));
 - as skills usadas na documentação e no desenvolvimento estão em [`skills/`](skills/README.md).
 
 ## Licença
 
-- **Código:** MIT;
-- **Artigos da Música na Liturgia:** CC BY-NC-SA 4.0 (outras paróquias podem reutilizá-los com crédito, sem uso comercial e com a mesma licença). As citações dos documentos da Igreja seguem as regras de cada editora.
+- **Código e documentação deste repositório:** [MIT](LICENSE), exceto onde indicado;
+- **Skills em [`skills/`](skills/README.md):** licença original de cada autor (MIT), com o `LICENSE` de cada uma na própria pasta;
+- **Artigos da Música na Liturgia:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br) (outras paróquias podem reutilizá-los com crédito, sem uso comercial e com a mesma licença). Os Artigos ficam no banco de dados, e não neste repositório; a licença é mostrada na página de cada Artigo. As citações dos documentos da Igreja seguem as regras de cada editora.
 
 Detalhes no [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (Seção 4.5).
 
