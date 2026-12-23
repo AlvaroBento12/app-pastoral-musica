@@ -6,7 +6,7 @@
 
 📌 **Situação:** em fase de documentação. O desenvolvimento ainda não começou.
 
-📘 **Documentação:** na pasta [`docs/`](docs/) e no [glossário do domínio](CONTEXT.md) (ver [Documentação](#documentação)).
+📘 **Documentação:** no site [alvarobento12.github.io/app-pastoral-musica](https://alvarobento12.github.io/app-pastoral-musica/#/), na pasta [`docs/`](docs/) e no [glossário do domínio](CONTEXT.md) (ver [Documentação](#documentação)).
 
 ---
 
@@ -73,7 +73,7 @@ Essas escolhas estão no [Documento de Visão](docs/requisitos/documento-de-visa
 
 ## Documentação
 
-Toda a documentação fica na pasta [`docs/`](docs/), com o glossário do domínio na raiz do repositório.
+Toda a documentação fica na pasta [`docs/`](docs/), com o glossário do domínio na raiz do repositório. Ela também é publicada como site no [GitHub Pages](https://alvarobento12.github.io/app-pastoral-musica/#/), gerado com [Docsify](https://docsify.js.org) a partir da pasta `docs/` da branch `develop`.
 
 | Seção | Conteúdo |
 |---|---|
@@ -118,7 +118,9 @@ A stack é planejada: as versões e as ferramentas de teste e de CI serão fixad
 │   │   ├── backend/         # nível 3 e níveis 4 (um por app Django)
 │   │   ├── frontend/        # níveis 3 e 4 da PWA
 │   │   └── banco-de-dados/  # níveis 3 e 4 do PostgreSQL
-│   └── adr/                 # decisões de arquitetura
+│   ├── adr/                 # decisões de arquitetura
+│   ├── index.html           # site da documentação (Docsify, GitHub Pages)
+│   └── _sidebar.md          # menu lateral do site
 ├── skills/                  # skills do Claude Code usadas no projeto
 ├── CONTEXT.md               # glossário do domínio
 └── README.md
