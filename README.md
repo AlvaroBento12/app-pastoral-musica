@@ -152,7 +152,7 @@ O projeto usa o Claude Code e o GitHub Copilot como apoio, sempre com revisão h
 ## Licença
 
 - **Código e documentação deste repositório:** [MIT](LICENSE), exceto onde indicado;
-- **Skills em [`skills/`](skills/README.md):** licença original de cada autor (MIT), com o `LICENSE` de cada uma na própria pasta;
+- **Skills em [`skills/`](skills/README.md):** licença original de cada autor (MIT ou Apache 2.0), com o `LICENSE` de cada uma na própria pasta;
 - **Artigos da Música na Liturgia:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br) (outras paróquias podem reutilizá-los com crédito, sem uso comercial e com a mesma licença). Os Artigos ficam no banco de dados, e não neste repositório; a licença é mostrada na página de cada Artigo. As citações dos documentos da Igreja seguem as regras de cada editora.
 
 Detalhes no [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (Seção 4.5).
