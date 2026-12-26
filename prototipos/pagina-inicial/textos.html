@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tempo="natal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ler textos anteriores · Música na Liturgia</title>
+<meta name="description" content="Os textos já publicados, com filtros por parte da missa e tempo litúrgico.">
+<meta property="og:title" content="Ler textos anteriores · Música na Liturgia">
+<meta property="og:description" content="Os textos já publicados, com filtros por parte da missa e tempo litúrgico.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="estilo.css">
+<script>try{var v=sessionStorage.getItem("ver");if(v)document.documentElement.dataset.tempo=v}catch(e){}</script>
+<script defer src="demo.js"></script>
+</head>
+<body>
+<div class="estola" aria-hidden="true"></div>
+
+<p class="prototipo">Protótipo<span class="longo">. Os textos e as datas de publicação são exemplos e ainda não foram revisados</span><span class="curto"> com textos de exemplo, ainda não revisados</span>. <a href="#demo">Ver em outro tempo</a></p>
+
+<header class="topo">
+  <!-- No celular, o menu "Outros conteúdos" fica aqui, atrás do ícone; funciona sem JavaScript -->
+  <details class="menu-movel">
+    <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg><span class="vh">Outros conteúdos</span></summary>
+    <nav aria-label="Outros conteúdos">
+      <p class="sumario-titulo">Outros conteúdos</p>
+      <ol>
+        <li><a href="index.html">Texto mais recente</a></li>
+        <li><a href="musica-no-tempo.html">O que muda na música <span data-campo="tempo-em">no Natal</span></a></li>
+        <li><a href="cantos.html">Cada canto tem a sua hora na missa</a></li>
+        <li><a href="textos.html" aria-current="page">Ler textos anteriores</a></li>
+        <li><a href="fontes.html">Fontes e regras de publicação dos textos</a></li>
+        <li><a href="compartilhamento.html">Compartilhamento dos textos</a></li>
+    </ol>
+    </nav>
+  </details>
+  <a class="marca" href="index.html" aria-label="Música na Liturgia, página inicial">
+    <strong>Pastoral da Música</strong><small>Paróquia São Sebastião · Gama-DF</small>
+  </a>
+  <div class="lado">
+  <p class="tempo-atual"><span data-campo="hoje-prefixo">Hoje,</span> <span data-campo="hoje">25 de dezembro</span> · <b data-campo="tempo-nome">Natal</b></p>
+  <nav class="botoes" aria-label="Área restrita">
+    <a class="btn cheio" href="/app/entrar">
+      <svg class="icone-membros" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-20 9 16)"><path d="M6.873 14.695A2.6 2.6 0 1 1 11.127 14.695A3.6 3.6 0 1 1 6.873 14.695Z"/><circle cx="9" cy="15.4" r=".9" fill="currentColor" stroke="none"/><path d="M7.9 18.7h2.2M9 10.6V4.4"/><rect x="7.9" y="1.6" width="2.2" height="2.8" rx=".5"/></g><rect x="14.2" y="14.6" width="7.4" height="6.4" rx=".8"/><path d="M15.8 14.6v-1.9a2.1 2.1 0 0 1 4.2 0v1.9"/><path d="M17.9 17.2v1.4"/></svg>
+      <span class="rotulo">Área dos membros</span>
+    </a>
+  </nav>
+  </div>
+</header>
+
+<main class="pagina">
+  <div class="conteudo">
+    <!-- Lista e filtros (RF24.2). Sem JavaScript, o formulário recarrega a página com os filtros. -->
+    <h1 id="todos" data-campo="textos-titulo">Ler textos anteriores</h1>
+    <!-- Vindo de "Cada canto tem a sua hora na missa" (?canto=), a página mostra só os textos daquela parte, sem os filtros. Em produção, o Django faz isso no servidor. -->
+    <p class="lead" data-campo="canto-nota" hidden>Textos sobre esta parte da missa. <a href="cantos.html">Escolher outra parte</a> ou <a href="textos.html">ler todos os textos anteriores, com filtros</a>.</p>
+        <form class="filtros" action="textos.html" method="get">
+          <label>Parte da missa
+            <select name="parte">
+              <option value="">Todas</option>
+              <option value="entrada">Entrada</option>
+              <option value="ato-penitencial">Ato penitencial</option>
+              <option value="gloria">Glória</option>
+              <option value="salmo">Salmo</option>
+              <option value="aclamacao">Aclamação</option>
+              <option value="ofertorio">Ofertório</option>
+              <option value="santo">Santo</option>
+              <option value="cordeiro">Cordeiro</option>
+              <option value="comunhao">Comunhão</option>
+              <option value="final">Final</option>
+            </select>
+          </label>
+          <label>Tempo litúrgico
+            <select name="tempo">
+              <option value="">Todos</option>
+              <option value="advento">Advento</option>
+              <option value="natal">Natal</option>
+              <option value="quaresma">Quaresma</option>
+              <option value="pascoa">Páscoa</option>
+              <option value="comum">Tempo Comum</option>
+            </select>
+          </label>
+          <button class="btn cheio" type="submit">Filtrar</button>
+        </form>
+        <p class="vh" aria-live="polite" data-campo="contagem"></p>
+
+        <ul class="lista">
+          <li data-parte="gloria" data-tempos="natal advento" data-titulo="Por que o Glória volta a ser cantado no Natal" data-resumo="O hino que começa com o canto dos anjos em Belém fica fora dos domingos do Advento e volta na noite de Natal. Veja o que ele canta e em que momento entra na missa." data-fonte="IGMR 53">
+            <a href="index.html"><h3>Por que o Glória volta a ser cantado no Natal</h3><time datetime="2026-12-18">18 dez. 2026</time>
+              <p>O hino dos anjos fica fora dos domingos do Advento e volta na noite de Natal.</p>
+              <span class="marcas"><span>Glória</span><span>Natal</span><span>Advento</span></span></a>
+          </li>
+          <li data-parte="aclamacao" data-tempos="quaresma" data-titulo="Por que não cantamos o Aleluia na Quaresma" data-resumo="Durante a Quaresma, a aclamação antes do Evangelho troca o Aleluia por outro versículo. Entenda o motivo e o que cantar no lugar." data-fonte="IGMR 62">
+            <a href="index.html"><h3>Por que não cantamos o Aleluia na Quaresma</h3><time datetime="2026-12-15">15 dez. 2026</time>
+              <p>A aclamação antes do Evangelho muda de palavras nos quarenta dias.</p>
+              <span class="marcas"><span>Aclamação</span><span>Quaresma</span></span></a>
+          </li>
+          <li data-parte="entrada" data-tempos="" data-titulo="Para que serve o canto de entrada" data-resumo="O primeiro canto da missa abre a celebração, une quem chegou e acompanha a procissão do padre até o altar." data-fonte="IGMR 47–48">
+            <a href="index.html"><h3>Para que serve o canto de entrada</h3><time datetime="2026-12-12">12 dez. 2026</time>
+              <p>Ele abre a celebração, une a assembleia e acompanha a procissão até o altar.</p>
+              <span class="marcas"><span>Entrada</span><span>Qualquer tempo</span></span></a>
+          </li>
+          <li data-parte="salmo" data-tempos="" data-titulo="O salmo também é Palavra de Deus" data-resumo="O salmo responsorial vem depois da primeira leitura e faz parte da Liturgia da Palavra. Por isso o texto não deve ser trocado por outro canto." data-fonte="IGMR 61">
+            <a href="index.html"><h3>O salmo também é Palavra de Deus</h3><time datetime="2026-12-09">9 dez. 2026</time>
+              <p>Por que o salmo responsorial não é trocado por um canto qualquer.</p>
+              <span class="marcas"><span>Salmo</span><span>Qualquer tempo</span></span></a>
+          </li>
+          <li data-parte="ofertorio" data-tempos="" data-titulo="O canto do ofertório acompanha os dons" data-resumo="Enquanto o pão e o vinho são levados ao altar, o canto acompanha a procissão das ofertas e dura o tempo dela." data-fonte="IGMR 74">
+            <a href="index.html"><h3>O canto do ofertório acompanha os dons</h3><time datetime="2026-12-05">5 dez. 2026</time>
+              <p>O canto dura o tempo da procissão do pão e do vinho até o altar.</p>
+              <span class="marcas"><span>Ofertório</span><span>Qualquer tempo</span></span></a>
+          </li>
+          <li data-parte="santo" data-tempos="" data-titulo="O Santo é o canto de toda a assembleia" data-resumo="No fim do prefácio, o povo inteiro se une ao padre e canta o Santo. É um canto de todos, não só do grupo de música." data-fonte="IGMR 79">
+            <a href="index.html"><h3>O Santo é o canto de toda a assembleia</h3><time datetime="2026-12-02">2 dez. 2026</time>
+              <p>Um canto para o povo inteiro cantar junto, não só o grupo de música.</p>
+              <span class="marcas"><span>Santo</span><span>Qualquer tempo</span></span></a>
+          </li>
+          <li data-parte="comunhao" data-tempos="pascoa" data-titulo="O canto da comunhão acompanha a fila" data-resumo="O canto da comunhão começa quando o padre comunga e acompanha a procissão de quem vai receber a Eucaristia." data-fonte="IGMR 86">
+            <a href="index.html"><h3>O canto da comunhão acompanha a fila</h3><time datetime="2026-11-28">28 nov. 2026</time>
+              <p>Quando começa, quando termina e por que ele une quem vai comungar.</p>
+              <span class="marcas"><span>Comunhão</span><span>Páscoa</span></span></a>
+          </li>
+          <li data-parte="" data-tempos="advento" data-titulo="Advento: a música também espera" data-resumo="No Advento, os instrumentos tocam com moderação, sem antecipar a alegria plena do Natal." data-fonte="IGMR 313">
+            <a href="index.html"><h3>Advento: a música também espera</h3><time datetime="2026-11-25">25 nov. 2026</time>
+              <p>Por que os instrumentos tocam com moderação nas semanas antes do Natal.</p>
+              <span class="marcas"><span>Advento</span></span></a>
+          </li>
+        </ul>
+        <p class="vazio" hidden data-campo="vazio">Nenhum texto com esses filtros ainda.</p>
+    <p class="zap-nota">No protótipo, só o texto do Glória está escrito: os outros abrem ele como exemplo.</p>
+  </div>
+  <nav class="sumario" aria-labelledby="sumario-titulo">
+    <p class="sumario-titulo" id="sumario-titulo">Outros conteúdos</p>
+    <ol>
+        <li><a href="index.html">Texto mais recente</a></li>
+        <li><a href="musica-no-tempo.html">O que muda na música <span data-campo="tempo-em">no Natal</span></a></li>
+        <li><a href="cantos.html">Cada canto tem a sua hora na missa</a></li>
+        <li><a href="textos.html" aria-current="page">Ler textos anteriores</a></li>
+        <li><a href="fontes.html">Fontes e regras de publicação dos textos</a></li>
+        <li><a href="compartilhamento.html">Compartilhamento dos textos</a></li>
+    </ol>
+  </nav>
+</main>
+
+<footer class="rodape">
+  <nav aria-label="Rodapé">
+    <a href="textos.html">Ler textos anteriores</a>
+    <a href="fontes.html">Fontes</a>
+    <a href="/app/entrar">Área dos membros</a>
+    <button type="button" data-acao="cookies">Privacidade e cookies</button>
+  </nav>
+  <p>Os textos da Música na Liturgia são da Pastoral da Música – Paróquia São Sebastião, sob a licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">CC BY-NC-SA 4.0</a>. Outras paróquias podem usá-los com crédito, sem fins comerciais e com a mesma licença.</p>
+</footer>
+
+<!-- Banner de cookies (RF26.1): só aparece com JavaScript, na primeira visita; fica preso ao pé da tela durante a navegação -->
+<section class="cookies" role="region" aria-labelledby="cookies-titulo" hidden data-campo="cookies">
+  <p id="cookies-titulo">Podemos guardar um cookie para contar quantas pessoas leem estes textos? Ele não identifica você e não é usado para propaganda.</p>
+  <div class="par">
+    <button class="btn" type="button" data-cookie="aceitar">Aceitar</button>
+    <button class="btn" type="button" data-cookie="recusar">Recusar</button>
+  </div>
+</section>
+
+<!-- Só no protótipo: ver a página em outros tempos -->
+<details class="demo" id="demo" hidden data-campo="demo">
+  <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>Protótipo: ver em outro tempo</summary>
+  <div role="group" aria-label="Tempo litúrgico de demonstração">
+    <button type="button" data-ver="advento">Advento</button>
+    <button type="button" data-ver="natal">Natal</button>
+    <button type="button" data-ver="comum">Tempo Comum</button>
+    <button type="button" data-ver="quaresma">Quaresma</button>
+    <button type="button" data-ver="triduo">Quinta Santa</button>
+    <button type="button" data-ver="triduo-paixao">Sexta Santa</button>
+    <button type="button" data-ver="pascoa">Páscoa</button>
+  </div>
+</details>
+</body>
+</html>
