@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T01:28:14+00:00",
+  "title": "Design System: Música na Liturgia",
+  "extensions": {
+    "colorMeta": {
+      "logo-vermelho": {
+        "role": "primary",
+        "displayName": "Vermelho do logo",
+        "usage": "Botão Ler o texto na veste branca (--act-bg).",
+        "canonical": "#b3261e",
+        "tonalRamp": [
+          "#260000",
+          "#4f0000",
+          "#7c130e",
+          "#ab2c23",
+          "#d35245",
+          "#f08072",
+          "#ffad9f",
+          "#ffd9cd"
+        ]
+      },
+      "roxo-tecido": {
+        "role": "neutral",
+        "displayName": "Veste roxa (Advento, Quaresma): tecido",
+        "cssVariable": "--cloth",
+        "usage": "Fundo inteiro da página.",
+        "canonical": "#4b2366",
+        "tonalRamp": [
+          "#12031d",
+          "#301940",
+          "#503366",
+          "#734e8f",
+          "#9570b3",
+          "#b695d1",
+          "#d7bdee",
+          "#fae5ff"
+        ]
+      },
+      "roxo-escuro": {
+        "role": "neutral",
+        "displayName": "Veste roxa (Advento, Quaresma): estola",
+        "cssVariable": "--stole",
+        "usage": "Fundo da estola; quadrado da imitação do WhatsApp; texto selecionado.",
+        "canonical": "#3a1a50",
+        "tonalRamp": [
+          "#11051a",
+          "#2e1c3c",
+          "#4e3661",
+          "#705288",
+          "#9273ac",
+          "#b398ca",
+          "#d5bfe9",
+          "#f8e6ff"
+        ]
+      },
+      "roxo-fio": {
+        "role": "neutral",
+        "displayName": "Veste roxa (Advento, Quaresma): fio",
+        "cssVariable": "--gold",
+        "usage": "Galão e franja da estola, borda da tira no celular, losangos, seleção.",
+        "canonical": "#d8b45c",
+        "tonalRamp": [
+          "#150800",
+          "#342100",
+          "#563e00",
+          "#7b5c00",
+          "#9d7e2b",
+          "#bda261",
+          "#ddc792",
+          "#ffedc4"
+        ]
+      },
+      "roxo-tinta": {
+        "role": "neutral",
+        "displayName": "Veste roxa (Advento, Quaresma): tinta",
+        "cssVariable": "--ink",
+        "usage": "Texto, marca, bordas de 2 px, foco.",
+        "canonical": "#f7f1e3",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251e",
+          "#454239",
+          "#666156",
+          "#878276",
+          "#a9a59a",
+          "#ccc9c0",
+          "#f1eee7"
+        ]
+      },
+      "roxo-tinta-suave": {
+        "role": "neutral",
+        "displayName": "Veste roxa (Advento, Quaresma): tinta-suave",
+        "cssVariable": "--ink-soft",
+        "usage": "Texto secundário, resumos, notas.",
+        "canonical": "#e2d3ea",
+        "tonalRamp": [
+          "#0e0910",
+          "#29222d",
+          "#473e4c",
+          "#685c6e",
+          "#8a7d90",
+          "#aba0b1",
+          "#cec5d4",
+          "#f3ebf7"
+        ]
+      },
+      "marfim-tecido": {
+        "role": "neutral",
+        "displayName": "Veste branca (Natal, Páscoa, Quinta-feira Santa, Vigília Pascal): tecido",
+        "cssVariable": "--cloth",
+        "usage": "Fundo inteiro da página.",
+        "canonical": "#f4eedc",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251c",
+          "#464236",
+          "#666153",
+          "#878273",
+          "#a9a598",
+          "#cdc9be",
+          "#f1eee6"
+        ]
+      },
+      "marfim-escuro": {
+        "role": "neutral",
+        "displayName": "Veste branca (Natal, Páscoa, Quinta-feira Santa, Vigília Pascal): estola",
+        "cssVariable": "--stole",
+        "usage": "Fundo da estola; quadrado da imitação do WhatsApp; texto selecionado.",
+        "canonical": "#d4b465",
+        "tonalRamp": [
+          "#140900",
+          "#332200",
+          "#543e00",
+          "#785d09",
+          "#9b7f36",
+          "#bba268",
+          "#dbc797",
+          "#fdedc8"
+        ]
+      },
+      "marfim-fio": {
+        "role": "neutral",
+        "displayName": "Veste branca (Natal, Páscoa, Quinta-feira Santa, Vigília Pascal): fio",
+        "cssVariable": "--gold",
+        "usage": "Galão e franja da estola, borda da tira no celular, losangos, seleção.",
+        "canonical": "#6e4f12",
+        "tonalRamp": [
+          "#140800",
+          "#332101",
+          "#553d13",
+          "#795c28",
+          "#9b7d4a",
+          "#bba176",
+          "#dcc6a2",
+          "#feecd0"
+        ]
+      },
+      "marfim-tinta": {
+        "role": "neutral",
+        "displayName": "Veste branca (Natal, Páscoa, Quinta-feira Santa, Vigília Pascal): tinta",
+        "cssVariable": "--ink",
+        "usage": "Texto, marca, bordas de 2 px, foco.",
+        "canonical": "#2a2418",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251d",
+          "#464137",
+          "#676054",
+          "#888274",
+          "#aaa499",
+          "#cec9bf",
+          "#f2eee6"
+        ]
+      },
+      "marfim-tinta-suave": {
+        "role": "neutral",
+        "displayName": "Veste branca (Natal, Páscoa, Quinta-feira Santa, Vigília Pascal): tinta-suave",
+        "cssVariable": "--ink-soft",
+        "usage": "Texto secundário, resumos, notas.",
+        "canonical": "#5a4e38",
+        "tonalRamp": [
+          "#0f0a04",
+          "#2b2418",
+          "#4a4130",
+          "#6b604b",
+          "#8d816b",
+          "#aea491",
+          "#d1c8b8",
+          "#f5eee1"
+        ]
+      },
+      "vermelho-tecido": {
+        "role": "neutral",
+        "displayName": "Veste vermelha (Sexta-feira da Paixão): tecido",
+        "cssVariable": "--cloth",
+        "usage": "Fundo inteiro da página.",
+        "canonical": "#8e1c1c",
+        "tonalRamp": [
+          "#220000",
+          "#490809",
+          "#74211e",
+          "#a13934",
+          "#c85d54",
+          "#e5877e",
+          "#ffb1a8",
+          "#ffdcd5"
+        ]
+      },
+      "vermelho-escuro": {
+        "role": "neutral",
+        "displayName": "Veste vermelha (Sexta-feira da Paixão): estola",
+        "cssVariable": "--stole",
+        "usage": "Fundo da estola; quadrado da imitação do WhatsApp; texto selecionado.",
+        "canonical": "#701313",
+        "tonalRamp": [
+          "#1f0001",
+          "#44100e",
+          "#6d2824",
+          "#99423c",
+          "#bf645c",
+          "#dc8c84",
+          "#fab5ad",
+          "#ffdfd8"
+        ]
+      },
+      "vermelho-fio": {
+        "role": "neutral",
+        "displayName": "Veste vermelha (Sexta-feira da Paixão): fio",
+        "cssVariable": "--gold",
+        "usage": "Galão e franja da estola, borda da tira no celular, losangos, seleção.",
+        "canonical": "#e2bd62",
+        "tonalRamp": [
+          "#150800",
+          "#342100",
+          "#573e00",
+          "#7b5c00",
+          "#9e7e26",
+          "#bea25f",
+          "#dec791",
+          "#ffedc3"
+        ]
+      },
+      "vermelho-tinta": {
+        "role": "neutral",
+        "displayName": "Veste vermelha (Sexta-feira da Paixão): tinta",
+        "cssVariable": "--ink",
+        "usage": "Texto, marca, bordas de 2 px, foco.",
+        "canonical": "#fbf3e4",
+        "tonalRamp": [
+          "#0d0b06",
+          "#28251e",
+          "#464138",
+          "#676055",
+          "#888275",
+          "#aaa499",
+          "#cdc9bf",
+          "#f2eee7"
+        ]
+      },
+      "vermelho-tinta-suave": {
+        "role": "neutral",
+        "displayName": "Veste vermelha (Sexta-feira da Paixão): tinta-suave",
+        "cssVariable": "--ink-soft",
+        "usage": "Texto secundário, resumos, notas.",
+        "canonical": "#f2d6cc",
+        "tonalRamp": [
+          "#110906",
+          "#2f221d",
+          "#4f3d37",
+          "#725c54",
+          "#947c74",
+          "#b5a099",
+          "#d6c5bf",
+          "#f9ebe6"
+        ]
+      },
+      "verde-tecido": {
+        "role": "neutral",
+        "displayName": "Veste verde (Tempo Comum): tecido",
+        "cssVariable": "--cloth",
+        "usage": "Fundo inteiro da página.",
+        "canonical": "#2d5a35",
+        "tonalRamp": [
+          "#010f03",
+          "#122c17",
+          "#2a4b2f",
+          "#436d49",
+          "#648f6a",
+          "#8bb090",
+          "#b4d3b7",
+          "#def6e0"
+        ]
+      },
+      "verde-escuro": {
+        "role": "neutral",
+        "displayName": "Veste verde (Tempo Comum): estola",
+        "cssVariable": "--stole",
+        "usage": "Fundo da estola; quadrado da imitação do WhatsApp; texto selecionado.",
+        "canonical": "#224729",
+        "tonalRamp": [
+          "#020f04",
+          "#162b19",
+          "#2e4a32",
+          "#486b4d",
+          "#698d6e",
+          "#8faf93",
+          "#b7d1ba",
+          "#e0f5e3"
+        ]
+      },
+      "verde-fio": {
+        "role": "neutral",
+        "displayName": "Veste verde (Tempo Comum): fio",
+        "cssVariable": "--gold",
+        "usage": "Galão e franja da estola, borda da tira no celular, losangos, seleção.",
+        "canonical": "#dcb75e",
+        "tonalRamp": [
+          "#150800",
+          "#342100",
+          "#573d00",
+          "#7b5c00",
+          "#9e7d29",
+          "#bea260",
+          "#dec792",
+          "#ffedc4"
+        ]
+      },
+      "verde-tinta": {
+        "role": "neutral",
+        "displayName": "Veste verde (Tempo Comum): tinta",
+        "cssVariable": "--ink",
+        "usage": "Texto, marca, bordas de 2 px, foco.",
+        "canonical": "#f6f1e4",
+        "tonalRamp": [
+          "#0d0b07",
+          "#27251f",
+          "#45423a",
+          "#656157",
+          "#868277",
+          "#a8a59b",
+          "#ccc9c1",
+          "#f1eee8"
+        ]
+      },
+      "verde-tinta-suave": {
+        "role": "neutral",
+        "displayName": "Veste verde (Tempo Comum): tinta-suave",
+        "cssVariable": "--ink-soft",
+        "usage": "Texto secundário, resumos, notas.",
+        "canonical": "#d5e2cf",
+        "tonalRamp": [
+          "#090d07",
+          "#21271e",
+          "#3d4539",
+          "#5b6556",
+          "#7b8676",
+          "#9fa89a",
+          "#c4ccc0",
+          "#eaf1e7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "marca": {
+        "displayName": "Marca",
+        "purpose": "Pastoral da Música no topo de toda página."
+      },
+      "marca-sub": {
+        "displayName": "Submarca",
+        "purpose": "Paróquia São Sebastião · Gama-DF, abaixo da marca."
+      },
+      "headline-destaque": {
+        "displayName": "Manchete do destaque",
+        "purpose": "Título do Artigo do tempo na abertura."
+      },
+      "headline-leitura": {
+        "displayName": "Manchete de leitura",
+        "purpose": "Título na página do Artigo."
+      },
+      "headline-secao": {
+        "displayName": "Título de seção",
+        "purpose": "Títulos h2 das seções."
+      },
+      "title-parte": {
+        "displayName": "Parte da missa",
+        "purpose": "Nomes dos cantos na lista dos ritos."
+      },
+      "title-texto": {
+        "displayName": "Título de texto",
+        "purpose": "Título de cada Artigo na lista."
+      },
+      "body": {
+        "displayName": "Corpo",
+        "purpose": "Texto padrão."
+      },
+      "body-leitura": {
+        "displayName": "Corpo de leitura",
+        "purpose": "Texto do Artigo."
+      },
+      "resumo": {
+        "displayName": "Resumo",
+        "purpose": "Resumo do destaque."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos de filtro, grupos de ritos, citação."
+      },
+      "botao": {
+        "displayName": "Botão",
+        "purpose": "Botões e seletores."
+      },
+      "botao-ler": {
+        "displayName": "Botão Ler o texto",
+        "purpose": "Ação principal da abertura."
+      },
+      "nota": {
+        "displayName": "Nota",
+        "purpose": "Marcas, legendas, licença."
+      }
+    },
+    "seasonThemes": {
+      "selector": "html[data-tempo]",
+      "variables": [
+        "--cloth",
+        "--stole",
+        "--gold",
+        "--ink",
+        "--ink-soft",
+        "--line",
+        "--act-bg",
+        "--act-ink",
+        "--cor"
+      ],
+      "map": {
+        "advento": "roxo",
+        "quaresma": "roxo",
+        "natal": "marfim",
+        "pascoa": "marfim",
+        "triduo": "marfim",
+        "triduo-paixao": "vermelho",
+        "comum": "verde"
+      },
+      "line": {
+        "roxo": "rgb(247 241 227 / .28)",
+        "marfim": "rgb(42 36 24 / .2)",
+        "vermelho": "rgb(251 243 228 / .3)",
+        "verde": "rgb(246 241 228 / .28)"
+      },
+      "action": {
+        "roxo": [
+          "#f7f1e3",
+          "#3a1a50"
+        ],
+        "marfim": [
+          "#b3261e",
+          "#ffffff"
+        ],
+        "vermelho": [
+          "#fbf3e4",
+          "#701313"
+        ],
+        "verde": [
+          "#f6f1e4",
+          "#224729"
+        ]
+      },
+      "note": "Tríduo Pascal dividido por dia (decisão do usuário, 25/12/2026): triduo = Quinta-feira Santa e Vigília Pascal (branco); triduo-paixao = Sexta-feira da Paixão (vermelho). --stole é o fundo da estola (também na imitação do WhatsApp e na seleção); --orange, --green e --cor estão declarados e sem uso."
+    },
+    "shadows": [],
+    "borders": [
+      {
+        "name": "filete-secao",
+        "value": "3px solid var(--ink)",
+        "purpose": "Entre seções, sob o topo, sobre o rodapé e sob o título Nesta página."
+      },
+      {
+        "name": "borda-forte",
+        "value": "2px solid var(--ink)",
+        "purpose": "Botões, seletores, filetes que abrem listas, passos e o corpo do Artigo."
+      },
+      {
+        "name": "fio",
+        "value": "1px solid var(--line)",
+        "purpose": "Separação entre itens."
+      },
+      {
+        "name": "borda-marca",
+        "value": "1.5px solid var(--line)",
+        "purpose": "Marcas de Parte, Tempo e data."
+      },
+      {
+        "name": "borda-estola-celular",
+        "value": "3px solid var(--gold)",
+        "purpose": "Borda direita da tira da estola abaixo de 900 px."
+      },
+      {
+        "name": "foco",
+        "value": "outline: 3px solid var(--ink); outline-offset: 3px",
+        "purpose": "Foco de teclado em todo controle (na cor do tecido dentro do aviso de cookies)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Curva única de todo o movimento."
+      },
+      {
+        "name": "retingir",
+        "value": ".9s",
+        "purpose": "Transição do fundo e da tinta ao trocar de tempo (só se vê na demonstração do protótipo)."
+      },
+      {
+        "name": "botao",
+        "value": ".25s",
+        "purpose": "Hover dos botões."
+      },
+      {
+        "name": "ler-desliza",
+        "value": ".3s translateX(4px)",
+        "purpose": "Hover do botão Ler o texto."
+      },
+      {
+        "name": "parte-desliza",
+        "value": ".35s translateX(8px)",
+        "purpose": "Hover das partes da missa."
+      },
+      {
+        "name": "reduzido",
+        "value": "prefers-reduced-motion: durações de 1ms",
+        "purpose": "Com movimento reduzido, a troca é direta."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "celular",
+        "value": "600px"
+      }
+    ],
+    "assets": [
+      {
+        "name": "fontes",
+        "path": "prototipos/pagina-inicial/font.css",
+        "purpose": "Anybody e Familjen Grotesk embutidas (OFL)."
+      },
+      {
+        "name": "galao",
+        "path": "prototipos/pagina-inicial/galao.svg",
+        "purpose": "Módulo do galão da estola, usado como máscara nas páginas internas."
+      }
+    ],
+    "prototypeOnly": [
+      ".prototipo",
+      ".demo / demo.js / ?ver= / sessionStorage ver",
+      ".zap"
+    ],
+    "deadCode": [
+      "--orange, --green, --cor sem uso",
+      ".ts-title em font.css sem uso",
+      ".tempo-grade na regra de 900px sem efeito (não é mais grade)"
+    ],
+    "layers": [
+      {
+        "name": "estola",
+        "value": "z-index: 0"
+      },
+      {
+        "name": "conteudo",
+        "value": "z-index: 2-3"
+      },
+      {
+        "name": "demo",
+        "value": "z-index: 30",
+        "purpose": "Só no protótipo."
+      },
+      {
+        "name": "aviso-cookies",
+        "value": "z-index: 40"
+      }
+    ],
+    "stole": {
+      "width": "200px",
+      "x": "clamp(24px, 12.5vw, 180px)",
+      "columnGap": "clamp(40px, 5vw, 88px)",
+      "module": "200 x 168 px",
+      "fringe": "repeating-linear-gradient(90deg, var(--gold) 0 3px, transparent 3px 9px), 44px abaixo da estola",
+      "home": "SVG embutido com pattern em currentColor",
+      "internal": "galao.svg como mask repeat-y sobre fundo var(--gold) (body.interna)",
+      "mobile": "abaixo de 900px: 14px na borda esquerda, borda direita 3px var(--gold), sem galão nem franja; coluna a 34px",
+      "text": "nenhum"
+    },
+    "divergences": [
+      "O contrato pedia que a troca de tempo retingisse o tecido com uma passada vertical ao longo da estola; o build faz só a transição de 0.9s de fundo e tinta."
+    ]
+  },
+  "components": [
+    {
+      "name": "Estola",
+      "kind": "custom",
+      "refersTo": "estola",
+      "description": "Faixa vertical bordada no tom da estola, com galão e franja no fio; sem texto.",
+      "html": "<div class=\"ds-estola\" aria-hidden=\"true\"><svg width=\"200\" height=\"336\" xmlns=\"http://www.w3.org/2000/svg\"><defs><pattern id=\"ds-h\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"currentColor\" stroke-width=\"1.3\"/></pattern><pattern id=\"ds-b\" width=\"200\" height=\"168\" patternUnits=\"userSpaceOnUse\"><rect x=\"12\" y=\"0\" width=\"7\" height=\"168\" fill=\"currentColor\"/><rect x=\"181\" y=\"0\" width=\"7\" height=\"168\" fill=\"currentColor\"/><line x1=\"28\" y1=\"0\" x2=\"28\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><line x1=\"172\" y1=\"0\" x2=\"172\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><path d=\"M100 34 L138 84 L100 134 L62 84 Z\" fill=\"url(#ds-h)\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"84\" r=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><path d=\"M100 0 v14 M100 154 v14 M86 7 h28 M86 161 h28\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"84\" r=\"3.5\" fill=\"currentColor\"/></pattern></defs><rect width=\"100%\" height=\"100%\" fill=\"url(#ds-b)\"/></svg></div>",
+      "css": ".ds-estola{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;position:relative;width:200px;height:336px;margin-bottom:44px;background:var(--stole);color:var(--gold);}.ds-estola svg{display:block;width:100%;height:100%;}.ds-estola::after{content:\"\";position:absolute;left:0;right:0;bottom:-44px;height:44px;background:repeating-linear-gradient(90deg,var(--gold) 0 3px,transparent 3px 9px);}"
+    },
+    {
+      "name": "Topo com marca e tempo do dia",
+      "kind": "nav",
+      "refersTo": "marca",
+      "description": "Marca tipográfica, tempo do dia em texto e botão Área dos membros.",
+      "html": "<header class=\"ds-topo\"><a class=\"ds-marca\" href=\"#\"><strong>Pastoral da Música</strong><small>Paróquia São Sebastião · Gama-DF</small></a><div class=\"ds-lado\"><p class=\"ds-tempo\">Hoje, 25 de dezembro · <b>Natal</b></p><a class=\"ds-btn-cheio\" href=\"#\">Área dos membros</a></div></header>",
+      "css": ".ds-topo{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 24px;background:var(--cloth);color:var(--ink);border-bottom:3px solid var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;}.ds-marca{display:block;color:inherit;text-decoration:none;line-height:1.05;}.ds-marca strong{display:block;font:800 clamp(1.75rem,3vw,2.5rem)/1 \"Anybody\",system-ui,sans-serif;font-stretch:92%;letter-spacing:-.01em;}.ds-marca small{display:block;margin-top:6px;font:500 clamp(1.0625rem,1.4vw,1.25rem)/1.2 \"Familjen Grotesk\",system-ui,sans-serif;color:var(--ink-soft);}.ds-marca:focus-visible,.ds-btn-cheio:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-lado{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;}.ds-tempo{margin:0;font-size:1rem;color:var(--ink-soft);}.ds-tempo b{color:var(--ink);font-weight:700;}.ds-btn-cheio{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border:2px solid var(--ink);background:var(--ink);color:var(--cloth);font:600 1.0625rem/1.1 \"Familjen Grotesk\",system-ui,sans-serif;text-decoration:none;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1);}.ds-btn-cheio:hover{background:transparent;color:var(--ink);}.ds-btn-cheio:active{background:var(--ink-soft);color:var(--cloth);}"
+    },
+    {
+      "name": "Botão",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Botão de contorno, reto, borda de 2 px na tinta.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Ler sobre outro canto</a>",
+      "css": ".ds-btn{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:600;font-size:1.0625rem;line-height:1.1;text-decoration:none;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1);}.ds-btn:hover{background:var(--ink);color:var(--cloth);}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-btn:active{background:var(--ink-soft);color:var(--cloth);}"
+    },
+    {
+      "name": "Botão cheio",
+      "kind": "button",
+      "refersTo": "button-cheio",
+      "description": "Ação mais importante de um grupo.",
+      "html": "<a class=\"ds-btn ds-btn-cheio\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>Área dos membros</a>",
+      "css": ".ds-btn{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:600;font-size:1.0625rem;line-height:1.1;text-decoration:none;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1);}.ds-btn:hover{background:var(--ink);color:var(--cloth);}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-btn:active{background:var(--ink-soft);color:var(--cloth);}.ds-btn-cheio{background:var(--ink);color:var(--cloth);}.ds-btn-cheio:hover{background:transparent;color:var(--ink);}.ds-btn svg{flex:none;}"
+    },
+    {
+      "name": "Botão Ler o texto",
+      "kind": "button",
+      "refersTo": "button-ler",
+      "description": "Única ação preenchida com a cor de ação da veste.",
+      "html": "<a class=\"ds-ler\" href=\"#\">Ler o texto<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-ler{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:16px 28px;background:var(--act-bg);color:var(--act-ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:700;font-size:1.1875rem;line-height:1;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1);}.ds-ler:hover{transform:translateX(4px);}.ds-ler:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-ler:active{transform:translateX(2px);}"
+    },
+    {
+      "name": "Seletor de filtro",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Select nativo reto para Parte da missa e Tempo.",
+      "html": "<label class=\"ds-filtro\">Parte da missa<select><option>Todas</option><option>Entrada</option><option>Glória</option></select></label>",
+      "css": ".ds-filtro{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:grid;gap:6px;font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:600;font-size:1rem;color:var(--ink);}.ds-filtro select{min-height:48px;min-width:220px;padding:10px 40px 10px 14px;font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:500;font-size:1.0625rem;line-height:1.2;color:var(--ink);background-color:var(--cloth);border:2px solid var(--ink);border-radius:0;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;}.ds-filtro select:hover{background-color:#efe6cc;}.ds-filtro select:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}"
+    },
+    {
+      "name": "Marca de Parte e Tempo",
+      "kind": "chip",
+      "refersTo": "marca-texto",
+      "description": "Etiqueta não clicável de Parte da missa, Tempo ou data.",
+      "html": "<span class=\"ds-marcas\"><span>Glória</span><span>Natal</span><span>18 dez. 2026</span></span>",
+      "css": ".ds-marcas{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:flex;flex-wrap:wrap;gap:8px;font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-size:.9375rem;font-weight:600;color:var(--ink);}.ds-marcas span{border:1.5px solid var(--line);padding:3px 10px;}"
+    },
+    {
+      "name": "Item da lista de textos",
+      "kind": "card",
+      "description": "Linha da lista de Artigos: título, resumo, data, marcas.",
+      "html": "<ul class=\"ds-lista\"><li><a href=\"#\"><h3>Por que o Glória volta a ser cantado no Natal</h3><time>18 dez.</time><p>O hino que começa com o canto dos anjos volta na noite de Natal.</p></a></li></ul>",
+      "css": ".ds-lista{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);background:var(--cloth);color:var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-size:1.125rem;line-height:1.55;}.ds-lista li{border-bottom:1px solid var(--line);}.ds-lista a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:22px 0;color:inherit;text-decoration:none;}.ds-lista h3{margin:0;font-weight:700;font-size:1.375rem;line-height:1.2;}.ds-lista p{margin:0;grid-column:1;color:var(--ink-soft);}.ds-lista time{grid-column:2;grid-row:1;font-size:1rem;color:var(--ink-soft);}.ds-lista a:hover h3{text-decoration:underline;text-decoration-thickness:2px;}.ds-lista a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}"
+    },
+    {
+      "name": "Parte da missa",
+      "kind": "nav",
+      "description": "Link de canto na lista dos ritos, nome em Anybody.",
+      "html": "<div class=\"ds-rito\"><h3>Ritos iniciais</h3><ol><li><a href=\"#\"><span>Entrada</span><small>1 texto</small></a></li><li><a href=\"#\"><span>Glória</span><small>1 texto</small></a></li></ol></div>",
+      "css": ".ds-rito{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;color:var(--ink);background:var(--cloth);}.ds-rito h3{margin:0;font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:600;font-size:1rem;line-height:1.2;color:var(--ink-soft);padding-bottom:12px;border-bottom:1px solid var(--line);}.ds-rito ol{list-style:none;margin:0;padding:0;}.ds-rito a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;}.ds-rito span{font-family:\"Anybody\",system-ui,sans-serif;font-weight:800;font-size:2.125rem;line-height:1.05;font-stretch:96%;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.16,1,.3,1);}.ds-rito small{font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-size:1rem;color:var(--ink-soft);}.ds-rito a:hover span{transform:translateX(8px);}.ds-rito a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}"
+    },
+    {
+      "name": "Menu Nesta página",
+      "kind": "nav",
+      "refersTo": "sumario-link",
+      "description": "Links para as seções da página, na abertura.",
+      "html": "<nav class=\"ds-sumario\" aria-label=\"Nesta página\"><p class=\"ds-sumario-titulo\">Nesta página</p><ol><li><a href=\"#\">O que muda na música no Natal</a></li><li><a href=\"#\">Cada canto tem a sua hora na missa</a></li><li><a href=\"#\">Todos os textos</a></li></ol></nav>",
+      "css": ".ds-sumario{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;max-width:280px;background:var(--cloth);color:var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;}.ds-sumario-titulo{margin:0;font-weight:600;font-size:1rem;color:var(--ink-soft);padding-bottom:10px;border-bottom:3px solid var(--ink);}.ds-sumario ol{list-style:none;margin:0;padding:0;}.ds-sumario a{display:block;min-height:48px;padding:13px 0 12px;border-bottom:1px solid var(--line);font-weight:600;font-size:1.0625rem;line-height:1.25;color:inherit;text-decoration:none;}.ds-sumario a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;}.ds-sumario a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-sumario a:active{color:var(--ink-soft);}"
+    },
+    {
+      "name": "Aviso de cookies",
+      "kind": "custom",
+      "refersTo": "aviso-cookies",
+      "description": "Barra no pé da tela, tinta invertida, Aceitar e Recusar iguais (RF26.1).",
+      "html": "<section class=\"ds-cookies\"><p>Podemos guardar um cookie para contar quantas pessoas leem estes textos? Ele não identifica você e não é usado para propaganda.</p><div class=\"ds-par\"><button class=\"ds-cbtn\" type=\"button\">Aceitar</button><button class=\"ds-cbtn\" type=\"button\">Recusar</button></div></section>",
+      "css": ".ds-cookies{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:16px 24px;background:var(--ink);color:var(--cloth);font-family:\"Familjen Grotesk\",system-ui,sans-serif;}.ds-cookies p{margin:0;font-size:1rem;line-height:1.55;max-width:62ch;}.ds-par{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:min(300px,100%);}.ds-cbtn{width:100%;min-height:48px;padding:12px 22px;border:2px solid var(--cloth);background:transparent;color:var(--cloth);font:600 1.0625rem/1.1 \"Familjen Grotesk\",system-ui,sans-serif;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1);}.ds-cbtn:hover{background:var(--cloth);color:var(--ink);}.ds-cbtn:focus-visible{outline:3px solid var(--cloth);outline-offset:3px;}.ds-cbtn:active{background:var(--ink-soft);color:var(--cloth);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Estola do Tempo",
+    "overview": "**Creative North Star: \"A Estola do Tempo\"**\n\nA página inteira é um pano liso na cor do tempo litúrgico do dia, e por ele desce uma estola: uma faixa vertical no tom escuro do tecido, bordada com galão em fio dourado e terminada em franja no pé da página. Quando o calendário muda de tempo, a página toda troca de veste: tecido, estola, tinta, fios e botão principal mudam juntos. A cor não decora; ela informa o dia, como na igreja. A estola não leva texto. O nome do tempo aparece uma vez, escrito no topo (\"Hoje, 25 de dezembro · Natal\"), e não acompanha a rolagem.\n\nFora a estola, tudo é tipografia e régua. No alto, \"Pastoral da Música\" em Anybody pesada, com a paróquia logo abaixo; depois, o título do Artigo em destaque, o botão \"Ler o texto\" e, ao lado, o menu \"Nesta página\". Não há fotos, cartões em grade, cantos arredondados nem sombras. As seções são separadas por filetes de 3 px na cor da tinta, que seguram a divisão mesmo nas cores fortes; listas são linhas, não caixas. O texto fica numa coluna à direita da estola, com medida curta, para ser lido no celular simples que chega pelo link do WhatsApp. A página recusa o blog de paróquia com foto da igreja e três cartões.\n\nO sistema vem da página inicial e do Artigo (protótipos em `prototipos/pagina-inicial/`). Em produção, o template do Django escreve `data-tempo` no `<html>` e o CSS faz o resto. Histórico do North Star: começou como \"A Estola do Tempo\"; na revisão quieter de 25/12/2026 o usuário pediu para tirar a estola, o gráfico do ano litúrgico, a página da história e o marcador de quatro quadrados, e o sistema passou a se chamar \"O Tecido do Tempo\"; no mesmo dia, nos ajustes seguintes, o usuário trouxe a estola de volta com galão e franja, mas sem o nome do tempo, e o North Star voltou a ser \"A Estola do Tempo\".",
+    "keyCharacteristics": [
+      "Fundo inteiro na cor litúrgica do dia; quatro vestes (roxa, branca, vermelha, verde) trocadas por `data-tempo`.",
+      "Uma estola vertical de 200 px, do alto ao pé da página, com galão bordado e franja dourada; no celular, uma tira de 14 px com borda dourada.",
+      "O tempo do dia escrito uma vez, no topo, em texto; a estola não leva palavra nenhuma.",
+      "Anybody variável (largura 84% a 96%) para a marca e os títulos; Familjen Grotesk para todo o texto corrido e os controles.",
+      "Cantos retos, filetes de 3 px entre seções, bordas de 2 px nos controles, nenhuma sombra projetada.",
+      "Uma única ação de destaque por tela: o botão \"Ler o texto\"."
+    ],
+    "rules": [
+      {
+        "name": "The Veste do Dia Rule",
+        "body": "A cor do fundo é a cor litúrgica do dia e nada mais. Nenhuma seção, cartão ou faixa troca o tecido por outra cor, e as outras vestes não aparecem na página.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tríduo por Dia Rule",
+        "body": "O Tríduo Pascal usa a cor de cada dia: branco na Quinta-feira Santa e na Vigília Pascal (`triduo`), vermelho na Sexta-feira da Paixão (`triduo-paixao`). Decisão do usuário em 25/12/2026.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fio Dourado Rule",
+        "body": "O fio (`--gold`) só borda e marca: o galão e a franja da estola, a borda de 3 px da tira da estola no celular, o contorno dos losangos de lista e de citação, o ícone da imitação do WhatsApp e o fundo da seleção de texto. Nunca é cor de texto corrido nem de fundo de bloco.",
+        "section": "colors"
+      },
+      {
+        "name": "The Duas Vozes Rule",
+        "body": "Anybody fala só na marca, em títulos e em nomes; Familjen Grotesk faz todo o resto. Botões, rótulos, o tempo do dia, o menu da página e as listas de Artigos nunca usam Anybody.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pano Liso Rule",
+        "body": "Profundidade não existe: o tecido e a estola são planos. Se um elemento precisa se destacar, ele ganha borda na cor da tinta ou o preenchimento da tinta, nunca sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** trocar a veste só pelo atributo `data-tempo` no `<html>` e usar as variáveis `--cloth`, `--stole`, `--gold`, `--ink`, `--ink-soft`, `--line`, `--act-bg` e `--act-ink` nos componentes.",
+      "**Do** pôr a estola em toda página pública, com 200 px de largura a `clamp(24px, 12.5vw, 180px)` da esquerda, e começar a coluna de texto depois dela.",
+      "**Do** escrever o tempo do dia uma vez, no topo, em texto (\"Hoje, 25 de dezembro · Natal\").",
+      "**Do** usar Anybody só na marca, em títulos e em nomes, e Familjen Grotesk em texto, controles, menu e listas de Artigos.",
+      "**Do** separar seções, topo e rodapé com filete de 3 px na tinta, itens com fio de 1 px na cor da linha, e abrir listas com filete de 2 px na tinta.",
+      "**Do** manter corpo em 1.125rem ou mais, controles com 44 px ou mais de altura e contraste AA em todas as quatro vestes.",
+      "**Do** dar a \"Aceitar\" e \"Recusar\" o mesmo tamanho e o mesmo estilo.",
+      "**Do** citar a fonte junto do destaque (\"Apoiado em IGMR 53\") e em cada Artigo."
+    ],
+    "donts": [
+      "**Don't** usar foto da igreja como fundo nem grade de três cartões; a página não é blog de paróquia.",
+      "**Don't** arredondar cantos nem pôr sombra projetada.",
+      "**Don't** escrever na estola nem pôr nela o nome do tempo; ela é só bordado.",
+      "**Don't** voltar a pôr faixa fixa com o nome do tempo ou marcador de quadrados; o usuário pediu para tirá-los em 25/12/2026.",
+      "**Don't** pintar seções com outra cor litúrgica além da do dia.",
+      "**Don't** usar o fio dourado em texto corrido ou como fundo de bloco.",
+      "**Don't** pôr mais de um botão preenchido com a cor de ação na mesma tela.",
+      "**Don't** levar para a produção a faixa \"Protótipo\", a troca de tempo nem as cores da imitação do WhatsApp.",
+      "**Don't** usar tema escuro; o sistema só tem tema claro, e as vestes escuras são o tecido do tempo, não um modo noturno."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "f3adc67ba790a083765959bf6d20bedbbc9838693f7556cd864016c86638eb4d"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototipos/pagina-inicial/compartilhamento.html"
+        ],
+        "createdAt": "2026-12-26T00:56:22.498Z",
+        "reason": "Mock da prévia de link do WhatsApp: a imagem encosta na borda como no app real."
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prototipos/pagina-inicial/index.html",
+          "prototipos/pagina-inicial/musica-no-tempo.html",
+          "prototipos/pagina-inicial/cantos.html",
+          "prototipos/pagina-inicial/textos.html",
+          "prototipos/pagina-inicial/fontes.html",
+          "prototipos/pagina-inicial/compartilhamento.html"
+        ],
+        "createdAt": "2026-12-26T01:00:18.026Z",
+        "reason": "Marfim é o tecido branco dos paramentos (Natal e Páscoa, RN14); muda com o tempo litúrgico."
+      }
+    ]
+  }
+}
