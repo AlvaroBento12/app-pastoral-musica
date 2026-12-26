@@ -178,8 +178,9 @@ site cai [E-mail]"| admin
     navegador. O app não consulta nenhuma API desses serviços.
   - **As fontes oficiais dos Documentos (vatican.va, CNBB) também não são.**
     Os Artigos só mostram o link de cada Citação (RF23.1).
-  - **O agente de IA que escreve os Artigos fica fora do sistema.** O Admin
-    usa o agente fora do app e cola o Markdown no Django Admin (ADR 0001).
+  - **O agente de IA usado na escrita dos Artigos fica fora do sistema.** O
+    Admin escreve com auxílio do agente fora do app, edita o texto e cola o
+    Markdown no Django Admin (ADR 0001).
     O app não usa IA generativa em nenhuma função (RI01).
   - **Nenhuma ferramenta de análise de terceiros.** O contador de visitas é
     próprio, sem guardar o IP (RF26, RI12).
