@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>App da Pastoral da Música — Documentação</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="description" content="Documentação do App da Pastoral da Música da Paróquia São Sebastião (Gama, Brasília-DF)." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
+</head>
+<body>
+  <div id="app">Carregando documentação…</div>
+
+  <script>
+    // O glossário (CONTEXT.md) e o registro das skills ficam fora de docs/,
+    // então são lidos direto da branch develop do repositório.
+    var RAW = 'https://raw.githubusercontent.com/AlvaroBento12/app-pastoral-musica/develop/';
+
+    window.$docsify = {
+      name: 'Pastoral da Música',
+      repo: 'https://github.com/AlvaroBento12/app-pastoral-musica',
+      loadSidebar: true,
+      subMaxLevel: 2,
+      auto2top: true,
+      relativePath: true,
+      homepage: 'README.md',
+      alias: {
+        '/CONTEXT': RAW + 'CONTEXT.md',
+        '/skills/README': RAW + 'skills/README.md',
+        '/skills/': RAW + 'skills/README.md',
+        '/arquitetura/backend/': '/arquitetura/backend/c4-nivel-3-backend',
+        '/.*/_sidebar.md': '/_sidebar.md'
+      },
+      search: {
+        placeholder: 'Buscar na documentação',
+        noData: 'Nada encontrado.',
+        depth: 3
+      }
+    };
+  </script>
+
+  <!-- Docsify -->
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+
+  <!-- Diagramas Mermaid (C4, sequência etc.) -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify-mermaid@2.0.1/dist/docsify-mermaid.js"></script>
+  <script>mermaid.initialize({ startOnLoad: true });</script>
+</body>
+</html>

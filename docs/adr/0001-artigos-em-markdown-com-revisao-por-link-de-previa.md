@@ -5,7 +5,7 @@
 
 ## Contexto
 
-A Música na Liturgia (R2) publica Artigos públicos, no estilo de um blog. Os Artigos não são digitados à mão: o desenvolvedor orienta um agente de IA, que escreve o texto. A revisão é feita por outra pessoa da pastoral, sem formação técnica (ou por um padre ou diácono), antes da publicação.
+A Música na Liturgia (R2) publica Artigos públicos, no estilo de um blog. Os Artigos não são digitados do zero à mão, mas também não são gerados 100% por IA: o desenvolvedor escreve com auxílio de um agente de IA, definindo o tema, a estrutura e as fontes, pedindo rascunhos e editando o texto. Nenhum Artigo é publicado sem revisão humana, feita por outra pessoa da pastoral, sem formação técnica (ou por um padre ou diácono).
 
 As alternativas consideradas foram:
 
@@ -22,10 +22,10 @@ As alternativas consideradas foram:
 
 ## Consequências
 
-- O texto gerado pela IA entra no sistema sem conversão, e as correções são fáceis de pedir à IA e de comparar.
+- O texto escrito com auxílio da IA entra no sistema sem conversão, e as correções são fáceis de pedir à IA e de comparar.
 - O revisor nunca vê marcações de Markdown nem precisa de treinamento.
 - Não há dependência de editor visual nem de gerenciador de conteúdo; o Django Admin é suficiente.
 - O link de prévia precisa ser difícil de adivinhar e deixar de funcionar quando o Artigo é publicado ou volta para Rascunho, para que um texto não revisado não circule como se fosse oficial.
 - O Markdown precisa ser convertido em HTML com sanitização, para que nenhum HTML arbitrário chegue à página pública.
-- As Citações escritas pela IA podem ter números de parágrafo errados ou atribuir a um Documento algo que ele não diz. A conferência de cada Citação passa a fazer parte da revisão (risco registrado no Documento de Visão, 11.4).
+- As Citações sugeridas pela IA podem ter números de parágrafo errados ou atribuir a um Documento algo que ele não diz. A conferência de cada Citação passa a fazer parte da revisão (risco registrado no Documento de Visão, 11.4).
 - Se no futuro houver vários autores escrevendo à mão, um editor visual ou o Wagtail podem ser reconsiderados. O conteúdo em Markdown pode ser migrado.

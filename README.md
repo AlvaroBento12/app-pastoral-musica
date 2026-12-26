@@ -4,9 +4,9 @@
 
 **Nome provisório.** Projeto pessoal, sem fins lucrativos, desenvolvido por uma pessoa só (back-end, front-end, banco de dados, infraestrutura e documentação).
 
-📌 **Situação:** em fase de documentação. O desenvolvimento ainda não começou.
+📌 **Situação:** em fase de documentação. O desenvolvimento ainda não começou, mas já há um [protótipo da área pública](#protótipo-da-área-pública) (só frontend).
 
-📘 **Documentação:** na pasta [`docs/`](docs/) e no [glossário do domínio](CONTEXT.md) (ver [Documentação](#documentação)).
+📘 **Documentação:** no site [alvarobento12.github.io/app-pastoral-musica](https://alvarobento12.github.io/app-pastoral-musica/#/), na pasta [`docs/`](docs/) e no [glossário do domínio](CONTEXT.md) (ver [Documentação](#documentação)).
 
 ---
 
@@ -16,6 +16,7 @@
 - [Releases e funcionalidades](#releases-e-funcionalidades)
 - [Quem pode usar](#quem-pode-usar)
 - [Hospedagem planejada](#hospedagem-planejada)
+- [Protótipo da área pública](#protótipo-da-área-pública)
 - [Documentação](#documentação)
 - [Tecnologias](#tecnologias)
 - [Estrutura do repositório](#estrutura-do-repositório)
@@ -71,9 +72,26 @@ A meta é **custo zero**, com exceção do domínio `.com.br`:
 
 Essas escolhas estão no [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (Seção 4.4) e ainda vão ganhar ADRs próprias (hospedagem, backup, e-mail e monitoramento).
 
+## Protótipo da área pública
+
+A pasta [`prototipos/pagina-inicial/`](prototipos/pagina-inicial/) tem um protótipo navegável da **Música na Liturgia**, a área pública do site. É só frontend, em HTML e CSS estáticos com o mínimo de JavaScript, para virar os templates do Django depois ([ADR 0003](docs/adr/0003-area-publica-renderizada-no-servidor.md)). Os textos e as datas são exemplos e ainda não foram revisados.
+
+- **Página inicial:** o texto mais recente, inteiro (no protótipo, "Por que o Glória volta a ser cantado no Natal");
+- **Outros conteúdos**, cada um em sua página: o que muda na música no tempo litúrgico, as partes da missa, os textos anteriores com filtros, as fontes e regras de publicação e o compartilhamento no WhatsApp;
+- **Cor do tempo litúrgico:** a página inteira veste a cor do tempo do dia, com uma estola bordada na lateral. O painel "Protótipo: ver em outro tempo" mostra os outros tempos;
+- **Celular:** a estola fica mais fina, o menu vai para um ícone no topo e a área dos membros vira um ícone de cadeado com violão.
+
+Para abrir, sirva a pasta com qualquer servidor estático (abrir o arquivo direto no navegador desliga parte do visual):
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1 --directory prototipos/pagina-inicial
+```
+
+e acesse <http://localhost:8765/>. O sistema visual (cores de cada tempo, tipografia, estola e regras de títulos) está descrito em [DESIGN.md](DESIGN.md), e o contexto do produto usado no design, em [PRODUCT.md](PRODUCT.md).
+
 ## Documentação
 
-Toda a documentação fica na pasta [`docs/`](docs/), com o glossário do domínio na raiz do repositório.
+Toda a documentação fica na pasta [`docs/`](docs/), com o glossário do domínio na raiz do repositório. Ela também é publicada como site no [GitHub Pages](https://alvarobento12.github.io/app-pastoral-musica/#/), gerado com [Docsify](https://docsify.js.org) a partir da pasta `docs/` da branch `develop`.
 
 | Seção | Conteúdo |
 |---|---|
@@ -118,9 +136,15 @@ A stack é planejada: as versões e as ferramentas de teste e de CI serão fixad
 │   │   ├── backend/         # nível 3 e níveis 4 (um por app Django)
 │   │   ├── frontend/        # níveis 3 e 4 da PWA
 │   │   └── banco-de-dados/  # níveis 3 e 4 do PostgreSQL
-│   └── adr/                 # decisões de arquitetura
+│   ├── adr/                 # decisões de arquitetura
+│   ├── index.html           # site da documentação (Docsify, GitHub Pages)
+│   └── _sidebar.md          # menu lateral do site
+├── prototipos/
+│   └── pagina-inicial/      # protótipo da área pública (HTML, CSS e JS estáticos)
 ├── skills/                  # skills do Claude Code usadas no projeto
 ├── CONTEXT.md               # glossário do domínio
+├── DESIGN.md                # sistema visual do site
+├── PRODUCT.md               # contexto do produto para o design
 └── README.md
 ```
 
@@ -144,13 +168,14 @@ O repositório é público: **nenhum dado pessoal** (nomes, telefones, escalas r
 O projeto usa o Claude Code e o GitHub Copilot como apoio, sempre com revisão humana:
 
 - os dois agentes podem escrever código e documentação e revisar PRs, mas não decidem o merge ([ADR 0002](docs/adr/0002-workflow-de-branches-e-revisao-por-agente.md));
-- os Artigos da Música na Liturgia são escritos por um agente de IA orientado pelo desenvolvedor e revisados por alguém da pastoral, ou por um padre ou diácono, antes da publicação ([ADR 0001](docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md));
+- os Artigos da Música na Liturgia são escritos pelo desenvolvedor com auxílio de IA, e não gerados 100% por ela: o texto é editado por ele e só é publicado depois da revisão humana de alguém da pastoral, ou de um padre ou diácono ([ADR 0001](docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md));
 - as skills usadas na documentação e no desenvolvimento estão em [`skills/`](skills/README.md).
 
 ## Licença
 
-- **Código:** MIT;
-- **Artigos da Música na Liturgia:** CC BY-NC-SA 4.0 (outras paróquias podem reutilizá-los com crédito, sem uso comercial e com a mesma licença). As citações dos documentos da Igreja seguem as regras de cada editora.
+- **Código e documentação deste repositório:** [MIT](LICENSE), exceto onde indicado;
+- **Skills em [`skills/`](skills/README.md):** licença original de cada autor (MIT ou Apache 2.0), com o `LICENSE` de cada uma na própria pasta;
+- **Artigos da Música na Liturgia:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br) (outras paróquias podem reutilizá-los com crédito, sem uso comercial e com a mesma licença). Os Artigos ficam no banco de dados, e não neste repositório; a licença é mostrada na página de cada Artigo. As citações dos documentos da Igreja seguem as regras de cada editora.
 
 Detalhes no [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (Seção 4.5).
 

@@ -79,3 +79,15 @@ logs/
 # Claude Code (configurações locais)
 # =========================================
 .claude/settings.local.json
+
+# =========================================
+# Skills de design (arquivos locais e gerados)
+# =========================================
+# impeccable: consentimento local, cache, capturas de revisão e rascunhos de decisão
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+# taste skill: moldes gerados
+.taste-skill/
