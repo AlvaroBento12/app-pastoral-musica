@@ -1,25 +1,9 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T01:28:14+00:00",
+  "generatedAt": "2026-12-26T02:29:24+00:00",
   "title": "Design System: Música na Liturgia",
   "extensions": {
     "colorMeta": {
-      "logo-vermelho": {
-        "role": "primary",
-        "displayName": "Vermelho do logo",
-        "usage": "Botão Ler o texto na veste branca (--act-bg).",
-        "canonical": "#b3261e",
-        "tonalRamp": [
-          "#260000",
-          "#4f0000",
-          "#7c130e",
-          "#ab2c23",
-          "#d35245",
-          "#f08072",
-          "#ffad9f",
-          "#ffd9cd"
-        ]
-      },
       "roxo-tecido": {
         "role": "neutral",
         "displayName": "Veste roxa (Advento, Quaresma): tecido",
@@ -41,7 +25,7 @@
         "role": "neutral",
         "displayName": "Veste roxa (Advento, Quaresma): estola",
         "cssVariable": "--stole",
-        "usage": "Fundo da estola; quadrado da imitação do WhatsApp; texto selecionado.",
+        "usage": "Fundo da estola; faixa da estola no fundo do html abaixo de 900px; quadrado da imitação do WhatsApp; texto selecionado.",
         "canonical": "#3a1a50",
         "tonalRamp": [
           "#11051a",
@@ -58,7 +42,7 @@
         "role": "neutral",
         "displayName": "Veste roxa (Advento, Quaresma): fio",
         "cssVariable": "--gold",
-        "usage": "Galão e franja da estola, borda da tira no celular, losangos, seleção.",
+        "usage": "Galão (máscara galao.svg) e franja da estola, losangos de lista e citação, ícone da imitação do WhatsApp, fundo da seleção.",
         "canonical": "#d8b45c",
         "tonalRamp": [
           "#150800",
@@ -75,7 +59,7 @@
         "role": "neutral",
         "displayName": "Veste roxa (Advento, Quaresma): tinta",
         "cssVariable": "--ink",
-        "usage": "Texto, marca, bordas de 2 px, foco.",
+        "usage": "Texto, filetes de 3px e 2px, bordas dos controles, foco, fundo do botão cheio, do botão do menu aberto e do aviso de cookies.",
         "canonical": "#f7f1e3",
         "tonalRamp": [
           "#0d0b07",
@@ -92,7 +76,7 @@
         "role": "neutral",
         "displayName": "Veste roxa (Advento, Quaresma): tinta-suave",
         "cssVariable": "--ink-soft",
-        "usage": "Texto secundário, resumos, notas.",
+        "usage": "Textos de apoio: abertura da página, resumos da lista, datas, contagens, referências, licença, títulos de grupo, tempo do dia antes do nome.",
         "canonical": "#e2d3ea",
         "tonalRamp": [
           "#0e0910",
@@ -126,7 +110,7 @@
         "role": "neutral",
         "displayName": "Veste branca (Natal, Páscoa, Quinta-feira Santa, Vigília Pascal): estola",
         "cssVariable": "--stole",
-        "usage": "Fundo da estola; quadrado da imitação do WhatsApp; texto selecionado.",
+        "usage": "Fundo da estola; faixa da estola no fundo do html abaixo de 900px; quadrado da imitação do WhatsApp; texto selecionado.",
         "canonical": "#d4b465",
         "tonalRamp": [
           "#140900",
@@ -143,7 +127,7 @@
         "role": "neutral",
         "displayName": "Veste branca (Natal, Páscoa, Quinta-feira Santa, Vigília Pascal): fio",
         "cssVariable": "--gold",
-        "usage": "Galão e franja da estola, borda da tira no celular, losangos, seleção.",
+        "usage": "Galão (máscara galao.svg) e franja da estola, losangos de lista e citação, ícone da imitação do WhatsApp, fundo da seleção.",
         "canonical": "#6e4f12",
         "tonalRamp": [
           "#140800",
@@ -160,7 +144,7 @@
         "role": "neutral",
         "displayName": "Veste branca (Natal, Páscoa, Quinta-feira Santa, Vigília Pascal): tinta",
         "cssVariable": "--ink",
-        "usage": "Texto, marca, bordas de 2 px, foco.",
+        "usage": "Texto, filetes de 3px e 2px, bordas dos controles, foco, fundo do botão cheio, do botão do menu aberto e do aviso de cookies.",
         "canonical": "#2a2418",
         "tonalRamp": [
           "#0d0b06",
@@ -177,7 +161,7 @@
         "role": "neutral",
         "displayName": "Veste branca (Natal, Páscoa, Quinta-feira Santa, Vigília Pascal): tinta-suave",
         "cssVariable": "--ink-soft",
-        "usage": "Texto secundário, resumos, notas.",
+        "usage": "Textos de apoio: abertura da página, resumos da lista, datas, contagens, referências, licença, títulos de grupo, tempo do dia antes do nome.",
         "canonical": "#5a4e38",
         "tonalRamp": [
           "#0f0a04",
@@ -211,7 +195,7 @@
         "role": "neutral",
         "displayName": "Veste vermelha (Sexta-feira da Paixão): estola",
         "cssVariable": "--stole",
-        "usage": "Fundo da estola; quadrado da imitação do WhatsApp; texto selecionado.",
+        "usage": "Fundo da estola; faixa da estola no fundo do html abaixo de 900px; quadrado da imitação do WhatsApp; texto selecionado.",
         "canonical": "#701313",
         "tonalRamp": [
           "#1f0001",
@@ -228,7 +212,7 @@
         "role": "neutral",
         "displayName": "Veste vermelha (Sexta-feira da Paixão): fio",
         "cssVariable": "--gold",
-        "usage": "Galão e franja da estola, borda da tira no celular, losangos, seleção.",
+        "usage": "Galão (máscara galao.svg) e franja da estola, losangos de lista e citação, ícone da imitação do WhatsApp, fundo da seleção.",
         "canonical": "#e2bd62",
         "tonalRamp": [
           "#150800",
@@ -245,7 +229,7 @@
         "role": "neutral",
         "displayName": "Veste vermelha (Sexta-feira da Paixão): tinta",
         "cssVariable": "--ink",
-        "usage": "Texto, marca, bordas de 2 px, foco.",
+        "usage": "Texto, filetes de 3px e 2px, bordas dos controles, foco, fundo do botão cheio, do botão do menu aberto e do aviso de cookies.",
         "canonical": "#fbf3e4",
         "tonalRamp": [
           "#0d0b06",
@@ -262,7 +246,7 @@
         "role": "neutral",
         "displayName": "Veste vermelha (Sexta-feira da Paixão): tinta-suave",
         "cssVariable": "--ink-soft",
-        "usage": "Texto secundário, resumos, notas.",
+        "usage": "Textos de apoio: abertura da página, resumos da lista, datas, contagens, referências, licença, títulos de grupo, tempo do dia antes do nome.",
         "canonical": "#f2d6cc",
         "tonalRamp": [
           "#110906",
@@ -296,7 +280,7 @@
         "role": "neutral",
         "displayName": "Veste verde (Tempo Comum): estola",
         "cssVariable": "--stole",
-        "usage": "Fundo da estola; quadrado da imitação do WhatsApp; texto selecionado.",
+        "usage": "Fundo da estola; faixa da estola no fundo do html abaixo de 900px; quadrado da imitação do WhatsApp; texto selecionado.",
         "canonical": "#224729",
         "tonalRamp": [
           "#020f04",
@@ -313,7 +297,7 @@
         "role": "neutral",
         "displayName": "Veste verde (Tempo Comum): fio",
         "cssVariable": "--gold",
-        "usage": "Galão e franja da estola, borda da tira no celular, losangos, seleção.",
+        "usage": "Galão (máscara galao.svg) e franja da estola, losangos de lista e citação, ícone da imitação do WhatsApp, fundo da seleção.",
         "canonical": "#dcb75e",
         "tonalRamp": [
           "#150800",
@@ -330,7 +314,7 @@
         "role": "neutral",
         "displayName": "Veste verde (Tempo Comum): tinta",
         "cssVariable": "--ink",
-        "usage": "Texto, marca, bordas de 2 px, foco.",
+        "usage": "Texto, filetes de 3px e 2px, bordas dos controles, foco, fundo do botão cheio, do botão do menu aberto e do aviso de cookies.",
         "canonical": "#f6f1e4",
         "tonalRamp": [
           "#0d0b07",
@@ -347,7 +331,7 @@
         "role": "neutral",
         "displayName": "Veste verde (Tempo Comum): tinta-suave",
         "cssVariable": "--ink-soft",
-        "usage": "Texto secundário, resumos, notas.",
+        "usage": "Textos de apoio: abertura da página, resumos da lista, datas, contagens, referências, licença, títulos de grupo, tempo do dia antes do nome.",
         "canonical": "#d5e2cf",
         "tonalRamp": [
           "#090d07",
@@ -364,59 +348,75 @@
     "typographyMeta": {
       "marca": {
         "displayName": "Marca",
-        "purpose": "Pastoral da Música no topo de toda página."
+        "purpose": "Pastoral da Música no topo de toda página; reta. Celular: clamp(1.125rem, 5.6vw, 1.3125rem)/1.05."
       },
       "marca-sub": {
         "displayName": "Submarca",
-        "purpose": "Paróquia São Sebastião · Gama-DF, abaixo da marca."
+        "purpose": "Paróquia São Sebastião · Gama-DF, na tinta. Celular: .875rem."
       },
-      "headline-destaque": {
-        "displayName": "Manchete do destaque",
-        "purpose": "Título do Artigo do tempo na abertura."
+      "headline-artigo": {
+        "displayName": "Manchete do Artigo",
+        "purpose": "Anybody itálica (sintetizada); h1 do Artigo na página inicial, até 14ch. Celular: clamp(2.25rem, 11vw, 3rem)."
       },
-      "headline-leitura": {
-        "displayName": "Manchete de leitura",
-        "purpose": "Título na página do Artigo."
+      "headline-pagina": {
+        "displayName": "Título da página",
+        "purpose": "Anybody itálica (sintetizada); h1 das páginas internas, até 16ch, encolhe com a coluna (cqi)."
       },
-      "headline-secao": {
+      "title-secao": {
         "displayName": "Título de seção",
-        "purpose": "Títulos h2 das seções."
+        "purpose": "Anybody itálica (sintetizada); h2 das .parte em fontes.html."
       },
-      "title-parte": {
+      "title-canto": {
         "displayName": "Parte da missa",
-        "purpose": "Nomes dos cantos na lista dos ritos."
+        "purpose": "Anybody itálica (sintetizada); nomes dos cantos em cantos.html."
       },
-      "title-texto": {
-        "displayName": "Título de texto",
-        "purpose": "Título de cada Artigo na lista."
+      "title-subtitulo": {
+        "displayName": "Subtítulo do Artigo",
+        "purpose": "Anybody itálica (sintetizada); .corpo h2."
+      },
+      "title-passo": {
+        "displayName": "Passo de revisão",
+        "purpose": "Anybody itálica (sintetizada); .passos h3."
+      },
+      "title-lista": {
+        "displayName": "Título na lista",
+        "purpose": "Anybody itálica (sintetizada); título de cada Artigo em textos.html."
+      },
+      "title-documento": {
+        "displayName": "Documento",
+        "purpose": "Anybody itálica (sintetizada); .docs b; nomes em latim retos dentro dele. Referências usam 1.375rem/1.2."
+      },
+      "title-rotulo": {
+        "displayName": "Título de grupo",
+        "purpose": "Anybody itálica (sintetizada) na tinta suave; Outros conteúdos e grupos de ritos."
       },
       "body": {
         "displayName": "Corpo",
-        "purpose": "Texto padrão."
+        "purpose": "Texto padrão. Abertura da página em 1.1875rem na tinta suave, até 60ch."
       },
       "body-leitura": {
         "displayName": "Corpo de leitura",
-        "purpose": "Texto do Artigo."
+        "purpose": "Texto do Artigo, até 68ch. Celular: 1.125rem. Citação 1.3125rem."
       },
       "resumo": {
         "displayName": "Resumo",
-        "purpose": "Resumo do destaque."
-      },
-      "label": {
-        "displayName": "Rótulo",
-        "purpose": "Rótulos de filtro, grupos de ritos, citação."
+        "purpose": "Resumo sob a manchete do Artigo. Celular: 1.1875rem."
       },
       "botao": {
         "displayName": "Botão",
-        "purpose": "Botões e seletores."
+        "purpose": "Texto dos .btn e dos seletores (500 no select)."
       },
-      "botao-ler": {
-        "displayName": "Botão Ler o texto",
-        "purpose": "Ação principal da abertura."
+      "menu": {
+        "displayName": "Menu",
+        "purpose": "Links de Outros conteúdos; página atual em 800."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Rótulos de filtro e links do rodapé; tempo do dia, cookies, datas e contagens em 400."
       },
       "nota": {
         "displayName": "Nota",
-        "purpose": "Marcas, legendas, licença."
+        "purpose": "Marcas de Parte, Tempo e data; licença e notas em 400. Piso de tamanho."
       }
     },
     "seasonThemes": {
@@ -427,10 +427,7 @@
         "--gold",
         "--ink",
         "--ink-soft",
-        "--line",
-        "--act-bg",
-        "--act-ink",
-        "--cor"
+        "--line"
       ],
       "map": {
         "advento": "roxo",
@@ -441,48 +438,31 @@
         "triduo-paixao": "vermelho",
         "comum": "verde"
       },
+      "default": "natal",
       "line": {
         "roxo": "rgb(247 241 227 / .28)",
         "marfim": "rgb(42 36 24 / .2)",
         "vermelho": "rgb(251 243 228 / .3)",
         "verde": "rgb(246 241 228 / .28)"
       },
-      "action": {
-        "roxo": [
-          "#f7f1e3",
-          "#3a1a50"
-        ],
-        "marfim": [
-          "#b3261e",
-          "#ffffff"
-        ],
-        "vermelho": [
-          "#fbf3e4",
-          "#701313"
-        ],
-        "verde": [
-          "#f6f1e4",
-          "#224729"
-        ]
-      },
-      "note": "Tríduo Pascal dividido por dia (decisão do usuário, 25/12/2026): triduo = Quinta-feira Santa e Vigília Pascal (branco); triduo-paixao = Sexta-feira da Paixão (vermelho). --stole é o fundo da estola (também na imitação do WhatsApp e na seleção); --orange, --green e --cor estão declarados e sem uso."
+      "note": "Tríduo Pascal dividido por dia (decisão do usuário, 25/12/2026): triduo = Quinta-feira Santa e Vigília Pascal (branco), triduo-paixao = Sexta-feira da Paixão (vermelho)."
     },
     "shadows": [],
     "borders": [
       {
         "name": "filete-secao",
         "value": "3px solid var(--ink)",
-        "purpose": "Entre seções, sob o topo, sobre o rodapé e sob o título Nesta página."
+        "purpose": "Sob o topo, entre .parte, sobre o rodapé, sob o título Outros conteúdos e em volta do painel do menu do celular."
       },
       {
         "name": "borda-forte",
         "value": "2px solid var(--ink)",
-        "purpose": "Botões, seletores, filetes que abrem listas, passos e o corpo do Artigo."
+        "purpose": "Botões, seletores, botão do menu do celular, troca de tempo; filete que abre a lista de textos e o corpo do Artigo."
       },
       {
         "name": "fio",
         "value": "1px solid var(--line)",
-        "purpose": "Separação entre itens."
+        "purpose": "Entre itens; abre os passos e as referências; divide os passos."
       },
       {
         "name": "borda-marca",
@@ -490,14 +470,9 @@
         "purpose": "Marcas de Parte, Tempo e data."
       },
       {
-        "name": "borda-estola-celular",
-        "value": "3px solid var(--gold)",
-        "purpose": "Borda direita da tira da estola abaixo de 900 px."
-      },
-      {
         "name": "foco",
         "value": "outline: 3px solid var(--ink); outline-offset: 3px",
-        "purpose": "Foco de teclado em todo controle (na cor do tecido dentro do aviso de cookies)."
+        "purpose": "Links, botões, seletores e summary; no aviso de cookies, outline-color var(--cloth)."
       }
     ],
     "motion": [
@@ -509,17 +484,12 @@
       {
         "name": "retingir",
         "value": ".9s",
-        "purpose": "Transição do fundo e da tinta ao trocar de tempo (só se vê na demonstração do protótipo)."
+        "purpose": "Transição do fundo e da tinta do body ao trocar de tempo (só se vê na demonstração do protótipo)."
       },
       {
         "name": "botao",
         "value": ".25s",
-        "purpose": "Hover dos botões."
-      },
-      {
-        "name": "ler-desliza",
-        "value": ".3s translateX(4px)",
-        "purpose": "Hover do botão Ler o texto."
+        "purpose": "Hover dos botões (fundo e cor)."
       },
       {
         "name": "parte-desliza",
@@ -528,42 +498,50 @@
       },
       {
         "name": "reduzido",
-        "value": "prefers-reduced-motion: durações de 1ms",
+        "value": "prefers-reduced-motion: durações de 1ms, scroll-behavior auto",
         "purpose": "Com movimento reduzido, a troca é direta."
       }
     ],
     "breakpoints": [
       {
+        "name": "container-coluna",
+        "value": "@container (max-width: 640px)",
+        "purpose": "Ritos, passos e documentos em uma coluna."
+      },
+      {
         "name": "tablet",
-        "value": "900px"
+        "value": "900px",
+        "purpose": "Estola 44px sem franja, coluna a 62px, página em uma coluna."
       },
       {
         "name": "celular",
-        "value": "600px"
+        "value": "600px",
+        "purpose": "Estola 36px, coluna a 50px, topo em grade 44px|1fr|44px, menu do celular."
       }
     ],
     "assets": [
       {
         "name": "fontes",
         "path": "prototipos/pagina-inicial/font.css",
-        "purpose": "Anybody e Familjen Grotesk embutidas (OFL)."
+        "purpose": "Anybody (100-900, largura 50-150%) e Familjen Grotesk (400-700) embutidas, só faces retas (OFL)."
       },
       {
         "name": "galao",
         "path": "prototipos/pagina-inicial/galao.svg",
-        "purpose": "Módulo do galão da estola, usado como máscara nas páginas internas."
+        "purpose": "Módulo 200x168 do galão, máscara da estola em toda página."
       }
     ],
-    "prototypeOnly": [
-      ".prototipo",
-      ".demo / demo.js / ?ver= / sessionStorage ver",
-      ".zap"
-    ],
-    "deadCode": [
-      "--orange, --green, --cor sem uso",
-      ".ts-title em font.css sem uso",
-      ".tempo-grade na regra de 900px sem efeito (não é mais grade)"
-    ],
+    "stole": {
+      "width": "200px",
+      "x": "clamp(24px, 12.5vw, 180px)",
+      "columnGap": "clamp(40px, 5vw, 88px)",
+      "module": "200 x 168 px",
+      "mask": "url(\"galao.svg\") 0 0 / 100% auto; mask-repeat: no-repeat round; sobre background var(--gold)",
+      "fringe": "repeating-linear-gradient(90deg, var(--gold) 0 3px, transparent 3px 9px), 44px abaixo da estola, só acima de 900px",
+      "tablet": "até 900px: 44px na borda esquerda, galão mantido, sem franja; coluna a 62px; html com gradiente da estola para o overscroll; cookies começam depois da estola",
+      "mobile": "até 600px: 36px; coluna a 50px",
+      "text": "nenhum"
+    },
     "layers": [
       {
         "name": "estola",
@@ -571,7 +549,12 @@
       },
       {
         "name": "conteudo",
-        "value": "z-index: 2-3"
+        "value": "z-index: 2"
+      },
+      {
+        "name": "topo",
+        "value": "z-index: 5",
+        "purpose": "Menu do celular abre por cima da página."
       },
       {
         "name": "demo",
@@ -581,21 +564,29 @@
       {
         "name": "aviso-cookies",
         "value": "z-index: 40"
+      },
+      {
+        "name": "menu-movel-painel",
+        "value": "z-index: 50"
       }
     ],
-    "stole": {
-      "width": "200px",
-      "x": "clamp(24px, 12.5vw, 180px)",
-      "columnGap": "clamp(40px, 5vw, 88px)",
-      "module": "200 x 168 px",
-      "fringe": "repeating-linear-gradient(90deg, var(--gold) 0 3px, transparent 3px 9px), 44px abaixo da estola",
-      "home": "SVG embutido com pattern em currentColor",
-      "internal": "galao.svg como mask repeat-y sobre fundo var(--gold) (body.interna)",
-      "mobile": "abaixo de 900px: 14px na borda esquerda, borda direita 3px var(--gold), sem galão nem franja; coluna a 34px",
-      "text": "nenhum"
-    },
+    "prototypeOnly": [
+      ".prototipo (faixa, .longo/.curto)",
+      ".demo / demo.js / ?ver= / sessionStorage ver / prefixo \"Exemplo:\"",
+      "cores do .zap (#e7ded3, #d9fdd3, #cfe9c6, #111b21, #33424b, #01628f, #4a5a63)",
+      ".zap-nota: \"só o texto do Glória está escrito\" (textos.html) e domínio não definido (compartilhamento.html)"
+    ],
+    "deadCode": [
+      "--red, --orange, --green declarados no :root sem uso visível (reservados para RF39)",
+      "--act-bg, --act-ink e --cor declarados em cada veste sem consumidor desde que o botão .ler saiu",
+      "primeiro bloco @media (max-width: 900px) da estola (--stole-w 14px, --col-x 34px, border-right 3px var(--gold), ::before oculto) totalmente sobrescrito pelo bloco seguinte",
+      ".btn transiciona transform sem nenhum transform",
+      ".ts-title em font.css sem uso"
+    ],
     "divergences": [
-      "O contrato pedia que a troca de tempo retingisse o tecido com uma passada vertical ao longo da estola; o build faz só a transição de 0.9s de fundo e tinta."
+      "O contrato pedia que a troca de tempo retingisse o tecido com uma passada vertical ao longo da estola; o build faz só a transição de 0.9s de fundo e tinta.",
+      "O FIRST VIEWPORT do contrato (título do Artigo do tempo e botão vermelho Ler o texto) foi substituído pela decisão do usuário \"Páginas separadas\" (25/12/2026): a página inicial mostra o Artigo mais recente inteiro, sem trocar com o tempo.",
+      "PRODUCT.md (Positioning, RF24.1) ainda diz que a página inicial destaca o Artigo do tempo."
     ]
   },
   "components": [
@@ -603,99 +594,92 @@
       "name": "Estola",
       "kind": "custom",
       "refersTo": "estola",
-      "description": "Faixa vertical bordada no tom da estola, com galão e franja no fio; sem texto.",
-      "html": "<div class=\"ds-estola\" aria-hidden=\"true\"><svg width=\"200\" height=\"336\" xmlns=\"http://www.w3.org/2000/svg\"><defs><pattern id=\"ds-h\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(45)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"6\" stroke=\"currentColor\" stroke-width=\"1.3\"/></pattern><pattern id=\"ds-b\" width=\"200\" height=\"168\" patternUnits=\"userSpaceOnUse\"><rect x=\"12\" y=\"0\" width=\"7\" height=\"168\" fill=\"currentColor\"/><rect x=\"181\" y=\"0\" width=\"7\" height=\"168\" fill=\"currentColor\"/><line x1=\"28\" y1=\"0\" x2=\"28\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><line x1=\"172\" y1=\"0\" x2=\"172\" y2=\"168\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><path d=\"M100 34 L138 84 L100 134 L62 84 Z\" fill=\"url(#ds-h)\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"84\" r=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><path d=\"M100 0 v14 M100 154 v14 M86 7 h28 M86 161 h28\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"84\" r=\"3.5\" fill=\"currentColor\"/></pattern></defs><rect width=\"100%\" height=\"100%\" fill=\"url(#ds-b)\"/></svg></div>",
-      "css": ".ds-estola{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;position:relative;width:200px;height:336px;margin-bottom:44px;background:var(--stole);color:var(--gold);}.ds-estola svg{display:block;width:100%;height:100%;}.ds-estola::after{content:\"\";position:absolute;left:0;right:0;bottom:-44px;height:44px;background:repeating-linear-gradient(90deg,var(--gold) 0 3px,transparent 3px 9px);}"
+      "description": "Faixa vertical no tom da estola com galão (máscara galao.svg) e franja no fio; sem texto.",
+      "html": "<div class=\"ds-estola\" aria-hidden=\"true\"><div class=\"ds-estola-galao\"></div></div>",
+      "css": ".ds-estola { position: relative; width: 200px; height: 336px; background: #d4b465; margin-bottom: 44px; } .ds-estola-galao { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 20px, #6e4f12 20px 22px), linear-gradient(90deg, transparent 12px, #6e4f12 12px 19px, transparent 19px 181px, #6e4f12 181px 188px, transparent 188px); } .ds-estola::after { content: ''; position: absolute; left: 0; right: 0; bottom: -44px; height: 44px; background: repeating-linear-gradient(90deg, #6e4f12 0 3px, transparent 3px 9px); }"
     },
     {
-      "name": "Topo com marca e tempo do dia",
+      "name": "Topo com marca, tempo do dia e Área dos membros",
       "kind": "nav",
       "refersTo": "marca",
-      "description": "Marca tipográfica, tempo do dia em texto e botão Área dos membros.",
-      "html": "<header class=\"ds-topo\"><a class=\"ds-marca\" href=\"#\"><strong>Pastoral da Música</strong><small>Paróquia São Sebastião · Gama-DF</small></a><div class=\"ds-lado\"><p class=\"ds-tempo\">Hoje, 25 de dezembro · <b>Natal</b></p><a class=\"ds-btn-cheio\" href=\"#\">Área dos membros</a></div></header>",
-      "css": ".ds-topo{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 24px;background:var(--cloth);color:var(--ink);border-bottom:3px solid var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;}.ds-marca{display:block;color:inherit;text-decoration:none;line-height:1.05;}.ds-marca strong{display:block;font:800 clamp(1.75rem,3vw,2.5rem)/1 \"Anybody\",system-ui,sans-serif;font-stretch:92%;letter-spacing:-.01em;}.ds-marca small{display:block;margin-top:6px;font:500 clamp(1.0625rem,1.4vw,1.25rem)/1.2 \"Familjen Grotesk\",system-ui,sans-serif;color:var(--ink-soft);}.ds-marca:focus-visible,.ds-btn-cheio:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-lado{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;}.ds-tempo{margin:0;font-size:1rem;color:var(--ink-soft);}.ds-tempo b{color:var(--ink);font-weight:700;}.ds-btn-cheio{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border:2px solid var(--ink);background:var(--ink);color:var(--cloth);font:600 1.0625rem/1.1 \"Familjen Grotesk\",system-ui,sans-serif;text-decoration:none;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1);}.ds-btn-cheio:hover{background:transparent;color:var(--ink);}.ds-btn-cheio:active{background:var(--ink-soft);color:var(--cloth);}"
+      "description": "Marca reta, tempo do dia em texto e botão cheio com ícone; filete de 3px embaixo.",
+      "html": "<header class=\"ds-topo\"><a class=\"ds-marca\" href=\"#\"><strong>Pastoral da Música</strong><small>Paróquia São Sebastião · Gama-DF</small></a><div class=\"ds-lado\"><p class=\"ds-tempo\">Hoje, 25 de dezembro · <b>Natal</b></p><a class=\"ds-btn ds-cheio\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><g transform=\"rotate(-20 9 16)\"><path d=\"M6.873 14.695A2.6 2.6 0 1 1 11.127 14.695A3.6 3.6 0 1 1 6.873 14.695Z\"/><circle cx=\"9\" cy=\"15.4\" r=\".9\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M7.9 18.7h2.2M9 10.6V4.4\"/><rect x=\"7.9\" y=\"1.6\" width=\"2.2\" height=\"2.8\" rx=\".5\"/></g><rect x=\"14.2\" y=\"14.6\" width=\"7.4\" height=\"6.4\" rx=\".8\"/><path d=\"M15.8 14.6v-1.9a2.1 2.1 0 0 1 4.2 0v1.9\"/><path d=\"M17.9 17.2v1.4\"/></svg><span>Área dos membros</span></a></div></header>",
+      "css": ".ds-topo { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px 0; border-bottom: 3px solid #2a2418; background: #f4eedc; color: #2a2418; } .ds-marca { color: inherit; text-decoration: none; } .ds-marca strong { display: block; font: 800 clamp(2.125rem, 4.2vw, 3.5rem)/.95 \"Anybody\", system-ui, sans-serif; font-stretch: 90%; letter-spacing: -.015em; } .ds-marca small { display: block; margin-top: 8px; font: 600 clamp(1.1875rem, 1.9vw, 1.625rem)/1.15 \"Familjen Grotesk\", system-ui, sans-serif; } .ds-lado { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; } .ds-tempo { margin: 0; font: 400 1rem/1.55 \"Familjen Grotesk\", system-ui, sans-serif; color: #5a4e38; } .ds-tempo b { color: #2a2418; font-weight: 700; } .ds-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 22px; border: 2px solid #2a2418; background: #2a2418; color: #f4eedc; font: 600 1.0625rem/1.1 \"Familjen Grotesk\", system-ui, sans-serif; text-decoration: none; transition: background-color .25s cubic-bezier(.16,1,.3,1), color .25s cubic-bezier(.16,1,.3,1); } .ds-btn:hover { background: transparent; color: #2a2418; } .ds-btn:focus-visible, .ds-marca:focus-visible { outline: 3px solid #2a2418; outline-offset: 3px; } .ds-btn:active { background: transparent; color: #2a2418; }"
     },
     {
       "name": "Botão",
       "kind": "button",
       "refersTo": "button",
-      "description": "Botão de contorno, reto, borda de 2 px na tinta.",
-      "html": "<a class=\"ds-btn\" href=\"#\">Ler sobre outro canto</a>",
-      "css": ".ds-btn{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:600;font-size:1.0625rem;line-height:1.1;text-decoration:none;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1);}.ds-btn:hover{background:var(--ink);color:var(--cloth);}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-btn:active{background:var(--ink-soft);color:var(--cloth);}"
+      "description": "Contorno reto de 2px na tinta; no hover, preenche.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Ler sobre outro canto</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 22px; border: 2px solid #2a2418; background: transparent; color: #2a2418; font: 600 1.0625rem/1.1 \"Familjen Grotesk\", system-ui, sans-serif; cursor: pointer; transition: background-color .25s cubic-bezier(.16,1,.3,1), color .25s cubic-bezier(.16,1,.3,1); } .ds-btn:hover, .ds-btn:active { background: #2a2418; color: #f4eedc; } .ds-btn:focus-visible { outline: 3px solid #2a2418; outline-offset: 3px; }"
     },
     {
       "name": "Botão cheio",
       "kind": "button",
       "refersTo": "button-cheio",
-      "description": "Ação mais importante de um grupo.",
-      "html": "<a class=\"ds-btn ds-btn-cheio\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"square\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>Área dos membros</a>",
-      "css": ".ds-btn{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:600;font-size:1.0625rem;line-height:1.1;text-decoration:none;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1);}.ds-btn:hover{background:var(--ink);color:var(--cloth);}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-btn:active{background:var(--ink-soft);color:var(--cloth);}.ds-btn-cheio{background:var(--ink);color:var(--cloth);}.ds-btn-cheio:hover{background:transparent;color:var(--ink);}.ds-btn svg{flex:none;}"
+      "description": "Preenchido na tinta; Área dos membros, Filtrar, Mandar no WhatsApp.",
+      "html": "<button class=\"ds-btn-cheio\" type=\"button\">Mandar no WhatsApp</button>",
+      "css": ".ds-btn-cheio { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 22px; border: 2px solid #2a2418; background: #2a2418; color: #f4eedc; font: 600 1.0625rem/1.1 \"Familjen Grotesk\", system-ui, sans-serif; cursor: pointer; transition: background-color .25s cubic-bezier(.16,1,.3,1), color .25s cubic-bezier(.16,1,.3,1); } .ds-btn-cheio:hover, .ds-btn-cheio:active { background: transparent; color: #2a2418; } .ds-btn-cheio:focus-visible { outline: 3px solid #2a2418; outline-offset: 3px; }"
     },
     {
-      "name": "Botão Ler o texto",
-      "kind": "button",
-      "refersTo": "button-ler",
-      "description": "Única ação preenchida com a cor de ação da veste.",
-      "html": "<a class=\"ds-ler\" href=\"#\">Ler o texto<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
-      "css": ".ds-ler{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:16px 28px;background:var(--act-bg);color:var(--act-ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:700;font-size:1.1875rem;line-height:1;text-decoration:none;transition:transform .3s cubic-bezier(.16,1,.3,1);}.ds-ler:hover{transform:translateX(4px);}.ds-ler:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-ler:active{transform:translateX(2px);}"
+      "name": "Menu Outros conteúdos",
+      "kind": "nav",
+      "refersTo": "sumario-link",
+      "description": "Título em Anybody itálica sobre filete de 3px; links de 48px com fio de 1px; página atual em 800 sublinhada.",
+      "html": "<nav class=\"ds-sumario\" aria-label=\"Outros conteúdos\"><p class=\"ds-sumario-titulo\">Outros conteúdos</p><ol><li><a href=\"#\">Texto mais recente</a></li><li><a href=\"#\" aria-current=\"page\">Cada canto tem a sua hora na missa</a></li><li><a href=\"#\">Ler textos anteriores</a></li><li><a href=\"#\">Fontes e regras de publicação dos textos</a></li></ol></nav>",
+      "css": ".ds-sumario { max-width: 280px; background: #f4eedc; color: #2a2418; } .ds-sumario-titulo { margin: 0; font: italic 700 1.0625rem/1.2 \"Anybody\", system-ui, sans-serif; font-synthesis: style; color: #5a4e38; padding-bottom: 10px; border-bottom: 3px solid #2a2418; } .ds-sumario ol { list-style: none; margin: 0; padding: 0; } .ds-sumario a { display: block; min-height: 48px; padding: 13px 0 12px; border-bottom: 1px solid rgb(42 36 24 / .2); color: inherit; font: 600 1.0625rem/1.25 \"Familjen Grotesk\", system-ui, sans-serif; text-decoration: none; } .ds-sumario a:hover, .ds-sumario a:active, .ds-sumario a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; } .ds-sumario a[aria-current] { font-weight: 800; } .ds-sumario a:focus-visible { outline: 3px solid #2a2418; outline-offset: 3px; }"
+    },
+    {
+      "name": "Menu do celular",
+      "kind": "nav",
+      "refersTo": "menu-movel-botao",
+      "description": "details com botão de 44px e ícone de três linhas; aberto, inverte e mostra o painel com borda de 3px.",
+      "html": "<details class=\"ds-menu-movel\"><summary><svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\" aria-hidden=\"true\"><path d=\"M4 6.5h16M4 12h16M4 17.5h16\"/></svg><span class=\"ds-vh\">Outros conteúdos</span></summary><nav aria-label=\"Outros conteúdos\"><ol><li><a href=\"#\">Texto mais recente</a></li><li><a href=\"#\">Ler textos anteriores</a></li></ol></nav></details>",
+      "css": ".ds-menu-movel { position: relative; color: #2a2418; } .ds-menu-movel summary { list-style: none; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; border: 2px solid #2a2418; color: #2a2418; } .ds-menu-movel summary::-webkit-details-marker { display: none; } .ds-menu-movel summary:hover, .ds-menu-movel[open] summary, .ds-menu-movel summary:active { background: #2a2418; color: #f4eedc; } .ds-menu-movel summary:focus-visible { outline: 3px solid #2a2418; outline-offset: 3px; } .ds-menu-movel nav { position: absolute; z-index: 50; left: 0; width: 280px; top: calc(100% - 2px); background: #f4eedc; border: 3px solid #2a2418; padding: 14px 16px 6px; } .ds-menu-movel ol { list-style: none; margin: 0; padding: 0; } .ds-menu-movel a { display: block; min-height: 48px; padding: 13px 0 12px; border-bottom: 1px solid rgb(42 36 24 / .2); color: inherit; font: 600 1.0625rem/1.25 \"Familjen Grotesk\", system-ui, sans-serif; text-decoration: none; } .ds-menu-movel li:last-child a { border-bottom: 0; } .ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }"
     },
     {
       "name": "Seletor de filtro",
       "kind": "input",
       "refersTo": "select",
-      "description": "Select nativo reto para Parte da missa e Tempo.",
-      "html": "<label class=\"ds-filtro\">Parte da missa<select><option>Todas</option><option>Entrada</option><option>Glória</option></select></label>",
-      "css": ".ds-filtro{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:grid;gap:6px;font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:600;font-size:1rem;color:var(--ink);}.ds-filtro select{min-height:48px;min-width:220px;padding:10px 40px 10px 14px;font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:500;font-size:1.0625rem;line-height:1.2;color:var(--ink);background-color:var(--cloth);border:2px solid var(--ink);border-radius:0;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-size:6px 6px;background-repeat:no-repeat;}.ds-filtro select:hover{background-color:#efe6cc;}.ds-filtro select:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}"
-    },
-    {
-      "name": "Marca de Parte e Tempo",
-      "kind": "chip",
-      "refersTo": "marca-texto",
-      "description": "Etiqueta não clicável de Parte da missa, Tempo ou data.",
-      "html": "<span class=\"ds-marcas\"><span>Glória</span><span>Natal</span><span>18 dez. 2026</span></span>",
-      "css": ".ds-marcas{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:flex;flex-wrap:wrap;gap:8px;font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-size:.9375rem;font-weight:600;color:var(--ink);}.ds-marcas span{border:1.5px solid var(--line);padding:3px 10px;}"
+      "description": "select nativo, reto, borda de 2px, seta em gradiente.",
+      "html": "<label class=\"ds-filtro\">Parte da missa<select><option>Todas</option><option>Glória</option></select></label>",
+      "css": ".ds-filtro { display: grid; gap: 6px; font: 600 1rem/1.55 \"Familjen Grotesk\", system-ui, sans-serif; color: #2a2418; } .ds-filtro select { min-height: 48px; min-width: 220px; padding: 10px 40px 10px 14px; font: 500 1.0625rem/1.2 \"Familjen Grotesk\", system-ui, sans-serif; color: #2a2418; background-color: #f4eedc; border: 2px solid #2a2418; border-radius: 0; appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat; } .ds-filtro select:hover { background-color: #f4eedc; } .ds-filtro select:focus-visible { outline: 3px solid #2a2418; outline-offset: 3px; }"
     },
     {
       "name": "Item da lista de textos",
       "kind": "card",
-      "description": "Linha da lista de Artigos: título, resumo, data, marcas.",
-      "html": "<ul class=\"ds-lista\"><li><a href=\"#\"><h3>Por que o Glória volta a ser cantado no Natal</h3><time>18 dez.</time><p>O hino que começa com o canto dos anjos volta na noite de Natal.</p></a></li></ul>",
-      "css": ".ds-lista{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);background:var(--cloth);color:var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-size:1.125rem;line-height:1.55;}.ds-lista li{border-bottom:1px solid var(--line);}.ds-lista a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:22px 0;color:inherit;text-decoration:none;}.ds-lista h3{margin:0;font-weight:700;font-size:1.375rem;line-height:1.2;}.ds-lista p{margin:0;grid-column:1;color:var(--ink-soft);}.ds-lista time{grid-column:2;grid-row:1;font-size:1rem;color:var(--ink-soft);}.ds-lista a:hover h3{text-decoration:underline;text-decoration-thickness:2px;}.ds-lista a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}"
+      "refersTo": "marca-texto",
+      "description": "Linha com título em Anybody itálica, data à direita, resumo e marcas de 1.5px.",
+      "html": "<ul class=\"ds-lista\"><li><a href=\"#\"><h3>Por que o Glória volta a ser cantado no Natal</h3><time>18 dez. 2026</time><p>O hino dos anjos volta na noite de Natal.</p><span class=\"ds-marcas\"><span>Glória</span><span>Natal</span></span></a></li></ul>",
+      "css": ".ds-lista { list-style: none; margin: 0; padding: 0; border-top: 2px solid #2a2418; color: #2a2418; background: #f4eedc; font: 400 1.125rem/1.55 \"Familjen Grotesk\", system-ui, sans-serif; } .ds-lista li { border-bottom: 1px solid rgb(42 36 24 / .2); } .ds-lista a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 24px; padding: 22px 0; color: inherit; text-decoration: none; } .ds-lista h3 { margin: 0; font: italic 700 1.5rem/1.15 \"Anybody\", system-ui, sans-serif; font-synthesis: style; font-stretch: 94%; text-wrap: balance; hyphens: manual; } .ds-lista a:hover h3, .ds-lista a:active h3 { text-decoration: underline; text-decoration-thickness: 2px; } .ds-lista a:focus-visible { outline: 3px solid #2a2418; outline-offset: 3px; } .ds-lista p { margin: 0; grid-column: 1; color: #5a4e38; } .ds-lista time { grid-column: 2; grid-row: 1; font-size: 1rem; color: #5a4e38; white-space: nowrap; } .ds-marcas { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; font-size: .9375rem; font-weight: 600; } .ds-marcas span { border: 1.5px solid rgb(42 36 24 / .2); padding: 3px 10px; }"
     },
     {
       "name": "Parte da missa",
-      "kind": "nav",
-      "description": "Link de canto na lista dos ritos, nome em Anybody.",
-      "html": "<div class=\"ds-rito\"><h3>Ritos iniciais</h3><ol><li><a href=\"#\"><span>Entrada</span><small>1 texto</small></a></li><li><a href=\"#\"><span>Glória</span><small>1 texto</small></a></li></ol></div>",
-      "css": ".ds-rito{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;color:var(--ink);background:var(--cloth);}.ds-rito h3{margin:0;font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-weight:600;font-size:1rem;line-height:1.2;color:var(--ink-soft);padding-bottom:12px;border-bottom:1px solid var(--line);}.ds-rito ol{list-style:none;margin:0;padding:0;}.ds-rito a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;}.ds-rito span{font-family:\"Anybody\",system-ui,sans-serif;font-weight:800;font-size:2.125rem;line-height:1.05;font-stretch:96%;letter-spacing:-.01em;transition:transform .35s cubic-bezier(.16,1,.3,1);}.ds-rito small{font-family:\"Familjen Grotesk\",system-ui,sans-serif;font-size:1rem;color:var(--ink-soft);}.ds-rito a:hover span{transform:translateX(8px);}.ds-rito a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}"
-    },
-    {
-      "name": "Menu Nesta página",
-      "kind": "nav",
-      "refersTo": "sumario-link",
-      "description": "Links para as seções da página, na abertura.",
-      "html": "<nav class=\"ds-sumario\" aria-label=\"Nesta página\"><p class=\"ds-sumario-titulo\">Nesta página</p><ol><li><a href=\"#\">O que muda na música no Natal</a></li><li><a href=\"#\">Cada canto tem a sua hora na missa</a></li><li><a href=\"#\">Todos os textos</a></li></ol></nav>",
-      "css": ".ds-sumario{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;max-width:280px;background:var(--cloth);color:var(--ink);font-family:\"Familjen Grotesk\",system-ui,sans-serif;}.ds-sumario-titulo{margin:0;font-weight:600;font-size:1rem;color:var(--ink-soft);padding-bottom:10px;border-bottom:3px solid var(--ink);}.ds-sumario ol{list-style:none;margin:0;padding:0;}.ds-sumario a{display:block;min-height:48px;padding:13px 0 12px;border-bottom:1px solid var(--line);font-weight:600;font-size:1.0625rem;line-height:1.25;color:inherit;text-decoration:none;}.ds-sumario a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;}.ds-sumario a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-sumario a:active{color:var(--ink-soft);}"
+      "kind": "custom",
+      "description": "Link com nome em Anybody itálica, contagem à direita; no hover o nome desliza 8px.",
+      "html": "<div class=\"ds-rito\"><h3>Ritos iniciais</h3><ol><li><a href=\"#\"><span>Glória</span><small>1 texto</small></a></li><li><a href=\"#\"><span>Ato penitencial</span><small>ainda sem texto</small></a></li></ol></div>",
+      "css": ".ds-rito { color: #2a2418; background: #f4eedc; font-family: \"Familjen Grotesk\", system-ui, sans-serif; } .ds-rito h3 { margin: 0; font: italic 700 1.0625rem/1.2 \"Anybody\", system-ui, sans-serif; font-synthesis: style; color: #5a4e38; padding-bottom: 12px; border-bottom: 1px solid rgb(42 36 24 / .2); } .ds-rito ol { list-style: none; margin: 0; padding: 0; } .ds-rito a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid rgb(42 36 24 / .2); color: inherit; text-decoration: none; } .ds-rito a span { font: italic 800 2.375rem/1.05 \"Anybody\", system-ui, sans-serif; font-synthesis: style; font-stretch: 96%; letter-spacing: -.01em; transition: transform .35s cubic-bezier(.16,1,.3,1); } .ds-rito a small { font-size: 1rem; color: #5a4e38; white-space: nowrap; } .ds-rito a:hover span, .ds-rito a:active span { transform: translateX(8px); } .ds-rito a:focus-visible { outline: 3px solid #2a2418; outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-rito a span { transition-duration: 1ms; } }"
     },
     {
       "name": "Aviso de cookies",
       "kind": "custom",
       "refersTo": "aviso-cookies",
-      "description": "Barra no pé da tela, tinta invertida, Aceitar e Recusar iguais (RF26.1).",
-      "html": "<section class=\"ds-cookies\"><p>Podemos guardar um cookie para contar quantas pessoas leem estes textos? Ele não identifica você e não é usado para propaganda.</p><div class=\"ds-par\"><button class=\"ds-cbtn\" type=\"button\">Aceitar</button><button class=\"ds-cbtn\" type=\"button\">Recusar</button></div></section>",
-      "css": ".ds-cookies{--cloth:#f4eedc;--stole:#d4b465;--gold:#6e4f12;--ink:#2a2418;--ink-soft:#5a4e38;--line:rgb(42 36 24 / .2);--act-bg:#b3261e;--act-ink:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:16px 24px;background:var(--ink);color:var(--cloth);font-family:\"Familjen Grotesk\",system-ui,sans-serif;}.ds-cookies p{margin:0;font-size:1rem;line-height:1.55;max-width:62ch;}.ds-par{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:min(300px,100%);}.ds-cbtn{width:100%;min-height:48px;padding:12px 22px;border:2px solid var(--cloth);background:transparent;color:var(--cloth);font:600 1.0625rem/1.1 \"Familjen Grotesk\",system-ui,sans-serif;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1);}.ds-cbtn:hover{background:var(--cloth);color:var(--ink);}.ds-cbtn:focus-visible{outline:3px solid var(--cloth);outline-offset:3px;}.ds-cbtn:active{background:var(--ink-soft);color:var(--cloth);}"
+      "description": "Barra no pé da tela invertendo a veste; Aceitar e Recusar com o mesmo tamanho e estilo.",
+      "html": "<section class=\"ds-cookies\"><p>Podemos guardar um cookie para contar quantas pessoas leem estes textos?</p><div class=\"ds-par\"><button type=\"button\">Aceitar</button><button type=\"button\">Recusar</button></div></section>",
+      "css": ".ds-cookies { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 16px clamp(20px, 4vw, 56px); background: #2a2418; color: #f4eedc; font: 400 1rem/1.55 \"Familjen Grotesk\", system-ui, sans-serif; } .ds-cookies p { margin: 0; max-width: 62ch; } .ds-par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: min(300px, 100%); } .ds-par button { min-height: 48px; padding: 12px 22px; border: 2px solid #f4eedc; background: transparent; color: #f4eedc; font: 600 1.0625rem/1.1 \"Familjen Grotesk\", system-ui, sans-serif; cursor: pointer; transition: background-color .25s cubic-bezier(.16,1,.3,1), color .25s cubic-bezier(.16,1,.3,1); } .ds-par button:hover, .ds-par button:active { background: #f4eedc; color: #2a2418; } .ds-par button:focus-visible { outline: 3px solid #f4eedc; outline-offset: 3px; }"
     }
   ],
   "narrative": {
     "northStar": "A Estola do Tempo",
-    "overview": "**Creative North Star: \"A Estola do Tempo\"**\n\nA página inteira é um pano liso na cor do tempo litúrgico do dia, e por ele desce uma estola: uma faixa vertical no tom escuro do tecido, bordada com galão em fio dourado e terminada em franja no pé da página. Quando o calendário muda de tempo, a página toda troca de veste: tecido, estola, tinta, fios e botão principal mudam juntos. A cor não decora; ela informa o dia, como na igreja. A estola não leva texto. O nome do tempo aparece uma vez, escrito no topo (\"Hoje, 25 de dezembro · Natal\"), e não acompanha a rolagem.\n\nFora a estola, tudo é tipografia e régua. No alto, \"Pastoral da Música\" em Anybody pesada, com a paróquia logo abaixo; depois, o título do Artigo em destaque, o botão \"Ler o texto\" e, ao lado, o menu \"Nesta página\". Não há fotos, cartões em grade, cantos arredondados nem sombras. As seções são separadas por filetes de 3 px na cor da tinta, que seguram a divisão mesmo nas cores fortes; listas são linhas, não caixas. O texto fica numa coluna à direita da estola, com medida curta, para ser lido no celular simples que chega pelo link do WhatsApp. A página recusa o blog de paróquia com foto da igreja e três cartões.\n\nO sistema vem da página inicial e do Artigo (protótipos em `prototipos/pagina-inicial/`). Em produção, o template do Django escreve `data-tempo` no `<html>` e o CSS faz o resto. Histórico do North Star: começou como \"A Estola do Tempo\"; na revisão quieter de 25/12/2026 o usuário pediu para tirar a estola, o gráfico do ano litúrgico, a página da história e o marcador de quatro quadrados, e o sistema passou a se chamar \"O Tecido do Tempo\"; no mesmo dia, nos ajustes seguintes, o usuário trouxe a estola de volta com galão e franja, mas sem o nome do tempo, e o North Star voltou a ser \"A Estola do Tempo\".",
+    "overview": "A página inteira é um pano liso na cor do tempo litúrgico do dia, e por ele desce uma estola: uma faixa vertical no tom escuro do tecido, bordada com galão em fio dourado e, no computador, terminada em franja no pé da página. Quando o calendário muda de tempo, a página toda troca de veste: tecido, estola, tinta e fios mudam juntos. A cor não decora; ela informa o dia, como na igreja. A estola não leva texto. O nome do tempo aparece uma vez, escrito no topo de cada página (\"Hoje, 25 de dezembro · Natal\"), e não acompanha a rolagem.\n\nFora a estola, tudo é tipografia e régua. No alto, \"Pastoral da Música\" em Anybody pesada, com a paróquia logo abaixo, o tempo do dia e o botão \"Área dos membros\". A página inicial mostra inteiro o Artigo publicado mais recente, que não muda com o tempo; ao lado, o menu \"Outros conteúdos\" leva às páginas próprias (o que muda na música no tempo, os cantos da missa, os textos anteriores, as fontes e o compartilhamento). Não há fotos, cartões em grade, cantos arredondados nem sombras. Seções são separadas por filetes de 3 px na cor da tinta, que seguram a divisão mesmo nas cores fortes; listas são linhas, não caixas. O texto fica numa coluna à direita da estola, com medida curta, para ser lido no celular simples que chega pelo link do WhatsApp. A página recusa o blog de paróquia com foto da igreja e três cartões.\n\nO sistema vem das seis páginas do protótipo em `prototipos/pagina-inicial/` (`index.html`, `musica-no-tempo.html`, `cantos.html`, `textos.html`, `fontes.html` e `compartilhamento.html`), todas com o mesmo `estilo.css`. Em produção, o template do Django escreve `data-tempo` no `<html>` e o CSS faz o resto. Histórico do North Star: começou como \"A Estola do Tempo\"; na revisão quieter de 25/12/2026 o usuário pediu para tirar a estola e o sistema passou a se chamar \"O Tecido do Tempo\"; no mesmo dia o usuário trouxe a estola de volta, com galão e franja e sem o nome do tempo, e o North Star voltou a ser \"A Estola do Tempo\".",
     "keyCharacteristics": [
       "Fundo inteiro na cor litúrgica do dia; quatro vestes (roxa, branca, vermelha, verde) trocadas por `data-tempo`.",
-      "Uma estola vertical de 200 px, do alto ao pé da página, com galão bordado e franja dourada; no celular, uma tira de 14 px com borda dourada.",
+      "Uma estola vertical de 200 px, do alto ao pé da página, com galão bordado e franja dourada; no tablet, 44 px, e no celular, 36 px, com o mesmo galão e sem franja.",
       "O tempo do dia escrito uma vez, no topo, em texto; a estola não leva palavra nenhuma.",
-      "Anybody variável (largura 84% a 96%) para a marca e os títulos; Familjen Grotesk para todo o texto corrido e os controles.",
-      "Cantos retos, filetes de 3 px entre seções, bordas de 2 px nos controles, nenhuma sombra projetada.",
-      "Uma única ação de destaque por tela: o botão \"Ler o texto\"."
+      "Títulos e subtítulos em Anybody itálica; texto corrido e controles em Familjen Grotesk reta; a marca reta.",
+      "Cantos retos, filetes de 3 px na tinta entre seções, bordas de 2 px nos controles, nenhuma sombra.",
+      "Menu \"Outros conteúdos\" à direita no computador; no celular, atrás de um botão de três linhas no canto esquerdo do topo."
     ],
     "rules": [
       {
@@ -710,12 +694,22 @@
       },
       {
         "name": "The Fio Dourado Rule",
-        "body": "O fio (`--gold`) só borda e marca: o galão e a franja da estola, a borda de 3 px da tira da estola no celular, o contorno dos losangos de lista e de citação, o ícone da imitação do WhatsApp e o fundo da seleção de texto. Nunca é cor de texto corrido nem de fundo de bloco.",
+        "body": "O fio (`--gold`) só borda e marca: o galão e a franja da estola, o contorno dos losangos de lista e de citação, o ícone da imitação do WhatsApp e o fundo da seleção de texto. Nunca é cor de texto corrido nem de fundo de bloco.",
         "section": "colors"
       },
       {
         "name": "The Duas Vozes Rule",
-        "body": "Anybody fala só na marca, em títulos e em nomes; Familjen Grotesk faz todo o resto. Botões, rótulos, o tempo do dia, o menu da página e as listas de Artigos nunca usam Anybody.",
+        "body": "Anybody fala só na marca e nos títulos; Familjen Grotesk faz todo o resto. Botões, rótulos de filtro, o tempo do dia, os links do menu, as datas, as marcas e o texto corrido nunca usam Anybody.",
+        "section": "typography"
+      },
+      {
+        "name": "The Títulos em Itálico Rule",
+        "body": "(Decisão do usuário, 25/12/2026, para o protótipo e para o site.) Todo título e subtítulo é Anybody em itálico: os `h1`, `h2` e `h3` de todas as páginas, o título \"Outros conteúdos\", os grupos de ritos e os nomes das partes da missa, os títulos de cada Artigo na lista, os passos de revisão, os nomes dos documentos, os subtítulos e as \"Referências\" do Artigo. O texto corrido fica em Familjen Grotesk reta, para o título nunca se confundir com o texto. A marca \"Pastoral da Música\" continua reta. Nomes em latim dentro de um título em itálico ficam retos (`.docs b em`). O itálico é sintetizado pelo navegador (`font-synthesis: style`), porque `font.css` não tem a face itálica da Anybody; no site, vale embutir a Anybody Italic.",
+        "section": "typography"
+      },
+      {
+        "name": "The Palavra Inteira Rule",
+        "body": "(Decisão do usuário, 25/12/2026, para o protótipo e para o site.) Título e subtítulo nunca quebram palavra nem levam hífen: `hyphens: manual; overflow-wrap: normal; word-break: normal`, também na marca e na submarca. A palavra que não cabe passa inteira para a linha seguinte, e `text-wrap: balance` equilibra as linhas, para não sobrar uma linha curta embaixo de uma longa. Para a palavra mais longa sempre caber, o título da página encolhe com a coluna (`9.5cqi`, a coluna `.conteudo` é um container), e as grades da coluna (ritos, passos de revisão, documentos) viram uma coluna só quando ela tem até 640 px (`@container`). O texto corrido continua com `hyphens: auto`.",
         "section": "typography"
       },
       {
@@ -725,30 +719,33 @@
       }
     ],
     "dos": [
-      "**Do** trocar a veste só pelo atributo `data-tempo` no `<html>` e usar as variáveis `--cloth`, `--stole`, `--gold`, `--ink`, `--ink-soft`, `--line`, `--act-bg` e `--act-ink` nos componentes.",
-      "**Do** pôr a estola em toda página pública, com 200 px de largura a `clamp(24px, 12.5vw, 180px)` da esquerda, e começar a coluna de texto depois dela.",
+      "**Do** trocar a veste só pelo atributo `data-tempo` no `<html>` e usar as variáveis `--cloth`, `--stole`, `--gold`, `--ink`, `--ink-soft` e `--line` nos componentes.",
+      "**Do** usar a cor de cada dia no Tríduo Pascal: `triduo` (branco) na Quinta-feira Santa e na Vigília Pascal, `triduo-paixao` (vermelho) na Sexta-feira da Paixão.",
+      "**Do** pôr a estola em toda página pública, com 200 px a `clamp(24px, 12.5vw, 180px)` da esquerda (44 px abaixo de 900 px e 36 px abaixo de 600 px, colada à borda), e começar a coluna de texto depois dela.",
       "**Do** escrever o tempo do dia uma vez, no topo, em texto (\"Hoje, 25 de dezembro · Natal\").",
-      "**Do** usar Anybody só na marca, em títulos e em nomes, e Familjen Grotesk em texto, controles, menu e listas de Artigos.",
-      "**Do** separar seções, topo e rodapé com filete de 3 px na tinta, itens com fio de 1 px na cor da linha, e abrir listas com filete de 2 px na tinta.",
-      "**Do** manter corpo em 1.125rem ou mais, controles com 44 px ou mais de altura e contraste AA em todas as quatro vestes.",
-      "**Do** dar a \"Aceitar\" e \"Recusar\" o mesmo tamanho e o mesmo estilo.",
-      "**Do** citar a fonte junto do destaque (\"Apoiado em IGMR 53\") e em cada Artigo."
+      "**Do** pôr todo título e subtítulo em Anybody itálica, o texto corrido em Familjen Grotesk reta, a marca reta e os nomes em latim retos dentro de um título.",
+      "**Do** deixar a palavra inteira nos títulos (`hyphens: manual; overflow-wrap: normal`, `text-wrap: balance`) e encolher o título da página com a coluna (`9.5cqi`).",
+      "**Do** separar topo, seções e rodapé com filete de 3 px na tinta, itens com fio de 1 px na cor da linha, e abrir a lista de textos e o corpo do Artigo com filete de 2 px na tinta.",
+      "**Do** marcar a página atual no menu \"Outros conteúdos\" com `aria-current=\"page\"`.",
+      "**Do** manter corpo em 1.125rem ou mais, controles com 44 px ou mais e contraste AA em todas as quatro vestes.",
+      "**Do** manter o aviso de cookies preso ao pé da tela e dar a \"Aceitar\" e \"Recusar\" o mesmo tamanho e o mesmo estilo."
     ],
     "donts": [
       "**Don't** usar foto da igreja como fundo nem grade de três cartões; a página não é blog de paróquia.",
-      "**Don't** arredondar cantos nem pôr sombra projetada.",
+      "**Don't** arredondar cantos nem pôr sombra.",
       "**Don't** escrever na estola nem pôr nela o nome do tempo; ela é só bordado.",
       "**Don't** voltar a pôr faixa fixa com o nome do tempo ou marcador de quadrados; o usuário pediu para tirá-los em 25/12/2026.",
       "**Don't** pintar seções com outra cor litúrgica além da do dia.",
       "**Don't** usar o fio dourado em texto corrido ou como fundo de bloco.",
-      "**Don't** pôr mais de um botão preenchido com a cor de ação na mesma tela.",
-      "**Don't** levar para a produção a faixa \"Protótipo\", a troca de tempo nem as cores da imitação do WhatsApp.",
+      "**Don't** quebrar palavra nem hifenizar em título ou subtítulo.",
+      "**Don't** pôr franja na estola abaixo de 900 px.",
+      "**Don't** levar para a produção a faixa \"Protótipo\", a troca de tempo, as notas de exemplo nem as cores da imitação do WhatsApp.",
       "**Don't** usar tema escuro; o sistema só tem tema claro, e as vestes escuras são o tecido do tempo, não um modo noturno."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "f3adc67ba790a083765959bf6d20bedbbc9838693f7556cd864016c86638eb4d"
+    "digest": "7756b4e9fab9466dcbe839f0ec1eb10cba06e578442f2efce78d7722b60c3bd7"
   }
 }

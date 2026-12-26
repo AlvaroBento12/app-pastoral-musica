@@ -17,7 +17,7 @@ App da Pastoral da Música (nome provisório): PWA com a Escala mensal, a Músic
 
 ## Positioning
 
-O app conhece o calendário litúrgico: a página inicial mostra o Tempo litúrgico do dia, com o nome e a cor (RN14), e destaca o Artigo desse tempo. Cada Artigo cita o trecho numerado do Documento (ex.: IGMR 47–48) com link para a fonte oficial.
+O app conhece o calendário litúrgico: toda página pública mostra o Tempo litúrgico do dia e veste a cor dele (RN14), e a página "O que muda na música" acompanha o tempo. A página inicial mostra, inteiro, o Artigo Publicado mais recente. Cada Artigo cita o trecho numerado do Documento (ex.: IGMR 47–48) com link para a fonte oficial.
 
 ## Operating Context
 
@@ -27,13 +27,19 @@ O app conhece o calendário litúrgico: a página inicial mostra o Tempo litúrg
 
 ## Capabilities and Constraints
 
-- Página inicial (RF24.1): Tempo litúrgico do dia com nome e cor e o Artigo Publicado mais recente desse tempo em destaque.
-- Lista de Artigos com filtros combináveis por Parte da missa e Tempo litúrgico (RF24.2). Sem busca textual na R2.
-- Página de Documentos (RF23.2). Banner de cookies com "Aceitar" e "Recusar" do mesmo tamanho e destaque (RF26.1); link "Privacidade e cookies" no rodapé de toda página pública.
+- Página inicial: o Artigo Publicado mais recente, inteiro, para ler sem outro clique. Decisão do usuário em 25/12/2026: o texto da página inicial não troca com o tempo litúrgico; só a cor e o tempo do dia no topo mudam. A RF24.1 do Documento de Requisitos ainda diz "o Artigo Publicado mais recente desse tempo em destaque" e precisa ser atualizada.
+- Menu "Outros conteúdos" (à direita no computador; no celular, atrás de um ícone de três linhas no canto esquerdo do topo), com uma página para cada conteúdo:
+  - "O que muda na música" no tempo do dia (o título acompanha o tempo, ex.: "na Páscoa");
+  - "Cada canto tem a sua hora na missa": as partes da missa, na ordem da celebração. Escolher uma parte abre só os textos dela, sem os filtros;
+  - "Ler textos anteriores": a lista de Artigos com filtros combináveis por Parte da missa e Tempo litúrgico (RF24.2). Sem busca textual na R2;
+  - "Fontes e regras de publicação dos textos": os Documentos (RF23.2) e as etapas Escrito, Revisado e Publicado;
+  - "Compartilhamento dos textos": como o link chega no WhatsApp e o botão de copiar o link (RF25).
+- Banner de cookies com "Aceitar" e "Recusar" do mesmo tamanho e destaque (RF26.1); link "Privacidade e cookies" no rodapé de toda página pública.
 - Partes da missa: entrada, ato penitencial, glória, salmo, aclamação, ofertório, santo, cordeiro, comunhão e final.
 - Cores dos Tempos litúrgicos: Advento roxo; Natal branco; Quaresma roxo; Tríduo Pascal branco na Quinta-feira Santa e na Vigília Pascal e vermelho na Sexta-feira da Paixão; Páscoa branco; Tempo Comum verde.
 - Decisão do usuário em 25/12/2026 ("Dividir por dia"): o Tríduo Pascal usa a cor de cada dia. A RN14 e o Anexo A do Documento de Requisitos ainda dizem "Tríduo Pascal — vermelho" e precisam ser atualizados.
-- No topo: o nome "Pastoral da Música – Paróquia São Sebastião" em destaque, o Tempo litúrgico do dia e um botão "Área dos membros" (leva a `/app/entrar`; o cadastro só é divulgado aos Membros na R3).
+- No topo: o nome "Pastoral da Música – Paróquia São Sebastião" em destaque, o Tempo litúrgico do dia (sem acompanhar a rolagem) e o botão "Área dos membros" (leva a `/app/entrar`; o cadastro só é divulgado aos Membros na R3). No celular, o botão vira um ícone de cadeado com violão no canto direito do topo.
+- Uso de IA nos Artigos, como a página de fontes explica (decisão do usuário em 25/12/2026): o músico escreve com apoio de IA, e a IA é usada para pesquisar as informações citadas e os Documentos litúrgicos de onde elas são tiradas; o músico confere, edita e liga cada afirmação a um Documento, e o texto só é publicado depois da revisão humana (ADR 0001).
 - Sem página de história da paróquia: o usuário retirou a ideia em 25/12/2026.
 - Só tema claro. Nome do produto e ícone em aberto (definidos antes da R3).
 - Termos: "Música na Liturgia" (evite "formação"), "Artigo", "Documento", "Citação", "Membro".
@@ -46,7 +52,7 @@ O app conhece o calendário litúrgico: a página inicial mostra o Tempo litúrg
 
 ## Evidence on Hand
 
-- Nenhum Artigo escrito ainda; protótipos usam Artigos de exemplo, marcados como tal.
+- Nenhum Artigo escrito ainda; o protótipo da área pública (`prototipos/pagina-inicial/`) usa Artigos de exemplo, marcados como tal. Só o texto do Glória está escrito por inteiro nele.
 - Documentos de referência reais: Sacrosanctum Concilium (cap. VI), Musicam Sacram (1967), IGMR, Estudos 79 da CNBB, Hinário Litúrgico e Diretório da Liturgia.
 - Nenhum dado pessoal (nomes, telefones, escalas reais) entra no repositório público.
 
@@ -54,7 +60,7 @@ O app conhece o calendário litúrgico: a página inicial mostra o Tempo litúrg
 
 1. Ler sem barreira: o Artigo abre direto do link, sem login e sem passos além do banner de cookies.
 2. Fonte à vista: toda afirmação litúrgica aponta para o Documento e o trecho que a sustentam.
-3. O calendário litúrgico guia: o tempo do dia dá a cor e o destaque da página.
+3. O calendário litúrgico guia: o tempo do dia dá a cor das páginas e o que muda na música.
 4. Leve no celular simples: HTML do servidor, pouco JavaScript, legível com conexão fraca.
 
 ## Accessibility & Inclusion
