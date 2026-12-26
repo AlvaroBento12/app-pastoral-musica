@@ -27,7 +27,7 @@ O app conhece o calendário litúrgico: toda página pública mostra o Tempo lit
 
 ## Capabilities and Constraints
 
-- Página inicial: o Artigo Publicado mais recente, inteiro, para ler sem outro clique. Decisão do usuário em 25/12/2026: o texto da página inicial não troca com o tempo litúrgico; só a cor e o tempo do dia no topo mudam. A RF24.1 do Documento de Requisitos ainda diz "o Artigo Publicado mais recente desse tempo em destaque" e precisa ser atualizada.
+- Página inicial: o Artigo Publicado mais recente, inteiro, para ler sem outro clique. Decisão do usuário em 25/12/2026: o texto da página inicial não troca com o tempo litúrgico; só a cor e o tempo do dia no topo mudam. A RF24.1 do Documento de Requisitos (v1.1) já reflete isso.
 - Menu "Outros conteúdos" (à direita no computador; no celular, atrás de um ícone de três linhas no canto esquerdo do topo), com uma página para cada conteúdo:
   - "O que muda na música" no tempo do dia (o título acompanha o tempo, ex.: "na Páscoa");
   - "Cada canto tem a sua hora na missa": as partes da missa, na ordem da celebração. Escolher uma parte abre só os textos dela, sem os filtros;
@@ -37,7 +37,7 @@ O app conhece o calendário litúrgico: toda página pública mostra o Tempo lit
 - Banner de cookies com "Aceitar" e "Recusar" do mesmo tamanho e destaque (RF26.1); link "Privacidade e cookies" no rodapé de toda página pública.
 - Partes da missa: entrada, ato penitencial, glória, salmo, aclamação, ofertório, santo, cordeiro, comunhão e final.
 - Cores dos Tempos litúrgicos: Advento roxo; Natal branco; Quaresma roxo; Tríduo Pascal branco na Quinta-feira Santa e na Vigília Pascal e vermelho na Sexta-feira da Paixão; Páscoa branco; Tempo Comum verde.
-- Decisão do usuário em 25/12/2026 ("Dividir por dia"): o Tríduo Pascal usa a cor de cada dia. A RN14 e o Anexo A do Documento de Requisitos ainda dizem "Tríduo Pascal — vermelho" e precisam ser atualizados.
+- Decisão do usuário em 25/12/2026 ("Dividir por dia"): o Tríduo Pascal usa a cor de cada dia. A RN14 e o Anexo A do Documento de Requisitos (v1.1) já refletem isso.
 - No topo: o nome "Pastoral da Música – Paróquia São Sebastião" em destaque, o Tempo litúrgico do dia (sem acompanhar a rolagem) e o botão "Área dos membros" (leva a `/app/entrar`; o cadastro só é divulgado aos Membros na R3). No celular, o botão vira um ícone de cadeado com violão no canto direito do topo.
 - Uso de IA nos Artigos, como a página de fontes explica (decisão do usuário em 25/12/2026): o músico escreve com apoio de IA, e a IA é usada para pesquisar as informações citadas e os Documentos litúrgicos de onde elas são tiradas; o músico confere, edita e liga cada afirmação a um Documento, e o texto só é publicado depois da revisão humana (ADR 0001).
 - Sem página de história da paróquia: o usuário retirou a ideia em 25/12/2026.
