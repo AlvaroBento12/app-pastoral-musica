@@ -166,8 +166,9 @@ classDiagram
   Comum".
 - **`TempoLiturgicoService` aplica a RN14.** O Tríduo Pascal é um caso
   especial: para a classificação e os filtros, `tempo` é `QUARESMA`, mas o
-  `rotulo` é "Tríduo Pascal" e a `cor`, `VERMELHO`, como a página inicial
-  mostra (RF24.1). As Sugestões para a missa usam só o `tempo` (RN18). O
+  `rotulo` é "Tríduo Pascal" e a `cor` é a do dia: `BRANCO` na
+  Quinta-feira Santa e no Sábado Santo, `VERMELHO` na Sexta-feira da Paixão,
+  como as páginas públicas mostram (RF24.1). As Sugestões para a missa usam só o `tempo` (RN18). O
   Natal vai de 25/12 até o Batismo do Senhor, inclusive quando o Batismo cai
   numa segunda-feira.
 - **"Hoje" é sempre no fuso de Brasília.** Quem chama passa a data, obtida
@@ -315,7 +316,7 @@ parâmetros: ficam no banco, com a carga inicial por migração.
 
 | Atributo | Valor inicial | Consumidor |
 |---|---|---|
-| `cores_tempos` | Advento: roxo; Natal: branco; Quaresma: roxo; Tríduo Pascal: vermelho; Páscoa: branco; Tempo Comum: verde | `TempoLiturgicoService` |
+| `cores_tempos` | Advento: roxo; Natal: branco; Quaresma: roxo; Tríduo Pascal: branco na Quinta-feira Santa e no Sábado Santo, vermelho na Sexta-feira da Paixão; Páscoa: branco; Tempo Comum: verde | `TempoLiturgicoService` |
 
 As Partes da missa são o enum `ParteDaMissa` (4a): uma mudança na lista exige
 migração, porque Artigos e Músicas guardam os valores.
