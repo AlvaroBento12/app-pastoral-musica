@@ -292,10 +292,10 @@ classDiagram
   resumo e imagem de capa (ou a imagem padrão), no HTML entregue pelo
   servidor, sem JavaScript. No Link de prévia, as marcações levam `noindex`
   e não mostram a capa.
-- **A página inicial pede o Tempo litúrgico de hoje ao Calendário** (RF24.1):
-  o nome e a cor do dia, e o Artigo Publicado mais recente daquele tempo em
-  destaque. No Tríduo, mostra "Tríduo Pascal" em vermelho, mas busca os
-  Artigos de Quaresma (RN14).
+- **As páginas públicas pedem o Tempo litúrgico de hoje ao Calendário**
+  (RF24.1): o nome e a cor do dia. A página inicial mostra, inteiro, o Artigo
+  Publicado mais recente, qualquer que seja o tempo dele. No Tríduo, o nome é
+  "Tríduo Pascal" e a cor é a de cada dia (RN14).
 - **Os filtros da lista são combináveis** (RF24.2): `parte` e `tempo` vêm na
   query string, e a lista funciona com o JavaScript desativado (RNF06).
 - **Página de Documentos** (RF23.2): cada Documento com nome, autor e link
