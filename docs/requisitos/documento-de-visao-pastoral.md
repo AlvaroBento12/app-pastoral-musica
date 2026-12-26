@@ -4,7 +4,7 @@
 >
 > **Nome do produto:** em aberto. "App da Pastoral da Música" é um título provisório.
 >
-> **Versão:** 1.1 · 16/12/2026 · Autor: Álvaro Bento (1.0 em 14/12/2026; a 1.1 incorpora as decisões do Documento de Requisitos)
+> **Versão:** 1.2 · 25/12/2026 · Autor: Álvaro Bento (1.0 em 14/12/2026; a 1.1, em 16/12/2026, incorpora as decisões do Documento de Requisitos; a 1.2 muda a página inicial da Música na Liturgia, a partir do protótipo da área pública)
 
 ---
 
@@ -324,7 +324,7 @@ A alocação de cada recurso está indicada abaixo (R1, R2, R3, R4 ou Backlog); 
 - **5.12** Artigos públicos, apresentados no estilo de um blog. Cada Artigo passa por Rascunho, Em revisão e Publicado. Em revisão, o revisor lê o Artigo por um link de prévia, sem precisar de conta, e só depois da aprovação o Admin o publica, registrando o Revisor e a data — R2
 - **5.13** Documentos e Citações ligados aos Artigos, com uma página de Documentos que lista os Artigos que usam cada um — R2
 - **5.14** Classificação dos Artigos por Parte da missa e Tempo litúrgico, com as mesmas listas da Biblioteca — R2
-- **5.15** Tempo litúrgico atual (e a sua cor) na página inicial, com destaque para o Artigo correspondente — R2
+- **5.15** Tempo litúrgico atual (e a sua cor) nas páginas públicas, com o Artigo Publicado mais recente, inteiro, na página inicial — R2
 - **5.16** Prévia de links no WhatsApp (título, resumo e imagem) — R2
 - **5.31** Contador de visitas próprio, com banner de consentimento de cookies, visível ao Admin e aos Coordenadores — R2
 

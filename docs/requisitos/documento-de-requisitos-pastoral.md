@@ -2,7 +2,7 @@
 
 **Pastoral da Música — Paróquia São Sebastião (Gama, Brasília-DF)**
 **Projeto pessoal** · **Autor:** Álvaro Bento
-**Versão 1.0 · 16/12/2026**
+**Versão 1.1 · 25/12/2026** (1.0 em 16/12/2026; a 1.1 muda a página inicial na RF24 e a cor do Tríduo Pascal na RN14 e no Anexo A, a partir do protótipo da área pública)
 
 > Este documento tem como base o [Documento de Visão](documento-de-visao-pastoral.md) do App da Pastoral da Música e detalha, a partir dele, os requisitos funcionais, não funcionais e inversos do sistema, organizados por épico e com rastreabilidade até as necessidades das partes interessadas. Ele é a referência para o backlog, para a arquitetura (modelo C4) e para a implementação, inclusive a feita com agentes de IA.
 
@@ -457,12 +457,12 @@ Os requisitos deste épico pertencem à R2. A área pública é renderizada no s
 
 #### RF24 — Navegação pública
 
-**Descrição:** O sistema deve oferecer uma página inicial pública com o Tempo litúrgico atual e o Artigo em destaque, a lista de Artigos e os filtros por Parte da missa e por Tempo litúrgico. Não há busca textual na R2.
+**Descrição:** O sistema deve oferecer uma página inicial pública com o Tempo litúrgico atual e o Artigo Publicado mais recente, a lista de Artigos e os filtros por Parte da missa e por Tempo litúrgico. Não há busca textual na R2.
 **Release:** R2 · **Prioridade:** Alta
 
-**RF24.1 — Página inicial e Tempo litúrgico atual.** O sistema deve mostrar o Tempo litúrgico do dia, com o nome e a cor (RN14), e o Artigo Publicado mais recente desse tempo em destaque.
-- Dado o dia 15/03/2027, quando abro a página inicial, então vejo "Quaresma" em roxo e, em destaque, o Artigo Publicado mais recente classificado como Quaresma; se não houver nenhum, vejo o Artigo Publicado mais recente.
-- Dado o dia 25/03/2027 (Quinta-feira Santa), quando abro a página inicial, então vejo "Tríduo Pascal" (RN14).
+**RF24.1 — Página inicial e Tempo litúrgico atual.** O sistema deve mostrar, em toda página pública, o Tempo litúrgico do dia, com o nome e a cor (RN14), e, na página inicial, o Artigo Publicado mais recente, inteiro, qualquer que seja o tempo dele.
+- Dado o dia 15/03/2027 e o Artigo Publicado mais recente classificado como Natal, quando abro a página inicial, então vejo "Quaresma" em roxo e, abaixo, esse Artigo inteiro.
+- Dado o dia 25/03/2027 (Quinta-feira Santa), quando abro a página inicial, então vejo "Tríduo Pascal" em branco; no dia 26/03/2027 (Sexta-feira da Paixão), em vermelho (RN14).
 
 **RF24.2 — Lista e filtros.** O sistema deve listar os Artigos Publicados, do mais recente para o mais antigo, com filtros combináveis por Parte da missa e por Tempo litúrgico.
 - Dado os filtros "Comunhão" e "Páscoa", quando os aplico, então vejo só os Artigos Publicados com as duas classificações; sem resultado, vejo "Nenhum texto com esses filtros ainda".
@@ -998,7 +998,7 @@ Valores ajustáveis sem alterar os requisitos.
 | Resumo do Artigo | Até 200 caracteres | RF22.1 |
 | Imagem de capa | JPEG, PNG ou WebP, até 2 MB, texto alternativo obrigatório | RF22.3 |
 | Licença dos Artigos | CC BY-NC-SA 4.0 | RF22.1 |
-| Cores dos Tempos litúrgicos | Advento: roxo; Natal: branco; Quaresma: roxo; Tríduo Pascal: vermelho; Páscoa: branco; Tempo Comum: verde | RF24.1, RN14 |
+| Cores dos Tempos litúrgicos | Advento: roxo; Natal: branco; Quaresma: roxo; Tríduo Pascal: branco na Quinta-feira Santa e no Sábado Santo (Vigília Pascal), vermelho na Sexta-feira da Paixão; Páscoa: branco; Tempo Comum: verde | RF24.1, RN14 |
 | Validade do cookie de visitas | 12 meses | RF26, RNF08.5 |
 | Validade da escolha do banner de cookies | 12 meses; depois, o banner volta | RF26.1 |
 | Partes da missa | Entrada, ato penitencial, glória, salmo, aclamação, ofertório, santo, cordeiro, comunhão e final | RF22.1, RF27.1, RF36 |
@@ -1152,7 +1152,7 @@ Baseado nas escalas reais de 2025 e 2026:
 - **Advento:** do I Domingo do Advento até 24/12 — roxo.
 - **Natal:** de 25/12 até o Batismo do Senhor (inclusive; se o Batismo cair numa segunda-feira, até essa segunda) — branco.
 - **Quaresma:** da Quarta-feira de Cinzas até a Quarta-feira Santa — roxo.
-- **Tríduo Pascal:** da Quinta-feira Santa ao Sábado Santo — exibido como "Tríduo Pascal", em vermelho, na página inicial (RF24.1); para classificação e filtros de Artigos e Músicas, conta como **Quaresma**.
+- **Tríduo Pascal:** da Quinta-feira Santa ao Sábado Santo — exibido como "Tríduo Pascal" nas páginas públicas (RF24.1), com a cor de cada dia: branco na Quinta-feira Santa (Missa da Ceia do Senhor) e no Sábado Santo (Vigília Pascal), vermelho na Sexta-feira da Paixão; para classificação e filtros de Artigos e Músicas, conta como **Quaresma**.
 - **Páscoa:** do Domingo de Páscoa até Pentecostes (inclusive) — branco.
 - **Tempo Comum:** os demais dias — verde.
 

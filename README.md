@@ -78,7 +78,7 @@ Toda a documentação fica na pasta [`docs/`](docs/), com o glossário do domín
 | Seção | Conteúdo |
 |---|---|
 | **Domínio** | [Glossário do domínio (CONTEXT.md)](CONTEXT.md) |
-| **Requisitos** | [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (v1.1) · [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md) (v1.0) |
+| **Requisitos** | [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (v1.2) · [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md) (v1.1) |
 | **Arquitetura C4 — Níveis 1 e 2** | [Nível 1 (Contexto)](docs/arquitetura/c4-nivel-1-contexto.md) · [Nível 2 (Containers)](docs/arquitetura/c4-nivel-2-containers.md) |
 | **Arquitetura C4 — Backend** | [Nível 3 (Componentes)](docs/arquitetura/backend/c4-nivel-3-backend.md) · Nível 4: [Contas](docs/arquitetura/backend/c4-nivel-4-contas.md), [Escala](docs/arquitetura/backend/c4-nivel-4-escala.md), [Calendário Litúrgico](docs/arquitetura/backend/c4-nivel-4-calendario.md), [Música na Liturgia](docs/arquitetura/backend/c4-nivel-4-musica-na-liturgia.md) e [Biblioteca](docs/arquitetura/backend/c4-nivel-4-biblioteca.md) |
 | **Arquitetura C4 — Frontend** | [Nível 3 (Telas, estado e serviços)](docs/arquitetura/frontend/c4-nivel-3-frontend.md) · [Nível 4 (Fluxos detalhados)](docs/arquitetura/frontend/c4-nivel-4-frontend.md) |
