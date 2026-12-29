@@ -11,12 +11,14 @@
 >
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md`](../adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md),
-> [`docs/adr/0003-area-publica-renderizada-no-servidor.md`](../adr/0003-area-publica-renderizada-no-servidor.md).
+> [`docs/adr/0003-area-publica-renderizada-no-servidor.md`](../adr/0003-area-publica-renderizada-no-servidor.md),
+> [`docs/adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md`](../adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md),
+> [`docs/adr/0005-backup-com-pg-dump-age-e-rclone.md`](../adr/0005-backup-com-pg-dump-age-e-rclone.md),
+> [`docs/adr/0006-e-mail-pelo-smtp-do-brevo.md`](../adr/0006-e-mail-pelo-smtp-do-brevo.md),
+> [`docs/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md`](../adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md).
 >
-> A hospedagem, o PostgreSQL, o serviço de e-mail e o backup já estão
-> decididos no Documento de Visão (4.4) e no Documento de Requisitos (1.6),
-> mas ainda não têm ADR própria. Os pontos do diagrama que dependem dessas
-> ADRs estão marcados nas notas como **a definir**.
+> A hospedagem, o backup, o serviço de e-mail e o monitoramento estão
+> decididos nas ADRs 0004 a 0007 (29/12/2026).
 >
 > O diagrama abrange as quatro releases. Quando um elemento ou uma relação
 > só passa a existir numa release posterior à R1, a release aparece entre
@@ -95,8 +97,12 @@ Canal onde circulam os links dos Artigos
 e o PDF da Escala; monta a prévia dos links."}}
   monitor{{"🌐 Monitor de disponibilidade
 Sistema Externo
-Serviço gratuito de terceiros (a definir)
-que vigia se o site está no ar."}}
+UptimeRobot, no plano gratuito.
+Vigia se o site está no ar."}}
+  healthchecks{{"🌐 Healthchecks.io
+Sistema Externo
+Plano gratuito. Avisa quando o backup
+ou as tarefas diárias não rodam."}}
 
   visitante -->|"Lê os Artigos e os Documentos,
 sem login (R2) [HTTPS]"| app
@@ -129,6 +135,10 @@ envia o link de redefinição de senha [E-mail]"| membro
 falha de backup e os avisos de cadastro [E-mail]"| admin
   monitor -->|"Avisa quando o
 site cai [E-mail]"| admin
+  app -->|"Avisa o início, o sucesso e a falha
+do backup e das tarefas diárias [HTTPS]"| healthchecks
+  healthchecks -->|"Avisa quando o aviso não chega
+no prazo ou chega uma falha [E-mail]"| admin
 
   classDef person fill:#08427b,stroke:#052e56,color:#fff,font-size:12px
   classDef system fill:#1168bd,stroke:#0b4884,color:#fff,font-size:12px
@@ -136,7 +146,7 @@ site cai [E-mail]"| admin
 
   class visitante,revisor,membro,coordenador,admin person
   class app system
-  class email_svc,drive,cifras,whatsapp,monitor external
+  class email_svc,drive,cifras,whatsapp,monitor,healthchecks external
 ```
 
 ### Notas do diagrama
@@ -171,7 +181,12 @@ site cai [E-mail]"| admin
 - **O Monitor de disponibilidade é de terceiros e avisa o Admin por conta
   própria** (RF42). Por isso há uma seta direta do Monitor para o Admin, que
   não passa pelo app: se o app cai, ele não consegue avisar a própria queda.
-  O serviço ainda não foi escolhido (**a definir**).
+  O serviço é o UptimeRobot (ADR 0007).
+- **O Healthchecks.io avisa o que não aconteceu** (ADR 0007). O backup e as
+  tarefas diárias avisam o Healthchecks.io a cada execução. Se o aviso não
+  chega no prazo, porque o agendador ou a VM pararam, é ele quem manda o
+  e-mail ao Admin. O e-mail que o próprio backup manda quando falha só cobre
+  as falhas que acontecem com o script rodando (RF40).
 - **Ausências deliberadas.**
   - **YouTube e Spotify não são sistemas externos.** A Biblioteca só guarda os
     links de gravação (RF27.1, RI02); quem abre o link é o Membro, no

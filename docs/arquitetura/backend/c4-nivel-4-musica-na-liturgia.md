@@ -178,8 +178,8 @@ classDiagram
   dele, o do Documento (RF23.1). O Revisor confere cada uma pela prévia
   (ADR 0001).
 - **As imagens de capa** ficam no volume de mídia da VM e são servidas pelo
-  Caddy. São públicas só as das versões publicadas. *(a definir com a ADR da
-  hospedagem)*
+  Caddy. São públicas só as das versões publicadas (ADR 0004). O volume de
+  mídia entra no backup diário junto com o banco (ADR 0005).
 
 ## Nível 4b — Área pública
 

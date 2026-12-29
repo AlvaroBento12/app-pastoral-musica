@@ -379,6 +379,6 @@ formato exato fica para a implementação)*
 | Música na Liturgia | Resumo do Artigo, imagem de capa, licença dos Artigos, validade do cookie de visitas e da escolha do banner | `settings` |
 | Biblioteca | Eventos, domínios aceitos nos links de gravação, limites do Importador de Cifras, sites citados no tutorial | Banco (Eventos, mantidos pelos Coordenadores); `settings` (os demais) |
 
-Os parâmetros de operação — retenção dos backups e periodicidade do teste de
-restore — ficam na Rotina de Backup, fora da Aplicação Django, e dependem da
-ADR do backup (**a definir**).
+Os parâmetros de operação — horário e retenção dos backups e periodicidade do
+teste de restore — ficam na Rotina de Backup e no cron da VM, fora da Aplicação
+Django (ADR 0005).

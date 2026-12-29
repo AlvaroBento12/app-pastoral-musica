@@ -29,6 +29,10 @@
   - [0001 — Artigos em Markdown, com revisão por link de prévia](/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md)
   - [0002 — Workflow de branches e uso de agentes de IA](/adr/0002-workflow-de-branches-e-revisao-por-agente.md)
   - [0003 — Área pública renderizada no servidor e área restrita em PWA](/adr/0003-area-publica-renderizada-no-servidor.md)
+  - [0004 — Hospedagem numa VM Oracle Always Free](/adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md)
+  - [0005 — Backup com pg_dump, age e rclone](/adr/0005-backup-com-pg-dump-age-e-rclone.md)
+  - [0006 — E-mail pelo SMTP do Brevo](/adr/0006-e-mail-pelo-smtp-do-brevo.md)
+  - [0007 — Monitoramento com UptimeRobot e Healthchecks.io](/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md)
 
 - **Uso de IA**
   - [Skills usadas no projeto](/skills/README.md)
