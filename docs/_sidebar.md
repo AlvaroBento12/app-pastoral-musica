@@ -6,6 +6,7 @@
 - **Requisitos**
   - [Documento de Visão](/requisitos/documento-de-visao-pastoral.md)
   - [Documento de Requisitos](/requisitos/documento-de-requisitos-pastoral.md)
+  - [Backlog da R1 e da R2](/requisitos/backlog.md)
 
 - **Arquitetura (C4)**
   - [Nível 1 — Contexto](/arquitetura/c4-nivel-1-contexto.md)
@@ -34,6 +35,7 @@
   - [0005 — Backup com pg_dump, age e rclone](/adr/0005-backup-com-pg-dump-age-e-rclone.md)
   - [0006 — E-mail pelo SMTP do Brevo](/adr/0006-e-mail-pelo-smtp-do-brevo.md)
   - [0007 — Monitoramento com UptimeRobot e Healthchecks.io](/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md)
+  - [0008 — Versões da stack e ferramentas de teste](/adr/0008-ferramentas-de-teste-e-qualidade.md)
 
 - **Uso de IA**
   - [Skills usadas no projeto](/skills/README.md)

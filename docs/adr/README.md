@@ -9,3 +9,4 @@
 | [0005](0005-backup-com-pg-dump-age-e-rclone.md) | Backup diário com pg_dump, age e rclone, num container próprio | aceita | 29/12/2026 |
 | [0006](0006-e-mail-pelo-smtp-do-brevo.md) | E-mail pelo SMTP do Brevo, na porta 587 | aceita | 29/12/2026 |
 | [0007](0007-monitoramento-com-uptimerobot-e-healthchecks.md) | Monitoramento com UptimeRobot e Healthchecks.io | aceita | 29/12/2026 |
+| [0008](0008-ferramentas-de-teste-e-qualidade.md) | Versões da stack e ferramentas de teste e de qualidade | aceita | 29/12/2026 |

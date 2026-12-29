@@ -4,7 +4,7 @@
 >
 > **Nome do produto:** em aberto. "App da Pastoral da Música" é um título provisório.
 >
-> **Versão:** 1.2 · 25/12/2026 · Autor: Álvaro Bento (1.0 em 14/12/2026; a 1.1, em 16/12/2026, incorpora as decisões do Documento de Requisitos; a 1.2 muda a página inicial da Música na Liturgia, a partir do protótipo da área pública)
+> **Versão:** 1.3 · 29/12/2026 · Autor: Álvaro Bento (1.0 em 14/12/2026; a 1.1, em 16/12/2026, incorpora as decisões do Documento de Requisitos; a 1.2, em 25/12/2026, muda a página inicial da Música na Liturgia, a partir do protótipo da área pública; a 1.3 antecipa a compra do domínio para antes da R1, conforme as ADRs 0004 e 0006)
 
 ---
 
@@ -284,7 +284,7 @@ O app é um sistema web (PWA) independente e autocontido, com uma área pública
 
 ### 4.4 Custo e precificação
 
-O app é um projeto pessoal, sem fins lucrativos e sem cobrança de uso. A meta é **custo zero**, com uma única exceção: o domínio `.com.br` (cerca de R$ 40 por ano), pago pelo desenvolvedor antes da divulgação da parte pública.
+O app é um projeto pessoal, sem fins lucrativos e sem cobrança de uso. A meta é **custo zero**, com uma única exceção: o domínio `.com.br` (cerca de R$ 40 por ano), pago pelo desenvolvedor antes de a R1 entrar em produção. Sem ele, o servidor não emite o certificado do HTTPS e o remetente dos e-mails não pode ser autenticado (ADRs 0004 e 0006).
 
 - **Hospedagem:** VM gratuita da Oracle Cloud (Always Free), com Docker Compose, Caddy, Gunicorn e PostgreSQL num container na própria VM. Sem Vercel e sem banco gerenciado. **Plano B:** VM e2-micro gratuita do Google Cloud (1 GB de RAM, só em regiões dos EUA, com cartão de crédito cadastrado). Com 1 GB, o PostgreSQL, o Django e o WeasyPrint ficam apertados e vão precisar de swap.
 - **Backup:** `pg_dump` diário, criptografado antes do envio e guardado no Google Drive de uma conta própria do projeto (não pessoal), com acesso restrito aos arquivos criados pelo próprio backup. Não pede cartão de crédito, então não há risco de cobrança.
