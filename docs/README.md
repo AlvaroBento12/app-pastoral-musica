@@ -29,7 +29,7 @@ A Pastoral da Música escala músicos para cerca de 70 missas por mês. Hoje a e
 | Seção | O que tem |
 |---|---|
 | **Domínio** | [Glossário do domínio](/CONTEXT.md), com os termos usados em todos os documentos |
-| **Requisitos** | [Documento de Visão](/requisitos/documento-de-visao-pastoral.md) e [Documento de Requisitos](/requisitos/documento-de-requisitos-pastoral.md) |
+| **Requisitos** | [Documento de Visão](/requisitos/documento-de-visao-pastoral.md), [Documento de Requisitos](/requisitos/documento-de-requisitos-pastoral.md) e [Backlog da R1 e da R2](/requisitos/backlog.md) |
 | **Arquitetura** | Modelo C4, do [Nível 1](/arquitetura/c4-nivel-1-contexto.md) ao Nível 4, por frente: backend, frontend e banco de dados |
 | **Decisões de arquitetura** | [ADRs](/adr/README.md) |
 | **Uso de IA** | [Skills usadas no projeto](/skills/README.md) |
