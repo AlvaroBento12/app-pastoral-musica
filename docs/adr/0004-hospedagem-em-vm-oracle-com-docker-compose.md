@@ -36,4 +36,4 @@ As alternativas consideradas foram:
 - **O domínio precisa estar comprado antes da R1 entrar em produção**, e não só antes da divulgação da área pública. Sem domínio, o Caddy não emite o certificado do HTTPS (RNF05), e o remetente do e-mail não pode ser autenticado (ADR 0006).
 - Duas arquiteturas de imagem (Arm e x86) custam um pouco mais de tempo no CI. Em troca, o plano B não exige mudança no código nem no Compose.
 - O banco não tem porta exposta. O Admin chega a ele só de dentro da VM, por SSH, inclusive no teste mensal de restore (RF40).
-- O diagrama C4 de implantação mostra esta VM, os serviços do Compose, os volumes, as portas e o cron.
+- O [diagrama C4 de implantação](../arquitetura/c4-implantacao.md) mostra esta VM, os serviços do Compose, os volumes, as portas e o cron.
