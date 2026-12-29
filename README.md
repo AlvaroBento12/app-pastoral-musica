@@ -97,11 +97,11 @@ Toda a documentação fica na pasta [`docs/`](docs/), com o glossário do domín
 |---|---|
 | **Domínio** | [Glossário do domínio (CONTEXT.md)](CONTEXT.md) |
 | **Requisitos** | [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (v1.2) · [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md) (v1.1) |
-| **Arquitetura C4 — Níveis 1 e 2** | [Nível 1 (Contexto)](docs/arquitetura/c4-nivel-1-contexto.md) · [Nível 2 (Containers)](docs/arquitetura/c4-nivel-2-containers.md) |
+| **Arquitetura C4 — Níveis 1 e 2 e implantação** | [Nível 1 (Contexto)](docs/arquitetura/c4-nivel-1-contexto.md) · [Nível 2 (Containers)](docs/arquitetura/c4-nivel-2-containers.md) · [Implantação](docs/arquitetura/c4-implantacao.md) |
 | **Arquitetura C4 — Backend** | [Nível 3 (Componentes)](docs/arquitetura/backend/c4-nivel-3-backend.md) · Nível 4: [Contas](docs/arquitetura/backend/c4-nivel-4-contas.md), [Escala](docs/arquitetura/backend/c4-nivel-4-escala.md), [Calendário Litúrgico](docs/arquitetura/backend/c4-nivel-4-calendario.md), [Música na Liturgia](docs/arquitetura/backend/c4-nivel-4-musica-na-liturgia.md) e [Biblioteca](docs/arquitetura/backend/c4-nivel-4-biblioteca.md) |
 | **Arquitetura C4 — Frontend** | [Nível 3 (Telas, estado e serviços)](docs/arquitetura/frontend/c4-nivel-3-frontend.md) · [Nível 4 (Fluxos detalhados)](docs/arquitetura/frontend/c4-nivel-4-frontend.md) |
 | **Arquitetura C4 — Banco de dados** | [Nível 3 (Entidades)](docs/arquitetura/banco-de-dados/c4-nivel-3-banco-de-dados.md) · [Nível 4 (Colunas, dicionário de dados, constraints e migração)](docs/arquitetura/banco-de-dados/c4-nivel-4-banco-de-dados.md) |
-| **Decisões de arquitetura (ADRs)** | [0001 Artigos em Markdown, com revisão por link de prévia](docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md) · [0002 Workflow de branches e uso de agentes de IA](docs/adr/0002-workflow-de-branches-e-revisao-por-agente.md) · [0003 Área pública renderizada no servidor e área restrita em PWA](docs/adr/0003-area-publica-renderizada-no-servidor.md) |
+| **Decisões de arquitetura (ADRs)** | [0001 Artigos em Markdown, com revisão por link de prévia](docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md) · [0002 Workflow de branches e uso de agentes de IA](docs/adr/0002-workflow-de-branches-e-revisao-por-agente.md) · [0003 Área pública renderizada no servidor e área restrita em PWA](docs/adr/0003-area-publica-renderizada-no-servidor.md) · [0004 Hospedagem numa VM Oracle Always Free](docs/adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md) · [0005 Backup com pg_dump, age e rclone](docs/adr/0005-backup-com-pg-dump-age-e-rclone.md) · [0006 E-mail pelo SMTP do Brevo](docs/adr/0006-e-mail-pelo-smtp-do-brevo.md) · [0007 Monitoramento com UptimeRobot e Healthchecks.io](docs/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md) |
 | **Skills de IA** | [Skills usadas no projeto](skills/README.md) |
 
 ### Ordem de leitura sugerida
@@ -120,8 +120,10 @@ Toda a documentação fica na pasta [`docs/`](docs/), com o glossário do domín
 | Área restrita | Vue 3 (PWA), com Vite, Vue Router e Pinia |
 | Geração do PDF da Escala | WeasyPrint |
 | Banco de dados | PostgreSQL em desenvolvimento, no CI e em produção, via Docker |
-| Infraestrutura | Docker Compose, Caddy e Gunicorn numa VM gratuita |
-| E-mail | Brevo (plano gratuito) |
+| Infraestrutura | Docker Compose, Caddy e Gunicorn numa VM Oracle Always Free ([ADR 0004](docs/adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md)) |
+| E-mail | Brevo (plano gratuito), por SMTP ([ADR 0006](docs/adr/0006-e-mail-pelo-smtp-do-brevo.md)) |
+| Backup | `pg_dump`, `age` e `rclone` para o Google Drive ([ADR 0005](docs/adr/0005-backup-com-pg-dump-age-e-rclone.md)) |
+| Monitoramento | UptimeRobot e Healthchecks.io ([ADR 0007](docs/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md)) |
 | Documentação | Markdown + Mermaid (diagramas C4) |
 
 A stack é planejada: as versões e as ferramentas de teste e de CI serão fixadas quando o desenvolvimento começar.

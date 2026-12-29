@@ -9,15 +9,19 @@
 > backend) abre a Aplicação Django e está em [c4-nivel-3-backend.md](backend/c4-nivel-3-backend.md).
 > Os diagramas do Nível 4 (Code) do backend estão na mesma pasta do Nível 3.
 > O Nível 3 do frontend abre a PWA e está em [c4-nivel-3-frontend.md](frontend/c4-nivel-3-frontend.md).
+> O diagrama de implantação mostra onde estes containers rodam em produção e
+> está em [c4-implantacao.md](c4-implantacao.md).
 >
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md`](../adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md),
-> [`docs/adr/0003-area-publica-renderizada-no-servidor.md`](../adr/0003-area-publica-renderizada-no-servidor.md).
+> [`docs/adr/0003-area-publica-renderizada-no-servidor.md`](../adr/0003-area-publica-renderizada-no-servidor.md),
+> [`docs/adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md`](../adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md),
+> [`docs/adr/0005-backup-com-pg-dump-age-e-rclone.md`](../adr/0005-backup-com-pg-dump-age-e-rclone.md),
+> [`docs/adr/0006-e-mail-pelo-smtp-do-brevo.md`](../adr/0006-e-mail-pelo-smtp-do-brevo.md),
+> [`docs/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md`](../adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md).
 >
-> A hospedagem, o PostgreSQL, o serviço de e-mail e o backup já estão
-> decididos no Documento de Visão (4.4) e no Documento de Requisitos (1.6),
-> mas ainda não têm ADR própria. Os pontos do diagrama que dependem dessas
-> ADRs estão marcados nas notas como **a definir**.
+> A hospedagem, o backup, o serviço de e-mail e o monitoramento estão
+> decididos nas ADRs 0004 a 0007 (29/12/2026).
 >
 > O diagrama abrange as quatro releases. Quando um elemento ou uma relação
 > só passa a existir numa release posterior à R1, a release aparece entre
@@ -67,7 +71,8 @@ e opera o sistema."])
 
   email_svc{{"🌐 Serviço de E-mail
 Sistema Externo
-Brevo, plano gratuito."}}
+Brevo, plano gratuito,
+pelo SMTP na porta 587."}}
   drive{{"🌐 Google Drive
 Sistema Externo
 Conta do projeto; backups
@@ -82,7 +87,11 @@ Monta a prévia dos links e
 recebe o aviso de falta (R4)."}}
   monitor{{"🌐 Monitor de disponibilidade
 Sistema Externo
-Serviço gratuito (a definir)."}}
+UptimeRobot, plano gratuito."}}
+  healthchecks{{"🌐 Healthchecks.io
+Sistema Externo
+Plano gratuito. Espera os avisos
+diários do backup e das tarefas."}}
 
   subgraph app["🖥️ App da Pastoral da Música"]
     direction TB
@@ -111,9 +120,11 @@ e Favoritas, histórico de publicações e registro
 de ações administrativas. Busca textual em
 português com o full-text search.")]
     backup[["🔐 Rotina de Backup
-pg_dump, agendada (ferramenta a definir)
-Exporta o banco uma vez por dia, criptografa
-o arquivo antes de sair do servidor, envia ao
+pg_dump, age, rclone e msmtp, num container
+chamado pelo cron da VM às 03:00
+Exporta o banco e as imagens de capa uma vez
+por dia, criptografa com a chave pública do
+projeto antes de sair do servidor, envia ao
 Google Drive e apaga os backups com mais
 de 30 dias."]]
   end
@@ -169,8 +180,15 @@ fora da aplicação [SSH na VM]"| db
   class visitante,revisor,membro,coordenador,admin person
   class pwa,django,backup container
   class db database
-  class email_svc,drive,cifras,whatsapp,monitor external
+  class email_svc,drive,cifras,whatsapp,monitor,healthchecks external
   class app boundary
+
+  backup -->|"Avisa o início, o sucesso
+e a falha [HTTPS]"| healthchecks
+  django -->|"O cron avisa depois das
+tarefas diárias [HTTPS]"| healthchecks
+  healthchecks -->|"Avisa quando o aviso não
+chega ou chega uma falha [E-mail]"| admin
 
   linkStyle 19 stroke:#b33636,stroke-width:2px
 ```
@@ -200,8 +218,9 @@ fora da aplicação [SSH na VM]"| db
   Banco de Dados) e fora da API. É por ele que o Admin faz o teste mensal de
   restore num banco limpo, com o resultado anotado no checklist de operação
   (RF40, RNF02). O banco não tem porta aberta para a internet (RNF05): o
-  acesso é feito de dentro da VM, por SSH. A ferramenta exata do restore
-  depende da ADR do backup (**a definir**).
+  acesso é feito de dentro da VM, por SSH. O restore decifra o backup com a
+  chave privada do `age`, que fica fora da VM, e restaura com `pg_restore`
+  (ADR 0005).
 - **O Banco de Dados é o único cilindro do diagrama** — é o único
   armazenamento persistente no servidor. As regras do domínio viram
   constraints no banco sempre que possível (ex.: uma Equipe por missa), e a
@@ -232,32 +251,40 @@ fora da aplicação [SSH na VM]"| db
   (RF28.2), segue a mesma regra e também roda na Aplicação Django.
 - **A falha de um serviço externo não derruba o app** (RNF02). Se o Serviço de
   E-mail ou um site de cifras falhar, só a função que depende dele é afetada.
-- **Rotina de Backup como container.** O backup diário roda à parte da
-  Aplicação Django, agendado na VM: exporta o banco com `pg_dump`, criptografa
-  o arquivo **antes** de ele sair do servidor, envia ao Google Drive da conta do
-  projeto — com acesso restrito aos arquivos criados pelo próprio backup —,
-  apaga os backups com mais de 30 dias e avisa o Admin por e-mail quando
-  falha (RF40, RNF02, RNF08.3). A ferramenta de criptografia e de envio ainda
-  vai virar ADR (**a definir**). Se essa ADR escolher um comando do próprio
-  Django para o backup, a Rotina de Backup deixa de ser um container e passa
-  a ser um módulo da Aplicação Django, sem mudar as relações com o Banco, o
-  Drive e o Serviço de E-mail.
+- **Rotina de Backup como container** (ADR 0005). O backup diário roda à
+  parte da Aplicação Django, num container construído sobre a mesma imagem do
+  PostgreSQL e chamado pelo cron da VM às 03:00. Ele exporta o banco com
+  `pg_dump` e empacota o volume de mídia (as imagens de capa), cifra os dois
+  com o `age` e a **chave pública** do projeto **antes** de saírem do servidor,
+  e envia ao Google Drive da conta do projeto com o `rclone`, no escopo
+  `drive.file`, que só alcança os arquivos criados pelo próprio backup. Depois
+  apaga os backups com mais de 30 dias. Quando falha, avisa o Admin por e-mail
+  com o motivo, pelo `msmtp`, e avisa o Healthchecks.io (RF40, RNF02,
+  RNF08.3). A chave privada, a única que decifra, nunca entra na VM.
 - **Tarefas periódicas da Aplicação Django.** A exclusão da Conta pendente
   sem decisão depois de 30 dias (RF02.4) e a limpeza das sessões expiradas
   são tarefas agendadas que rodam dentro da Aplicação Django. O agendador
-  (por exemplo, o cron do sistema operacional) é infraestrutura de deploy e
-  não aparece como elemento.
-- **Serviço de E-mail: Brevo, no plano gratuito** (Visão 4.4). O protocolo
-  desenhado é SMTP, que permite trocar de provedor só mudando a configuração;
-  a escolha entre SMTP e a API HTTP do Brevo fica para a ADR do e-mail
-  (**a definir**). Os e-mails não contêm senhas nem dados de formulário, e
+  (o cron da VM, ADR 0004) é infraestrutura de deploy e não aparece como
+  elemento. Depois das tarefas, o cron avisa o Healthchecks.io (ADR 0007).
+- **Serviço de E-mail: Brevo, no plano gratuito** (Visão 4.4, ADR 0006),
+  pelo backend SMTP do próprio Django, na porta 587 com STARTTLS. Trocar de
+  provedor é só mudar a configuração. O remetente é um endereço do domínio
+  do projeto, autenticado com SPF, DKIM e DMARC. Os e-mails não contêm senhas nem dados de formulário, e
   estão todos em português (RF42, RNF09).
-- **Hospedagem: VM gratuita da Oracle Cloud (Always Free)**, com plano B na
-  VM e2-micro gratuita do Google Cloud (Visão 4.4, L10). A Aplicação Django,
+- **Hospedagem: VM gratuita da Oracle Cloud (Always Free)**, uma Ampere A1
+  (Arm64) na região de São Paulo, com plano B na VM e2-micro gratuita do
+  Google Cloud (Visão 4.4, L10, ADR 0004). A Aplicação Django,
   o Banco de Dados e a Rotina de Backup rodam na mesma VM, com Docker Compose,
   e o banco guarda os dados num volume Docker nomeado (L16). O servidor web
   (**Caddy**), que termina o HTTPS, serve os arquivos estáticos da PWA e
-  encaminha as demais requisições ao Gunicorn, é infraestrutura de deploy,
+  serve as imagens de capa do volume de mídia e encaminha as demais
+  requisições ao Gunicorn, é infraestrutura de deploy,
   assim como o agendador, e por isso não aparece como container (ADR 0003).
   Não há servidor Node.js em produção. O deploy é feito na VM via SSH pela
-  pipeline de CD (Visão 9.2).
+  pipeline de CD (Visão 9.2), com imagens para Arm64 e x86 publicadas no
+  GitHub Container Registry. Da internet, só as portas 443 e 80 (que só
+  redireciona ao HTTPS) e o SSH com chave estão abertos.
+- **Monitoramento** (ADR 0007). O UptimeRobot checa o site a cada 5 minutos.
+  O Healthchecks.io espera um aviso por dia do backup e das tarefas diárias,
+  e avisa o Admin quando ele não chega, o que cobre também o agendador ou a VM
+  parados.
