@@ -20,7 +20,7 @@ As alternativas consideradas foram:
 - **UptimeRobot**, plano gratuito (até 50 monitores, checagem a cada 5 minutos): um monitor HTTPS da **página inicial** da área pública. Ela é renderizada pelo Django e lê o banco, então uma falha do Gunicorn, do Django, do banco ou do Caddy derruba a checagem. O aviso vai por e-mail ao Admin. O uso é não comercial, de acordo com os termos do plano gratuito.
 - **Healthchecks.io**, plano gratuito (até 20 checks), com dois checks:
   - **`backup-diario`:** período de 1 dia e tolerância de 2 horas. A Rotina de Backup avisa o início, o sucesso e a falha (ADR 0005);
-  - **`tarefas-diarias`:** período de 1 dia. O cron avisa depois de rodar os comandos diários do Django (ADR 0004).
+  - **`tarefas-diarias`:** período de 1 dia. O cron avisa depois de rodar os comandos diários do Django (ADR 0009).
 
   Se o aviso de sucesso não chega no prazo, ou se chega um aviso de falha, o Healthchecks.io manda e-mail ao Admin.
 - As duas contas ficam no **e-mail da conta do projeto**, e não num e-mail pessoal (L11). Os alertas vão para o e-mail do Admin.

@@ -7,7 +7,7 @@
 
 O app manda quatro e-mails de conta (cadastro pendente aos Coordenadores e ao Admin, aprovação, recusa e redefinição de senha) e os alertas ao Admin: erro interno do servidor e falha de backup (RF02, RF04, RF40, RF42, Anexo A). O serviço é o **Brevo, no plano gratuito** (Visão 4.4), com limite de **300 e-mails por dia**, muito acima do uso previsto. A falha do e-mail não pode derrubar o app (RNF02), e os e-mails não levam senhas nem dados de formulário (RF42).
 
-A Oracle bloqueia a saída pela porta 25 nas contas novas, mas não bloqueia as portas 465 e 587 (ADR 0004).
+A Oracle bloqueia a saída pela porta 25 nas contas novas, mas não bloqueia as portas 465 e 587 (ADR 0004). O Azure, que substituiu a Oracle, faz o mesmo (ADR 0009).
 
 As alternativas consideradas foram:
 
@@ -24,7 +24,7 @@ As alternativas consideradas foram:
 
 ## Consequências
 
-- O domínio precisa estar comprado e autenticado no Brevo **antes de a R1 entrar em produção**. Sem isso, os e-mails de cadastro tendem a cair no spam (ADR 0004).
+- O domínio precisa estar comprado e autenticado no Brevo **antes de a R1 entrar em produção**. Sem isso, os e-mails de cadastro tendem a cair no spam (ADR 0009).
 - Não há dependência nova. O provedor pode ser trocado só pela configuração, sem mudar código.
 - Se um dia a porta 587 for bloqueada (por exemplo, no plano B), a troca para a API HTTP com o `django-anymail` muda só o backend de e-mail no `settings`.
 - O limite de 300 por dia só seria atingido numa rajada de erros 500. Nesse caso os alertas param de chegar até o dia seguinte, mas os erros continuam no log da VM.

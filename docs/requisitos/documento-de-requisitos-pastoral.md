@@ -2,7 +2,7 @@
 
 **Pastoral da Música — Paróquia São Sebastião (Gama, Brasília-DF)**
 **Projeto pessoal** · **Autor:** Álvaro Bento
-**Versão 1.1 · 25/12/2026** (1.0 em 16/12/2026; a 1.1 muda a página inicial na RF24 e a cor do Tríduo Pascal na RN14 e no Anexo A, a partir do protótipo da área pública)
+**Versão 1.2 · 31/12/2026** (1.0 em 16/12/2026; a 1.1, em 25/12/2026, muda a página inicial na RF24 e a cor do Tríduo Pascal na RN14 e no Anexo A, a partir do protótipo da área pública; a 1.2 troca a hospedagem pela VM B2ats_v2 do Azure for Students, na Seção 1.6 e na L10, conforme a ADR 0009)
 
 > Este documento tem como base o [Documento de Visão](documento-de-visao-pastoral.md) do App da Pastoral da Música e detalha, a partir dele, os requisitos funcionais, não funcionais e inversos do sistema, organizados por épico e com rastreabilidade até as necessidades das partes interessadas. Ele é a referência para o backlog, para a arquitetura (modelo C4) e para a implementação, inclusive a feita com agentes de IA.
 
@@ -84,7 +84,7 @@ Os termos do domínio (Admin, Coordenador, Membro, Visitante, Escala, Célula, E
 - **Banco de dados:** PostgreSQL em desenvolvimento, CI e produção, via Docker; busca textual em português com o *full-text search* do PostgreSQL.
 - **PDF:** WeasyPrint, a partir de um template HTML/CSS do Django.
 - **Calendário litúrgico:** `dateutil.easter` e uma tabela de Datas especiais.
-- **Infraestrutura:** Docker Compose, Caddy e Gunicorn numa VM gratuita (Oracle Always Free; plano B: Google Cloud e2-micro); e-mail pelo Brevo; backup no Google Drive de uma conta do projeto.
+- **Infraestrutura:** Docker Compose, Caddy e Gunicorn numa VM B2ats_v2 do Azure for Students, em North Central US (ADR 0009); e-mail pelo Brevo; backup no Google Drive de uma conta do projeto.
 
 ---
 
@@ -892,7 +892,7 @@ Requisitos inversos definem explicitamente o que o sistema **não deve** fazer, 
 | **L07** | **Ministério sem integrantes.** O sistema não sabe quem pertence a cada Ministério e não detecta uma pessoa escalada em duas Equipes no mesmo horário (RI03). | Conferência pelo Coordenador, como hoje. |
 | **L08** | **Conteúdo incorreto na Biblioteca.** A publicação é imediata; uma Cifra errada fica visível até a moderação. | Histórico de publicações (RF32); ocultação e restauração pelos Coordenadores e pelo Admin (RF31). |
 | **L09** | **Citações erradas ou inventadas pela IA.** O agente de IA usado na escrita dos Artigos pode errar o número do parágrafo ou atribuir a um Documento algo que ele não diz. | Revisão obrigatória registrada (RF21.2); cada Citação com link para a fonte oficial, conferida pelo Revisor (ADR 0001); nova versão em revisão e tirada do ar em erro grave (RF21.4, RF21.5). |
-| **L10** | **Hospedagem gratuita indisponível ou apertada.** A Oracle pode recusar a criação da VM por falta de capacidade; o plano B (Google Cloud e2-micro) tem só 1 GB de RAM, apertado para PostgreSQL, Django e WeasyPrint. | Tentar cedo; plano B com swap; metas de desempenho modestas (RNF01). |
+| **L10** | **Hospedagem gratuita apertada ou com prazo.** A VM B2ats_v2 tem só 1 GB de RAM, apertado para PostgreSQL, Django e WeasyPrint. O crédito do Azure for Students dura no máximo 12 meses, ou de 6 a 7 se a franquia gratuita não cobrir a VM, e depende de o desenvolvedor continuar estudante. | Swap e limite de memória por serviço; metas de desempenho modestas (RNF01); saldo do crédito conferido todo mês; aumento da VM ou migração com o backup; reavaliação no planejamento da R3 (ADR 0009). |
 | **L11** | **Dependência do desenvolvedor.** Só uma pessoa conhece e opera o sistema, e o Admin é único e permanente. | README, ADRs e checklist de operação; backup numa conta do projeto, não pessoal; monitoramento (RF42). |
 | **L12** | **E-mail sem confirmação.** Como não há confirmação de e-mail, um e-mail digitado errado deixa a pessoa sem recuperação de senha, e alguém pode se cadastrar com o e-mail de outra pessoa. | Aprovação por quem conhece a pessoa (RF02); correção do e-mail pelo Admin (RF05.2); limite de cadastros por IP (Anexo A). |
 | **L13** | **Troca da coordenação.** A coordenação muda a cada dois ou três anos; se o Admin não atualizar os papéis, um ex-Coordenador continua com acesso de Coordenador. | Só o Admin troca papéis (RF06); registro de ações (RF41); a troca de papéis entra no Guia do coordenador e no checklist de operação. |

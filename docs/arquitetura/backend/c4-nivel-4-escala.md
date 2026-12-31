@@ -591,10 +591,12 @@ classDiagram
   - **Fontes na imagem Docker.** As fontes do PDF são instaladas na imagem e
     o cache do `fontconfig` é gerado no build, para que a primeira geração
     não fique mais lenta.
-  - **Memória no plano B.** Na e2-micro do Google Cloud (1 GB), o WeasyPrint
+  - **Memória na VM B2ats_v2.** Na B2ats_v2 do Azure (1 GB, ADR 0009), o WeasyPrint
     é importado só dentro do `GeradorPdfEscala`, e não no início do Django,
     para que só o worker que gera o PDF pague os cerca de 100 MB; o Gunicorn
-    fica com 2 workers, e a VM, com swap (Visão 4.4).
+    fica com 2 workers, e a VM, com swap (Visão 4.4). A CPU da B2ats_v2
+    sustenta só uma fração dos 2 vCPU e usa créditos nos picos, por isso a
+    medição acima precisa ser repetida na VM.
 - **A Escala de partida não gera PDF** (RF10). `confirmarPartida` a torna
   `PUBLICADA` sem passar pelo gerador; o `PdfEscalaView` recusa o PDF de uma
   Escala com `ehPartida`.

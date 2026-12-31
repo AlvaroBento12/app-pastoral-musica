@@ -4,7 +4,7 @@
 >
 > **Nome do produto:** em aberto. "App da Pastoral da Música" é um título provisório.
 >
-> **Versão:** 1.3 · 29/12/2026 · Autor: Álvaro Bento (1.0 em 14/12/2026; a 1.1, em 16/12/2026, incorpora as decisões do Documento de Requisitos; a 1.2, em 25/12/2026, muda a página inicial da Música na Liturgia, a partir do protótipo da área pública; a 1.3 antecipa a compra do domínio para antes da R1, conforme as ADRs 0004 e 0006)
+> **Versão:** 1.4 · 31/12/2026 · Autor: Álvaro Bento (1.0 em 14/12/2026; a 1.1, em 16/12/2026, incorpora as decisões do Documento de Requisitos; a 1.2, em 25/12/2026, muda a página inicial da Música na Liturgia, a partir do protótipo da área pública; a 1.3, em 29/12/2026, antecipa a compra do domínio para antes da R1, conforme as ADRs 0004 e 0006; a 1.4 troca a hospedagem da Oracle pela VM B2ats_v2 do Azure for Students, conforme a ADR 0009)
 
 ---
 
@@ -284,9 +284,9 @@ O app é um sistema web (PWA) independente e autocontido, com uma área pública
 
 ### 4.4 Custo e precificação
 
-O app é um projeto pessoal, sem fins lucrativos e sem cobrança de uso. A meta é **custo zero**, com uma única exceção: o domínio `.com.br` (cerca de R$ 40 por ano), pago pelo desenvolvedor antes de a R1 entrar em produção. Sem ele, o servidor não emite o certificado do HTTPS e o remetente dos e-mails não pode ser autenticado (ADRs 0004 e 0006).
+O app é um projeto pessoal, sem fins lucrativos e sem cobrança de uso. A meta é **custo zero**, com uma única exceção: o domínio `.com.br` (cerca de R$ 40 por ano), pago pelo desenvolvedor antes de a R1 entrar em produção. Sem ele, o servidor não emite o certificado do HTTPS e o remetente dos e-mails não pode ser autenticado (ADRs 0006 e 0009).
 
-- **Hospedagem:** VM gratuita da Oracle Cloud (Always Free), com Docker Compose, Caddy, Gunicorn e PostgreSQL num container na própria VM. Sem Vercel e sem banco gerenciado. **Plano B:** VM e2-micro gratuita do Google Cloud (1 GB de RAM, só em regiões dos EUA, com cartão de crédito cadastrado). Com 1 GB, o PostgreSQL, o Django e o WeasyPrint ficam apertados e vão precisar de swap.
+- **Hospedagem:** VM B2ats_v2 (2 vCPU, 1 GB de RAM), na região North Central US, da assinatura Azure for Students do desenvolvedor, com Docker Compose, Caddy, Gunicorn e PostgreSQL num container na própria VM. Sem Vercel e sem banco gerenciado. A assinatura dá US$ 100 de crédito por 12 meses, sem cartão de crédito, e é renovável todo ano enquanto o desenvolvedor for estudante. Com 1 GB, o PostgreSQL, o Django e o WeasyPrint ficam apertados e precisam de swap. A hospedagem é reavaliada no planejamento da R3 (ADR 0009).
 - **Backup:** `pg_dump` diário, criptografado antes do envio e guardado no Google Drive de uma conta própria do projeto (não pessoal), com acesso restrito aos arquivos criados pelo próprio backup. Não pede cartão de crédito, então não há risco de cobrança.
 - **E-mail:** Brevo, no plano gratuito, para os avisos de cadastro pendente, aprovação, recusa e recuperação de senha.
 
@@ -368,7 +368,7 @@ A alocação de cada recurso está indicada abaixo (R1, R2, R3, R4 ou Backlog); 
 
 - **Prazo:** R1 e R2 precisam estar em uso até 12/02/2027, com a escala de março/2027 gerada pelo app. A Quarta-feira de Cinzas de 2027 cai em 10/02, e a escala de março cobre a Quaresma e a Semana Santa (Páscoa em 28/03/2027).
 - **Desenvolvimento individual:** uma única pessoa faz backend, frontend, banco de dados, infraestrutura e documentação, seguindo o mesmo processo de um projeto acadêmico (Seção 9.2).
-- **Hospedagem gratuita sujeita a disponibilidade:** a VM Always Free da Oracle costuma recusar a criação por falta de capacidade ("out of capacity"), e os limites do plano gratuito podem mudar. O plano B (Google Cloud e2-micro) tem só 1 GB de RAM e exige cartão de crédito cadastrado (4.4).
+- **Hospedagem gratuita com prazo e pouca memória:** a VM B2ats_v2 tem só 1 GB de RAM. O crédito do Azure for Students dura no máximo 12 meses, ou de 6 a 7 se a franquia gratuita não cobrir a VM, e depende de o desenvolvedor continuar estudante; quando ele acaba, a assinatura é desativada (4.4, ADR 0009).
 - **Custo zero:** não há orçamento. O único gasto previsto é o domínio.
 - **Sem IA generativa:** a montagem da escala é determinística.
 - **Ministério sem integrantes:** o sistema não conhece quem pertence a cada Ministério. Por isso não detecta uma mesma pessoa escalada em duas Equipes no mesmo horário.
@@ -504,7 +504,7 @@ Definido pela Matriz de Impacto × Esforço: esforço baixo ou alto por item (Se
 ### 11.4 Risco
 
 - **Prazo apertado para uma pessoa só:** cerca de 8 semanas para R1 e R2, com o processo completo. Mitigação: R3 e R4 como desejáveis, e a leitura offline como primeiro corte.
-- **VM gratuita indisponível:** a Oracle pode recusar a criação da VM por falta de capacidade. Mitigação: tentar cedo e manter o plano B no Google Cloud, cuidando do limite de 1 GB de RAM.
+- **Hospedagem apertada ou com prazo:** a B2ats_v2 pode ficar sem memória num pico, e o crédito do Azure for Students pode acabar ou deixar de ser renovado. Mitigação: swap e limite de memória por serviço, saldo do crédito conferido todo mês, aumento da VM ou migração com o backup, e reavaliação no planejamento da R3.
 - **Dependência do desenvolvedor:** só uma pessoa conhece e opera o sistema. Mitigação: README, ADRs e backup numa conta do projeto, não pessoal.
 - **Adoção pela Coordenação:** se a montagem não for mais rápida que no Word ou Excel, o app não substitui o processo atual. Mitigação: meta de 3 minutos, medida com um Coordenador.
 - **Erro no calendário litúrgico:** datas móveis e solenidades podem gerar nomes ou avisos errados. Mitigação: testes com anos conhecidos e nome litúrgico editável pelo Coordenador.

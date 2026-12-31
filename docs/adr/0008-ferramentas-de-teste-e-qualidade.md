@@ -13,7 +13,7 @@ O código é escrito com TDD. O CI recusa a mudança que não cumprir as metas d
 - testes de propriedade do calendário litúrgico;
 - nenhum achado crítico ou alto no bandit, no pip-audit, no Semgrep e na auditoria de dependências do frontend (RNF05).
 
-O projeto também tem um contrato OpenAPI conferido no CI (Visão 9.2). As imagens rodam em Arm64 e em x86 (ADR 0004).
+O projeto também tem um contrato OpenAPI conferido no CI (Visão 9.2). As imagens são geradas só para x86 (`amd64`), conforme a ADR 0009, que substituiu a ADR 0004.
 
 O critério de escolha é usar ferramentas comuns no ecossistema do Django e do Vue, com boa documentação, para que o agente de IA e o desenvolvedor as conheçam bem, e que rodem tanto no Docker local quanto no GitHub Actions.
 
