@@ -66,11 +66,11 @@ Contas pendentes ou desativadas não veem conteúdo restrito. Na R1, só os Coor
 
 A meta é **custo zero**, com exceção do domínio `.com.br`:
 
-- **Servidor:** VM gratuita da Oracle Cloud (Always Free), com Docker Compose, Caddy, Gunicorn e o PostgreSQL num container na própria VM, sem banco gerenciado. Plano B: VM e2-micro gratuita do Google Cloud;
+- **Servidor:** VM B2ats_v2 (1 GB de RAM) do Azure for Students, na região North Central US, com Docker Compose, Caddy, Gunicorn e o PostgreSQL num container na própria VM, sem banco gerenciado. A hospedagem é reavaliada no planejamento da R3;
 - **Backup:** `pg_dump` diário, criptografado e guardado no Google Drive de uma conta do próprio projeto;
 - **E-mail:** Brevo, no plano gratuito, para os avisos de cadastro, aprovação e recuperação de senha.
 
-Essas escolhas estão no [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (Seção 4.4) e ainda vão ganhar ADRs próprias (hospedagem, backup, e-mail e monitoramento).
+Essas escolhas estão no [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (Seção 4.4) e nas [ADRs](docs/adr/README.md) 0005 a 0007 e 0009 (backup, e-mail, monitoramento e hospedagem).
 
 ## Protótipo da área pública
 

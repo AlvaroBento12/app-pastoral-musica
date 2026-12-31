@@ -7,7 +7,7 @@
 
 O backup é diário (RPO de 24 h), fica guardado por 30 dias e é criptografado antes de sair do servidor. Ele vai para o Google Drive de uma conta própria do projeto, com acesso só aos arquivos que o próprio backup criou. O Admin recebe um e-mail com o motivo quando o backup falha, e o restore é testado todo mês num banco limpo (RF40, RNF02, RNF08.3, Visão 4.4). Perder o histórico de Escalas quebra a cópia do mês seguinte (L16).
 
-Além do banco, o servidor guarda as **imagens de capa dos Artigos** no volume de mídia (R2, ADR 0004). O `pg_dump` não cobre esse volume.
+Além do banco, o servidor guarda as **imagens de capa dos Artigos** no volume de mídia (R2, ADR 0009). O `pg_dump` não cobre esse volume.
 
 As alternativas consideradas foram:
 

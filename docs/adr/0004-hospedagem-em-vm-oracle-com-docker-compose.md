@@ -1,6 +1,6 @@
 # ADR 0004 — Hospedagem numa VM Oracle Always Free com Docker Compose
 
-- **Status:** aceita
+- **Status:** substituída pela [ADR 0009](0009-hospedagem-em-vm-b2ats-v2-do-azure-for-students.md) em 31/12/2026
 - **Data:** 29/12/2026
 
 ## Contexto

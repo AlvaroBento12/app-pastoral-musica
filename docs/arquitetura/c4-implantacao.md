@@ -9,7 +9,7 @@
 >
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0003-area-publica-renderizada-no-servidor.md`](../adr/0003-area-publica-renderizada-no-servidor.md),
-> [`docs/adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md`](../adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md),
+> [`docs/adr/0009-hospedagem-em-vm-b2ats-v2-do-azure-for-students.md`](../adr/0009-hospedagem-em-vm-b2ats-v2-do-azure-for-students.md),
 > [`docs/adr/0005-backup-com-pg-dump-age-e-rclone.md`](../adr/0005-backup-com-pg-dump-age-e-rclone.md),
 > [`docs/adr/0006-e-mail-pelo-smtp-do-brevo.md`](../adr/0006-e-mail-pelo-smtp-do-brevo.md),
 > [`docs/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md`](../adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md).
@@ -30,7 +30,7 @@
 | Forma | Tipo de elemento | Exemplo |
 |---|---|---|
 | ⬭ Oval (estádio) | Pessoa | Admin |
-| ▭ Caixa com título | Nó de implantação | Oracle Cloud, VM, Docker Compose, celular |
+| ▭ Caixa com título | Nó de implantação | Microsoft Azure, VM, Docker Compose, celular |
 | ▤ Retângulo de barras duplas | Container do sistema | Caddy, Aplicação Django, Rotina de Backup, PWA |
 | ⛁ Cilindro | Banco de dados | PostgreSQL |
 | ▱ Paralelogramo | Volume Docker nomeado | `pgdata`, `media`, `caddy_data` |
@@ -43,7 +43,7 @@
 
 ```mermaid
 ---
-title: Implantação — Produção (Oracle Cloud, sa-saopaulo-1)
+title: Implantação — Produção (Microsoft Azure, North Central US)
 ---
 flowchart TB
   admin(["👤 Admin
@@ -64,11 +64,11 @@ com o mínimo de JavaScript."]]
 
   github{{"🌐 GitHub
 Sistema Externo: Actions e Container Registry
-Gera as imagens arm64 e amd64
+Gera as imagens amd64
 e dispara o deploy."}}
 
-  subgraph oracle["☁️ Oracle Cloud — Always Free — sa-saopaulo-1"]
-    subgraph vm["🖥️ VM Ampere A1.Flex — Arm64, Ubuntu LTS — portas abertas: 443, 80 e 22"]
+  subgraph azure["☁️ Microsoft Azure — Azure for Students — North Central US"]
+    subgraph vm["🖥️ VM B2ats_v2 — x86-64, 1 GB de RAM + 2 GB de swap, Ubuntu LTS — portas abertas: 443, 80 e 22"]
       ssh("Acesso SSH
 Infraestrutura: OpenSSH, porta 22
 Só login por chave; usado
@@ -181,22 +181,23 @@ e de backup [E-mail]"| admin
   class pgdata,media volume
   class cron,ssh infra
   class github,drive,brevo,uptime,hc external
-  class aparelho,oracle,vm,compose deploynode
+  class aparelho,azure,vm,compose deploynode
 ```
 
 ### Notas do diagrama
 
-- **Uma VM só, com tudo dentro** (ADR 0004). A Aplicação Django, o
-  PostgreSQL, a Rotina de Backup e o Caddy rodam na mesma VM Ampere A1.Flex,
-  no plano Always Free da Oracle, na região de São Paulo. O Caddy aparece
+- **Uma VM só, com tudo dentro** (ADR 0009). A Aplicação Django, o
+  PostgreSQL, a Rotina de Backup e o Caddy rodam na mesma VM B2ats_v2, na
+  assinatura Azure for Students do desenvolvedor, na região North Central
+  US, a mais próxima do Brasil entre as liberadas para a assinatura. O Caddy aparece
   aqui como container, e não só como infraestrutura, porque no deploy ele é
   um serviço do Compose com imagem, volume e portas próprios. No Nível 2 ele
   fica de fora porque não tem regra de negócio.
 - **Só o Caddy publica portas.** Ele escuta a 443 e a 80, que só redireciona
   ao HTTPS. O Gunicorn (8000) e o PostgreSQL (5432) existem só na rede
   interna do Compose, sem porta publicada na VM (RNF05). A porta 22 aceita só
-  login por chave. As regras ficam duplicadas, na lista de segurança da
-  Oracle e no firewall da própria VM.
+  login por chave. As regras ficam duplicadas, no grupo de segurança de rede
+  (NSG) do Azure e no firewall da própria VM. O IP público é estático.
 - **Os arquivos estáticos ficam dentro da imagem do Caddy.** O CI gera a
   imagem do Caddy com o build da PWA e com o resultado do `collectstatic` do
   Django. Assim, nenhum volume de estáticos precisa ser compartilhado, e
@@ -209,7 +210,7 @@ e de backup [E-mail]"| admin
 - **O Caddy só lê o volume de mídia.** Quem grava as capas é a Aplicação
   Django, no upload pelo Django Admin. A Rotina de Backup também só lê esse
   volume.
-- **O cron é o único agendador** (ADRs 0004, 0005 e 0007). Às 03:00
+- **O cron é o único agendador** (ADRs 0005, 0007 e 0009). Às 03:00
   (`America/Sao_Paulo`), ele chama a Rotina de Backup. Depois, roda os
   comandos diários do Django (`ExpirarPendentesCommand`,
   `LimparMarcasCommand` e `clearsessions`) e avisa o Healthchecks.io. Os
@@ -217,8 +218,8 @@ e de backup [E-mail]"| admin
   diagrama)*.
 - **O deploy sai do GitHub** (Visão 9.2). O GitHub aparece como um sistema
   externo só, uma caixa-preta, embora sejam dois serviços: o GitHub Actions
-  (CI e CD) e o GitHub Container Registry. A CD publica as imagens `arm64` e
-  `amd64` no Registry e entra na VM por SSH com uma chave só de deploy. Na
+  (CI e CD) e o GitHub Container Registry. A CD publica as imagens `amd64`
+  no Registry e entra na VM por SSH com uma chave só de deploy. Na
   VM, o `docker compose pull` baixa as imagens do Registry por HTTPS e o
   Compose sobe os serviços. Depois rodam o `migrate` e o
   `createcachetable`, nesta ordem (Nível 4 do banco, nota 8).
@@ -233,14 +234,14 @@ e de backup [E-mail]"| admin
 - **O domínio aponta para o IP público da VM.** O registro DNS do domínio
   `.com.br` não foi desenhado. Ele precisa existir antes de a R1 entrar em
   produção, para o Caddy emitir o certificado e para o Brevo autenticar o
-  remetente (ADRs 0004 e 0006).
-- **Plano B: Google Cloud e2-micro** (ADR 0004). Se a Oracle não liberar a
-  VM, ou se a VM for perdida, o mesmo `docker-compose.yml` sobe numa e2-micro,
-  com as imagens `amd64`. O desenho continua o mesmo, com estas diferenças:
-  - a VM tem 1 GB de RAM e fica numa região dos EUA;
-  - a VM ganha 2 GB de swap, e cada serviço do Compose ganha um limite de
-    memória;
-  - o firewall é o da VPC do Google Cloud, e não a lista de segurança da
-    Oracle.
-
-  Por isso o plano B não tem diagrama próprio.
+  remetente (ADRs 0006 e 0009).
+- **Memória apertada** (ADR 0009). Com 1 GB de RAM, a VM tem 2 GB de swap,
+  cada serviço do Compose tem um limite de memória e `restart:
+  unless-stopped`, o Gunicorn roda com 2 workers e o PostgreSQL usa
+  `shared_buffers` e `max_connections` baixos. Nenhuma imagem é gerada na
+  VM.
+- **Aumento ou migração** (ADR 0009). Se a VM ficar sem memória, ela sobe
+  para B1ms (2 GB) ou B2s (4 GB) no próprio portal, e o desenho não muda. Se
+  a hospedagem mudar de lugar, o mesmo `docker-compose.yml` sobe na VM nova
+  com o último backup, e muda só o nó da nuvem. A hospedagem é reavaliada no
+  planejamento da R3.

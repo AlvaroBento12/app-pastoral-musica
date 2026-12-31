@@ -15,13 +15,14 @@
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md`](../adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md),
 > [`docs/adr/0003-area-publica-renderizada-no-servidor.md`](../adr/0003-area-publica-renderizada-no-servidor.md),
-> [`docs/adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md`](../adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md),
 > [`docs/adr/0005-backup-com-pg-dump-age-e-rclone.md`](../adr/0005-backup-com-pg-dump-age-e-rclone.md),
 > [`docs/adr/0006-e-mail-pelo-smtp-do-brevo.md`](../adr/0006-e-mail-pelo-smtp-do-brevo.md),
-> [`docs/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md`](../adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md).
+> [`docs/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md`](../adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md),
+> [`docs/adr/0009-hospedagem-em-vm-b2ats-v2-do-azure-for-students.md`](../adr/0009-hospedagem-em-vm-b2ats-v2-do-azure-for-students.md).
 >
-> A hospedagem, o backup, o serviço de e-mail e o monitoramento estão
-> decididos nas ADRs 0004 a 0007 (29/12/2026).
+> O backup, o serviço de e-mail e o monitoramento estão decididos nas ADRs
+> 0005 a 0007 (29/12/2026). A hospedagem está na ADR 0009 (31/12/2026), que
+> substituiu a ADR 0004.
 >
 > O diagrama abrange as quatro releases. Quando um elemento ou uma relação
 > só passa a existir numa release posterior à R1, a release aparece entre
@@ -264,16 +265,16 @@ chega ou chega uma falha [E-mail]"| admin
 - **Tarefas periódicas da Aplicação Django.** A exclusão da Conta pendente
   sem decisão depois de 30 dias (RF02.4) e a limpeza das sessões expiradas
   são tarefas agendadas que rodam dentro da Aplicação Django. O agendador
-  (o cron da VM, ADR 0004) é infraestrutura de deploy e não aparece como
+  (o cron da VM, ADR 0009) é infraestrutura de deploy e não aparece como
   elemento. Depois das tarefas, o cron avisa o Healthchecks.io (ADR 0007).
 - **Serviço de E-mail: Brevo, no plano gratuito** (Visão 4.4, ADR 0006),
   pelo backend SMTP do próprio Django, na porta 587 com STARTTLS. Trocar de
   provedor é só mudar a configuração. O remetente é um endereço do domínio
   do projeto, autenticado com SPF, DKIM e DMARC. Os e-mails não contêm senhas nem dados de formulário, e
   estão todos em português (RF42, RNF09).
-- **Hospedagem: VM gratuita da Oracle Cloud (Always Free)**, uma Ampere A1
-  (Arm64) na região de São Paulo, com plano B na VM e2-micro gratuita do
-  Google Cloud (Visão 4.4, L10, ADR 0004). A Aplicação Django,
+- **Hospedagem: VM B2ats_v2 do Azure for Students** (1 GB de RAM, x86-64),
+  na região North Central US (EUA), coberta pelos serviços gratuitos e pelo crédito de
+  estudante (Visão 4.4, L10, ADR 0009). A Aplicação Django,
   o Banco de Dados e a Rotina de Backup rodam na mesma VM, com Docker Compose,
   e o banco guarda os dados num volume Docker nomeado (L16). O servidor web
   (**Caddy**), que termina o HTTPS, serve os arquivos estáticos da PWA e
@@ -281,7 +282,7 @@ chega ou chega uma falha [E-mail]"| admin
   requisições ao Gunicorn, é infraestrutura de deploy,
   assim como o agendador, e por isso não aparece como container (ADR 0003).
   Não há servidor Node.js em produção. O deploy é feito na VM via SSH pela
-  pipeline de CD (Visão 9.2), com imagens para Arm64 e x86 publicadas no
+  pipeline de CD (Visão 9.2), com imagens `amd64` publicadas no
   GitHub Container Registry. Da internet, só as portas 443 e 80 (que só
   redireciona ao HTTPS) e o SSH com chave estão abertos.
 - **Monitoramento** (ADR 0007). O UptimeRobot checa o site a cada 5 minutos.

@@ -12,13 +12,14 @@
 > Decisões de arquitetura referenciadas aqui:
 > [`docs/adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md`](../adr/0001-artigos-em-markdown-com-revisao-por-link-de-previa.md),
 > [`docs/adr/0003-area-publica-renderizada-no-servidor.md`](../adr/0003-area-publica-renderizada-no-servidor.md),
-> [`docs/adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md`](../adr/0004-hospedagem-em-vm-oracle-com-docker-compose.md),
 > [`docs/adr/0005-backup-com-pg-dump-age-e-rclone.md`](../adr/0005-backup-com-pg-dump-age-e-rclone.md),
 > [`docs/adr/0006-e-mail-pelo-smtp-do-brevo.md`](../adr/0006-e-mail-pelo-smtp-do-brevo.md),
-> [`docs/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md`](../adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md).
+> [`docs/adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md`](../adr/0007-monitoramento-com-uptimerobot-e-healthchecks.md),
+> [`docs/adr/0009-hospedagem-em-vm-b2ats-v2-do-azure-for-students.md`](../adr/0009-hospedagem-em-vm-b2ats-v2-do-azure-for-students.md).
 >
-> A hospedagem, o backup, o serviço de e-mail e o monitoramento estão
-> decididos nas ADRs 0004 a 0007 (29/12/2026).
+> O backup, o serviço de e-mail e o monitoramento estão decididos nas ADRs
+> 0005 a 0007 (29/12/2026). A hospedagem está na ADR 0009 (31/12/2026), que
+> substituiu a ADR 0004.
 >
 > O diagrama abrange as quatro releases. Quando um elemento ou uma relação
 > só passa a existir numa release posterior à R1, a release aparece entre
