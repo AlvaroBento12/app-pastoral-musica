@@ -32,9 +32,9 @@ typography:
     fontVariation: "'wdth' 90"
   marca-sub:
     fontFamily: "Familjen Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(1.1875rem, 1.9vw, 1.625rem)"
+    fontSize: "clamp(1.1875rem, 1.75vw, 1.5rem)"
     fontWeight: 600
-    lineHeight: 1.15
+    lineHeight: 1.2
   headline-artigo:
     fontFamily: "Anybody, system-ui, sans-serif"
     fontSize: "clamp(2.75rem, 5.6vw, 5.5rem)"
@@ -229,7 +229,7 @@ components:
 
 A página inteira é um pano liso na cor do tempo litúrgico do dia, e por ele desce uma estola: uma faixa vertical no tom escuro do tecido, bordada com galão em fio dourado e, no computador, terminada em franja no pé da página. Quando o calendário muda de tempo, a página toda troca de veste: tecido, estola, tinta e fios mudam juntos. A cor não decora; ela informa o dia, como na igreja. A estola não leva texto. O nome do tempo aparece uma vez, escrito no topo de cada página ("Hoje, 25 de dezembro · Natal"), e não acompanha a rolagem.
 
-Fora a estola, tudo é tipografia e régua. No alto, "Pastoral da Música" em Anybody pesada, com a paróquia logo abaixo, o tempo do dia e o botão "Área dos membros". A página inicial mostra inteiro o Artigo publicado mais recente, que não muda com o tempo; ao lado, o menu "Outros conteúdos" leva às páginas próprias (o que muda na música no tempo, os cantos da missa, os textos anteriores, as fontes e o compartilhamento). Não há fotos, cartões em grade, cantos arredondados nem sombras. Seções são separadas por filetes de 3 px na cor da tinta, que seguram a divisão mesmo nas cores fortes; listas são linhas, não caixas. O texto fica numa coluna à direita da estola, com medida curta, para ser lido no celular simples que chega pelo link do WhatsApp. A página recusa o blog de paróquia com foto da igreja e três cartões.
+Fora a estola, tudo é tipografia e régua. No alto, "Tom Litúrgico" em Anybody pesada, com a paróquia e a pastoral ao lado, o tempo do dia e o botão "Área dos membros". A página inicial mostra inteiro o Artigo publicado mais recente, que não muda com o tempo; ao lado, o menu "Outros conteúdos" leva às páginas próprias (o que muda na música no tempo, os cantos da missa, os textos anteriores, as fontes e o compartilhamento). Não há fotos, cartões em grade, cantos arredondados nem sombras. Seções são separadas por filetes de 3 px na cor da tinta, que seguram a divisão mesmo nas cores fortes; listas são linhas, não caixas. O texto fica numa coluna à direita da estola, com medida curta, para ser lido no celular simples que chega pelo link do WhatsApp. A página recusa o blog de paróquia com foto da igreja e três cartões.
 
 O sistema vem das seis páginas do protótipo em `prototipos/pagina-inicial/` (`index.html`, `musica-no-tempo.html`, `cantos.html`, `textos.html`, `fontes.html` e `compartilhamento.html`), todas com o mesmo `estilo.css`. Em produção, o template do Django escreve `data-tempo` no `<html>` e o CSS faz o resto. Histórico do North Star: começou como "A Estola do Tempo"; na revisão quieter de 25/12/2026 o usuário pediu para tirar a estola e o sistema passou a se chamar "O Tecido do Tempo"; no mesmo dia o usuário trouxe a estola de volta, com galão e franja e sem o nome do tempo, e o North Star voltou a ser "A Estola do Tempo".
 
@@ -273,7 +273,7 @@ As cores do logo da paróquia (`--red` #b3261e, `--orange` #e8781e, `--green` #2
 As duas fontes são servidas pelo próprio site, embutidas em `font.css` (licença OFL em `OFL.txt` ao lado). `font.css` só tem as faces retas.
 
 ### Hierarchy
-- **Marca** (Anybody 800 reta, clamp(2.125rem, 4.2vw, 3.5rem), 0.95, -0.015em, largura 90%): "Pastoral da Música" no topo de toda página. No celular, clamp(1.125rem, 5.6vw, 1.3125rem) com entrelinha 1.05. Embaixo, a **Submarca** (Familjen 600, clamp(1.1875rem, 1.9vw, 1.625rem), 1.15, na tinta, 8 px acima; no celular 0.875rem e 4 px): "Paróquia São Sebastião · Gama-DF".
+- **Marca** (Anybody 800 reta, clamp(2.125rem, 4.2vw, 3.5rem), 0.95, -0.015em, largura 90%): "Tom Litúrgico", o nome do projeto, no topo de toda página. No celular, clamp(1.125rem, 5.6vw, 1.3125rem) com entrelinha 1.05. Ao lado, a **Submarca** (Familjen 600, clamp(1.1875rem, 1.75vw, 1.5rem), 1.2, na tinta), em duas linhas: "Paróquia São Sebastião (Gama-DF)" e, embaixo, "Pastoral da Música". Um fio vertical de 2 px na tinta, com 18 px de cada lado, separa a submarca da marca. No celular, a submarca desce para baixo da marca, sem o fio, em clamp(.875rem, 4vw, .9375rem) e 4 px abaixo; "(Gama-DF)" nunca quebra no hífen. (Decisão do usuário, 01/01/2027.)
 - **Manchete do Artigo** (Anybody itálica 800, clamp(2.75rem, 5.6vw, 5.5rem), 0.98, -0.02em, largura 84%, até 14ch): o título do Artigo na página inicial. No celular, clamp(2.25rem, 11vw, 3rem).
 - **Título da página** (Anybody itálica 800, clamp(1.625rem, 9.5cqi, 4.25rem), 1.02, -0.02em, largura 88%, até 16ch): o `h1` das páginas internas. Encolhe com a largura da coluna.
 - **Título de seção** (itálica 800, clamp(1.875rem, 3vw, 2.5rem), 1.05, largura 92%): os `h2` das `.parte` em "Fontes e regras de publicação dos textos".
@@ -291,7 +291,7 @@ As duas fontes são servidas pelo próprio site, embutidas em `font.css` (licen�
 ### Named Rules
 **The Duas Vozes Rule.** Anybody fala só na marca e nos títulos; Familjen Grotesk faz todo o resto. Botões, rótulos de filtro, o tempo do dia, os links do menu, as datas, as marcas e o texto corrido nunca usam Anybody.
 
-**The Títulos em Itálico Rule.** (Decisão do usuário, 25/12/2026, para o protótipo e para o site.) Todo título e subtítulo é Anybody em itálico: os `h1`, `h2` e `h3` de todas as páginas, o título "Outros conteúdos", os grupos de ritos e os nomes das partes da missa, os títulos de cada Artigo na lista, os passos de revisão, os nomes dos documentos, os subtítulos e as "Referências" do Artigo. O texto corrido fica em Familjen Grotesk reta, para o título nunca se confundir com o texto. A marca "Pastoral da Música" continua reta. Nomes em latim dentro de um título em itálico ficam retos (`.docs b em`). O itálico é sintetizado pelo navegador (`font-synthesis: style`), porque `font.css` não tem a face itálica da Anybody; no site, vale embutir a Anybody Italic.
+**The Títulos em Itálico Rule.** (Decisão do usuário, 25/12/2026, para o protótipo e para o site.) Todo título e subtítulo é Anybody em itálico: os `h1`, `h2` e `h3` de todas as páginas, o título "Outros conteúdos", os grupos de ritos e os nomes das partes da missa, os títulos de cada Artigo na lista, os passos de revisão, os nomes dos documentos, os subtítulos e as "Referências" do Artigo. O texto corrido fica em Familjen Grotesk reta, para o título nunca se confundir com o texto. A marca "Tom Litúrgico" continua reta. Nomes em latim dentro de um título em itálico ficam retos (`.docs b em`). O itálico é sintetizado pelo navegador (`font-synthesis: style`), porque `font.css` não tem a face itálica da Anybody; no site, vale embutir a Anybody Italic.
 
 **The Palavra Inteira Rule.** (Decisão do usuário, 25/12/2026, para o protótipo e para o site.) Título e subtítulo nunca quebram palavra nem levam hífen: `hyphens: manual; overflow-wrap: normal; word-break: normal`, também na marca e na submarca. A palavra que não cabe passa inteira para a linha seguinte, e `text-wrap: balance` equilibra as linhas, para não sobrar uma linha curta embaixo de uma longa. Para a palavra mais longa sempre caber, o título da página encolhe com a coluna (`9.5cqi`, a coluna `.conteudo` é um container), e as grades da coluna (ritos, passos de revisão, documentos) viram uma coluna só quando ela tem até 640 px (`@container`). O texto corrido continua com `hyphens: auto`.
 
@@ -301,12 +301,12 @@ A página é uma coluna de leitura à direita da estola, sobre o tecido inteiro.
 
 - **Estola:** faixa de 200 px a `clamp(24px, 12.5vw, 180px)` da borda esquerda, do alto ao pé da página, atrás do conteúdo. A franja de 44 px fica abaixo dela; o `body` reserva 44 px no pé para isso.
 - **Coluna:** recuo esquerdo igual à posição da estola mais a sua largura mais `clamp(40px, 5vw, 88px)`. O mesmo recuo vale para a faixa do protótipo, o topo, a página, o texto do aviso de cookies e o rodapé. Margem direita `clamp(20px, 4vw, 56px)`.
-- **Topo:** marca à esquerda; à direita, o tempo do dia e o botão "Área dos membros", que quebram de linha quando falta espaço. Padding de 28 px no alto e embaixo, filete de 3 px na tinta por baixo. Não é fixo.
+- **Topo:** marca e submarca à esquerda, numa linha só, sem quebrar (`white-space: nowrap`); à direita, o tempo do dia e o botão "Área dos membros", que quebram de linha quando falta espaço. Padding de 28 px no alto e embaixo, filete de 3 px na tinta por baixo. Não é fixo.
 - **Página** (`.pagina`): grade de duas colunas, o conteúdo à esquerda (até 820 px) e o menu "Outros conteúdos" à direita (`minmax(220px, 280px)`), as duas alinhadas no alto; espaço de 48 px por `clamp(32px, 4vw, 64px)`. Padding `clamp(48px, 7vw, 96px)` no alto e `clamp(64px, 8vw, 112px)` embaixo. Abaixo de 900 px, uma coluna só, com o menu depois do conteúdo.
 - **Seções dentro da página** (`.parte`): margem `clamp(48px, 6vw, 80px)` e padding `clamp(40px, 5vw, 64px)` acima, separadas por filete de 3 px na tinta. O rodapé abre com o mesmo filete.
 - **Grades internas:** duas colunas nos ritos (48 px entre elas), três passos lado a lado, duas colunas nos documentos (1.2fr e 1fr). Todas viram uma coluna quando a coluna de texto tem até 640 px (`@container`) e abaixo de 900 px.
 - **900 px (tablet):** a estola cola na borda esquerda com 44 px, mantém o galão e perde a franja; a coluna começa a 62 px. O fundo do `html` é um gradiente com a faixa da estola, para ela continuar no arrasto além do topo ou do fim. O aviso de cookies começa depois da estola. Seletores em largura total; a data da lista desce para baixo do título.
-- **600 px (celular):** a estola tem 36 px e a coluna começa a 50 px. O topo vira uma grade `44px | 1fr | 44px`: botão do menu, marca e botão de membros só com o ícone; o tempo do dia desce para uma segunda linha. Padding do topo 14px 12px 16px 0. O menu lateral some e entra o menu do celular. A troca de tempo do protótipo sai do canto e entra no fluxo.
+- **600 px (celular):** a estola tem 36 px e a coluna começa a 50 px. O topo vira uma grade `44px | 1fr | 44px`: botão do menu, marca (com a submarca embaixo) e botão de membros só com o ícone; o tempo do dia desce para uma segunda linha. Padding do topo 14px 12px 16px 0. O menu lateral some e entra o menu do celular. A troca de tempo do protótipo sai do canto e entra no fluxo.
 - **Aviso de cookies:** barra presa ao pé da tela enquanto não houver escolha; o `body` ganha 120 px no pé (200 px abaixo de 600 px) para o conteúdo não ficar escondido.
 - **Toque:** todo controle tem pelo menos 44 px; botões, seletores e links do menu têm 48 px.
 
@@ -331,7 +331,7 @@ O galão da estola é um módulo de 200 por 168 px (`galao.svg`): duas barras ch
 Faixa vertical no tom `--stole`, sem texto e oculta para leitores de tela (`aria-hidden`), em toda página. O galão vem de `galao.svg` como máscara sobre o fio. No computador, 200 px com franja dourada de 44 px no pé; abaixo de 900 px, 44 px colada à borda e sem franja; abaixo de 600 px, 36 px.
 
 ### Topo
-- **Marca:** só tipografia. "Pastoral da Música" em Anybody 800 reta e "Paróquia São Sebastião · Gama-DF" em Familjen 600 na tinta. É um link para a página inicial. Enquanto o arquivo do logo não chega (RF39), não há símbolo ao lado.
+- **Marca:** só tipografia. "Tom Litúrgico" em Anybody 800 reta e, ao lado, "Paróquia São Sebastião (Gama-DF)" e "Pastoral da Música" em Familjen 600 na tinta. É um link para a página inicial, com o nome acessível "Tom Litúrgico, página inicial". Enquanto o arquivo do logo não chega (RF39), não há símbolo ao lado.
 - **Tempo do dia:** uma linha de texto em toda página: "Hoje, 25 de dezembro · Natal", em 1rem na tinta suave, com o nome do tempo em 700 na tinta. Não acompanha a rolagem.
 - **Área dos membros:** botão cheio com o ícone de cadeado e violão (`.icone-membros`, 24 px; 26 px no celular) e o texto "Área dos membros". Leva a `/app/entrar`. No celular, o botão tem 44 por 44 px, só com o ícone, e o texto fica para leitores de tela.
 
