@@ -132,6 +132,9 @@ As versões e as ferramentas de teste e de qualidade estão fixadas na [ADR 0008
 
 ```
 .
+├── .github/workflows/       # CI no GitHub Actions
+├── backend/                 # Django e DRF; openapi.yaml é o contrato da API
+├── frontend/                # PWA em Vue 3 e Vite
 ├── docs/
 │   ├── requisitos/          # Documento de Visão, Documento de Requisitos e backlog
 │   ├── arquitetura/         # C4: níveis 1 e 2 na raiz
@@ -161,7 +164,9 @@ O processo segue o do projeto [Bandejão](https://github.com/unb-mds/2026-2-Band
 | `docs` | Branch de longa duração para a documentação que não depende de código, com PRs recorrentes para a `develop` |
 | `feature/…`, `fix/…`, `copilot/…` | Uma funcionalidade ou correção, criada a partir da `develop` |
 
-A `main` e a `develop` exigem pull request e, quando o CI existir, CI aprovado. Como não há outro desenvolvedor para revisar, a revisão dos PRs é feita por agentes de IA, de preferência pelo agente que não escreveu a mudança, e **o merge é sempre feito pelo desenvolvedor**.
+A `main` e a `develop` exigem pull request e CI aprovado. Como não há outro desenvolvedor para revisar, a revisão dos PRs é feita por agentes de IA, de preferência pelo agente que não escreveu a mudança, e **o merge é sempre feito pelo desenvolvedor**.
+
+O CI ([`backend-ci.yml`](.github/workflows/backend-ci.yml) e [`frontend-ci.yml`](.github/workflows/frontend-ci.yml)), com base no do Bandejão, roda em todo PR: ruff, ESLint e Prettier; testes do backend contra o PostgreSQL 18, com migrations do zero, e do frontend com Vitest, com cobertura de linhas de pelo menos 70% no total e, no backend, em cada app; bandit, pip-audit, Semgrep e `npm audit`, que recusam achados altos; e a conferência do contrato OpenAPI. Quem muda a API regenera o contrato com `python manage.py spectacular --file openapi.yaml` dentro de `backend/` e o versiona junto.
 
 O repositório é público: **nenhum dado pessoal** (nomes, telefones, escalas reais) entra em commits.
 

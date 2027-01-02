@@ -1,0 +1,127 @@
+name: Backend CI
+
+# Portas de qualidade do backend (RNF05, RNF07, ADR 0008), com base no CI do
+# projeto Bandejão. Roda em todo PR, qualquer que seja a base, para os PRs
+# empilhados também passarem pelas portas.
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: backend
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+
+  testes:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: tom_ci
+          POSTGRES_USER: tom_ci
+          POSTGRES_PASSWORD: senha-ci-descartavel
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tom_ci"
+          --health-interval 2s
+          --health-retries 15
+    env:
+      DJANGO_SECRET_KEY: chave-exclusiva-do-ci
+      POSTGRES_HOST: localhost
+      POSTGRES_DB: tom_ci
+      POSTGRES_USER: tom_ci
+      POSTGRES_PASSWORD: senha-ci-descartavel
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Conferir migrations pendentes
+        run: python manage.py makemigrations --check --dry-run
+      - name: Aplicar migrations do zero
+        run: python manage.py migrate --noinput
+      # O total de 70% vem do fail_under do pyproject.toml.
+      - run: pytest --cov --cov-branch
+      # A média do total esconde um app fraco atrás dos outros: cada app
+      # também precisa de 70%. Lê o .coverage do passo anterior, mede os
+      # quatro e só depois falha. A tabela de cada app vai para o resumo do run.
+      - name: Cobertura por app (mínimo 70%)
+        shell: bash
+        run: |
+          falhou=0
+          for app in contas escala calendario musica_liturgia; do
+            echo "### $app" >> "$GITHUB_STEP_SUMMARY"
+            coverage report --include="$app/*" --format=markdown >> "$GITHUB_STEP_SUMMARY" || true
+            echo >> "$GITHUB_STEP_SUMMARY"
+            if saida=$(coverage report --include="$app/*" --fail-under=70 2>&1); then
+              echo "$saida"
+            else
+              echo "$saida"
+              if grep -q "No data to report" <<< "$saida"; then
+                echo "::error::Sem dados de cobertura para $app (caminho mudou?)."
+              else
+                echo "::error::Cobertura de $app abaixo de 70%."
+              fi
+              falhou=1
+            fi
+          done
+          exit "$falhou"
+
+  contrato:
+    name: contrato (OpenAPI)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Esquema válido e igual ao versionado
+        run: |
+          python manage.py spectacular --file openapi.yaml --validate --fail-on-warn
+          git diff --exit-code openapi.yaml || {
+            echo "::error file=backend/openapi.yaml::O esquema mudou. Rode 'python manage.py spectacular --file openapi.yaml' em backend/ e versione o arquivo."
+            exit 1
+          }
+
+  seguranca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      # -lll: só achados de severidade alta.
+      - run: bandit -c pyproject.toml -r . -lll
+      - run: pip-audit -r requirements-dev.txt
+      - run: pipx run --spec semgrep==1.184.0 semgrep scan --config p/python --config p/django --config p/secrets --severity ERROR --error --metrics=off

@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: API do Tom Litúrgico
+  version: 0.1.0
+paths:
+  /api/ola/:
+    get:
+      operationId: api_ola_retrieve
+      tags:
+      - api
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ola'
+          description: ''
+components:
+  schemas:
+    Ola:
+      type: object
+      properties:
+        mensagem:
+          type: string
+      required:
+      - mensagem
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

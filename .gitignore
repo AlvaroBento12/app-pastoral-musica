@@ -30,6 +30,7 @@ staticfiles/
 .coverage
 .coverage.*
 htmlcov/
+coverage/
 coverage.xml
 
 # Ferramentas de lint e tipagem
