@@ -13,7 +13,7 @@ web
 
 ## Product Purpose
 
-App da Pastoral da Música (nome provisório): PWA com a Escala mensal, a Música na Liturgia (área pública) e a Biblioteca de músicas. A página inicial do site é a Música na Liturgia: Artigos públicos sobre a função de cada canto, o seu uso na missa e os tempos litúrgicos, apoiados em documentos da Igreja e revisados antes da publicação. Sucesso: o visitante abre o link e entende o texto sem cadastro.
+Tom Litúrgico (domínio `tomliturgico.com.br`), o app da Pastoral da Música da Paróquia São Sebastião: PWA com a Escala mensal, a Música na Liturgia (área pública) e a Biblioteca de músicas. A página inicial do site é a Música na Liturgia: Artigos públicos sobre a função de cada canto, o seu uso na missa e os tempos litúrgicos, apoiados em documentos da Igreja e revisados antes da publicação. Sucesso: o visitante abre o link e entende o texto sem cadastro.
 
 ## Positioning
 

@@ -2,9 +2,9 @@
 
 > Documento de visão do app da Pastoral da Música da Paróquia São Sebastião (Gama, Brasília-DF). É uma PWA com três módulos: a Escala mensal, a Música na Liturgia (pública) e a Biblioteca de músicas. O projeto é pessoal, desenvolvido por uma pessoa só, e este documento segue o modelo de documento de visão do IBM DOORS Next.
 >
-> **Nome do produto:** em aberto. "App da Pastoral da Música" é um título provisório.
+> **Nome do produto:** Tom Litúrgico, com o domínio `tomliturgico.com.br` (decidido em 01/01/2027). "App da Pastoral da Música" continua como descrição do produto.
 >
-> **Versão:** 1.4 · 31/12/2026 · Autor: Álvaro Bento (1.0 em 14/12/2026; a 1.1, em 16/12/2026, incorpora as decisões do Documento de Requisitos; a 1.2, em 25/12/2026, muda a página inicial da Música na Liturgia, a partir do protótipo da área pública; a 1.3, em 29/12/2026, antecipa a compra do domínio para antes da R1, conforme as ADRs 0004 e 0006; a 1.4 troca a hospedagem da Oracle pela VM B2ats_v2 do Azure for Students, conforme a ADR 0009)
+> **Versão:** 1.5 · 01/01/2027 · Autor: Álvaro Bento (1.0 em 14/12/2026; a 1.1, em 16/12/2026, incorpora as decisões do Documento de Requisitos; a 1.2, em 25/12/2026, muda a página inicial da Música na Liturgia, a partir do protótipo da área pública; a 1.3, em 29/12/2026, antecipa a compra do domínio para antes da R1, conforme as ADRs 0004 e 0006; a 1.4 troca a hospedagem da Oracle pela VM B2ats_v2 do Azure for Students, conforme a ADR 0009; a 1.5 define o nome do produto, Tom Litúrgico)
 
 ---
 

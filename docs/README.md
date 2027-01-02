@@ -1,8 +1,8 @@
-# App da Pastoral da Música
+# Tom Litúrgico
 
 > PWA que reúne a escala mensal dos músicos, textos públicos sobre a música na liturgia e uma biblioteca de cifras da Pastoral da Música da Paróquia São Sebastião (Gama, Brasília-DF).
 
-**Nome provisório.** Projeto pessoal, sem fins lucrativos, desenvolvido por uma pessoa só (back-end, front-end, banco de dados, infraestrutura e documentação).
+**Tom Litúrgico** é o nome do projeto, com o domínio `tomliturgico.com.br`. Projeto pessoal, sem fins lucrativos, desenvolvido por uma pessoa só (back-end, front-end, banco de dados, infraestrutura e documentação).
 
 📌 **Situação:** em fase de documentação. O desenvolvimento ainda não começou.
 

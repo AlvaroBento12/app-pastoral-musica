@@ -1,8 +1,8 @@
-# App da Pastoral da Música
+# Tom Litúrgico
 
 > PWA que reúne a escala mensal dos músicos, textos públicos sobre a música na liturgia e uma biblioteca de cifras da Pastoral da Música da Paróquia São Sebastião (Gama, Brasília-DF).
 
-**Nome provisório.** Projeto pessoal, sem fins lucrativos, desenvolvido por uma pessoa só (back-end, front-end, banco de dados, infraestrutura e documentação).
+**Tom Litúrgico** é o nome do projeto, com o domínio `tomliturgico.com.br`. Projeto pessoal, sem fins lucrativos, desenvolvido por uma pessoa só (back-end, front-end, banco de dados, infraestrutura e documentação).
 
 📌 **Situação:** em fase de documentação. O desenvolvimento ainda não começou, mas já há um [protótipo da área pública](#protótipo-da-área-pública) (só frontend).
 
@@ -96,7 +96,7 @@ Toda a documentação fica na pasta [`docs/`](docs/), com o glossário do domín
 | Seção | Conteúdo |
 |---|---|
 | **Domínio** | [Glossário do domínio (CONTEXT.md)](CONTEXT.md) |
-| **Requisitos** | [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (v1.3) · [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md) (v1.1) · [Backlog da R1 e da R2](docs/requisitos/backlog.md) |
+| **Requisitos** | [Documento de Visão](docs/requisitos/documento-de-visao-pastoral.md) (v1.5) · [Documento de Requisitos](docs/requisitos/documento-de-requisitos-pastoral.md) (v1.1) · [Backlog da R1 e da R2](docs/requisitos/backlog.md) |
 | **Arquitetura C4 — Níveis 1 e 2 e implantação** | [Nível 1 (Contexto)](docs/arquitetura/c4-nivel-1-contexto.md) · [Nível 2 (Containers)](docs/arquitetura/c4-nivel-2-containers.md) · [Implantação](docs/arquitetura/c4-implantacao.md) |
 | **Arquitetura C4 — Backend** | [Nível 3 (Componentes)](docs/arquitetura/backend/c4-nivel-3-backend.md) · Nível 4: [Contas](docs/arquitetura/backend/c4-nivel-4-contas.md), [Escala](docs/arquitetura/backend/c4-nivel-4-escala.md), [Calendário Litúrgico](docs/arquitetura/backend/c4-nivel-4-calendario.md), [Música na Liturgia](docs/arquitetura/backend/c4-nivel-4-musica-na-liturgia.md) e [Biblioteca](docs/arquitetura/backend/c4-nivel-4-biblioteca.md) |
 | **Arquitetura C4 — Frontend** | [Nível 3 (Telas, estado e serviços)](docs/arquitetura/frontend/c4-nivel-3-frontend.md) · [Nível 4 (Fluxos detalhados)](docs/arquitetura/frontend/c4-nivel-4-frontend.md) |
