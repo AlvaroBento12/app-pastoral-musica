@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:18
+    env_file: .env
+    volumes: [db:/var/lib/postgresql]
+    healthcheck:
+      test: pg_isready -U $${POSTGRES_USER}
+      interval: 2s
+      retries: 15
+
+  api:
+    build: backend
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,api
+    ports: ["8000:8000"]
+    volumes: [./backend:/app]
+    depends_on:
+      db: { condition: service_healthy }
+
+  pwa:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    environment:
+      API_URL: http://api:8000
+    ports: ["5173:5173"]
+    volumes: [./frontend:/app, /app/node_modules]
+
+volumes:
+  db:
