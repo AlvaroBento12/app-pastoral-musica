@@ -1,6 +1,21 @@
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings"
 
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = ["manage.py", "config/wsgi.py", "*/migrations/*", "tests/*"]
+
+[tool.coverage.report]
+# Duas casas: sem isso, o fail_under compara o total arredondado, e 69,6%
+# passaria como 70% (lição do Bandejão).
+precision = 2
+fail_under = 70
+show_missing = true
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+
 [tool.ruff]
 target-version = "py313"
 
